@@ -1,0 +1,4179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Temporada Pelada — Terça & Sexta</title>
+
+    <style>
+        /* ==========================================================================
+           ESTILOS EMBUTIDOS 100% AUTÔNOMOS (ZERO DEPENDÊNCIA DE CDN EXTERNO)
+           ========================================================================== */
+        :root {
+            --bg-body: #070b09;
+            --bg-header: rgba(15, 23, 42, 0.96);
+            --bg-card: #0f172a;
+            --bg-card-alt: #131c31;
+            --bg-input: #060a14;
+            --bg-hover: #1e293b;
+            --border-color: #1e293b;
+            --border-light: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --emerald: #10b981;
+            --emerald-hover: #34d399;
+            --emerald-dim: rgba(16, 185, 129, 0.14);
+            --emerald-border: rgba(16, 185, 129, 0.35);
+            --amber: #f59e0b;
+            --amber-light: #fbbf24;
+            --amber-dim: rgba(245, 158, 11, 0.14);
+            --amber-border: rgba(245, 158, 11, 0.35);
+            --sky: #38bdf8;
+            --sky-dim: rgba(56, 189, 248, 0.14);
+            --sky-border: rgba(56, 189, 248, 0.35);
+            --rose: #f43f5e;
+            --rose-light: #fda4af;
+            --rose-dim: rgba(244, 63, 94, 0.14);
+            --rose-border: rgba(244, 63, 94, 0.38);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 5rem;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease, opacity 0.15s ease;
+        }
+
+        button:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
+
+        /* ================= CABEÇALHO ================= */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: var(--bg-header);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--emerald);
+            color: #022c22;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+        }
+
+        .brand-title {
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: #fff;
+        }
+
+        .brand-title span {
+            color: var(--emerald);
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--bg-hover);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+        }
+
+        .btn-pill:hover {
+            background: #283548;
+        }
+
+        .btn-pill-emerald {
+            background: var(--emerald-dim);
+            border-color: var(--emerald-border);
+            color: var(--emerald-hover);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .btn-pill-local {
+            background: rgba(148, 163, 184, 0.12);
+            border-color: var(--border-light);
+            color: #cbd5e1;
+        }
+
+        .btn-pill-local .status-dot {
+            background: #94a3b8;
+        }
+
+        .btn-pill-synced {
+            background: var(--emerald-dim);
+            border-color: var(--emerald-border);
+            color: var(--emerald-hover);
+        }
+
+        .btn-pill-synced .status-dot {
+            background: var(--emerald);
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+        }
+
+        .btn-pill-syncing {
+            background: var(--sky-dim);
+            border-color: var(--sky-border);
+            color: var(--sky);
+        }
+
+        .btn-pill-syncing .status-dot {
+            background: var(--sky);
+        }
+
+        .btn-pill-error {
+            background: var(--rose-dim);
+            border-color: var(--rose-border);
+            color: var(--rose-light);
+        }
+
+        .btn-pill-error .status-dot {
+            background: var(--rose);
+        }
+
+        /* ================= BARRA DE FILTROS GLOBAIS ================= */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 6px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .segmented {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2px;
+        }
+
+        .seg-btn {
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .seg-btn:hover {
+            color: #fff;
+        }
+
+        .seg-btn.active {
+            background: var(--emerald);
+            color: #022c22;
+            font-weight: 800;
+        }
+
+        .select-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 4px 8px;
+        }
+
+        .select-box select {
+            background: transparent;
+            border: none;
+            color: var(--emerald-hover);
+            font-weight: 800;
+            font-size: 12px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .select-box select option {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        .month-stepper {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            background: var(--bg-input);
+            border: 1px solid var(--emerald-border);
+            border-radius: 10px;
+            padding: 2px 4px;
+        }
+
+        .step-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            color: var(--text-muted);
+            font-weight: 900;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-btn:hover {
+            background: var(--bg-hover);
+            color: #fff;
+        }
+
+        /* ================= NAVEGAÇÃO PRINCIPAL ================= */
+        .main-nav {
+            margin-top: 12px;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 6px;
+        }
+
+        .nav-tab {
+            padding: 10px 6px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .nav-tab {
+                flex-direction: row;
+                font-size: 13px;
+                gap: 6px;
+            }
+        }
+
+        .nav-tab:hover {
+            color: #fff;
+        }
+
+        .nav-tab.active {
+            background: var(--emerald);
+            color: #022c22;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+
+        /* ================= LAYOUT DE SEÇÕES & CARDS ================= */
+        .main-content {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .section-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .card-padded {
+            padding: 16px;
+        }
+
+        .card-header {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ================= CABEÇALHO DE PREMIAÇÃO & CARDS ================= */
+        .awards-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .awards-title-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .awards-heading {
+            font-size: 18px;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .awards-heading span {
+            color: var(--emerald);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-emerald {
+            background: var(--emerald-dim);
+            color: var(--emerald-hover);
+            border: 1px solid var(--emerald-border);
+        }
+
+        .badge-amber {
+            background: var(--amber-dim);
+            color: var(--amber-light);
+            border: 1px solid var(--amber-border);
+        }
+
+        .badge-sky {
+            background: var(--sky-dim);
+            color: var(--sky);
+            border: 1px solid var(--sky-border);
+        }
+
+        .badge-rose {
+            background: var(--rose-dim);
+            color: var(--rose-light);
+            border: 1px solid var(--rose-border);
+        }
+
+        .awards-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-wa {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            background: rgba(37, 211, 102, 0.14);
+            border: 1px solid rgba(37, 211, 102, 0.38);
+            color: #4ade80;
+        }
+
+        .btn-wa:hover {
+            background: rgba(37, 211, 102, 0.24);
+        }
+
+        .btn-amber-soft {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            background: var(--amber-dim);
+            border: 1px solid var(--amber-border);
+            color: var(--amber-light);
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 600px) {
+            .awards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 860px) {
+            .awards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .award-card {
+            border-radius: 16px;
+            padding: 14px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .award-amber {
+            border-color: var(--amber-border);
+            background: linear-gradient(145deg, rgba(245, 158, 11, 0.12), #0f172a 70%);
+            color: var(--amber-light);
+        }
+
+        .award-emerald {
+            border-color: var(--emerald-border);
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), #0f172a 70%);
+            color: var(--emerald-hover);
+        }
+
+        .award-rose {
+            border-color: var(--rose-border);
+            background: linear-gradient(145deg, rgba(244, 63, 94, 0.12), #0f172a 70%);
+            color: var(--rose-light);
+        }
+
+        .award-sky {
+            border-color: var(--sky-border);
+            background: linear-gradient(145deg, rgba(56, 189, 248, 0.12), #0f172a 70%);
+            color: var(--sky);
+        }
+
+        .award-slate {
+            border-color: var(--border-light);
+            background: linear-gradient(145deg, rgba(100, 116, 139, 0.16), #0f172a 70%);
+            color: #cbd5e1;
+        }
+
+        .award-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .award-card-main {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .award-winner {
+            font-size: 16px;
+            font-weight: 900;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .award-stat {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .award-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* ================= GRID MÊS A MÊS ================= */
+        .mbm-grid {
+            padding: 12px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        @media (min-width: 560px) {
+            .mbm-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 860px) {
+            .mbm-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .mbm-card {
+            text-align: left;
+            border-radius: 14px;
+            padding: 11px 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mbm-card:hover {
+            border-color: var(--emerald-border);
+        }
+
+        .mbm-card.selected {
+            background: var(--emerald-dim);
+            border-color: var(--emerald);
+        }
+
+        .mbm-card.empty {
+            opacity: 0.55;
+        }
+
+        .mbm-card.empty:hover {
+            opacity: 0.95;
+        }
+
+        .mbm-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            margin-bottom: 2px;
+        }
+
+        .mbm-month-name {
+            font-size: 13px;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .mbm-card.selected .mbm-month-name {
+            color: var(--emerald-hover);
+        }
+
+        .mbm-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .mbm-row span:first-child {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ================= TABELAS ================= */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(6, 10, 20, 0.85);
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            padding: 10px 10px;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 10px 10px;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.65);
+            white-space: nowrap;
+        }
+
+        tr.clickable:hover {
+            background: rgba(30, 41, 59, 0.55);
+            cursor: pointer;
+        }
+
+        .t-center { text-align: center; }
+        .t-right { text-align: right; }
+        .c-emerald { color: var(--emerald-hover); }
+        .c-rose { color: var(--rose-light); }
+        .c-amber { color: var(--amber-light); }
+        .c-sky { color: var(--sky); }
+        .c-muted { color: var(--text-muted); }
+        .fw-bold { font-weight: 700; }
+        .fw-black { font-weight: 900; }
+
+        /* ================= FORMULÁRIOS & CONSTRUTOR DE JOGO ================= */
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 680px) {
+            .form-grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .input-ctrl {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            outline: none;
+        }
+
+        .input-ctrl:focus {
+            border-color: var(--emerald);
+        }
+
+        .scoreboard-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        .team-score-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .team-name-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .color-picker {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .big-score {
+            font-family: var(--font-mono);
+            font-size: 46px;
+            font-weight: 900;
+            text-align: center;
+            color: #fff;
+            line-height: 1.1;
+            padding: 4px 0;
+        }
+
+        .target-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 4px 0;
+        }
+
+        .btn-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-hover);
+            color: #fff;
+        }
+
+        .btn-circle-emerald {
+            background: var(--emerald);
+            color: #022c22;
+        }
+
+        .vs-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--text-dim);
+            font-size: 16px;
+        }
+
+        .dist-pill {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 8px;
+            border-radius: 8px;
+            background: var(--emerald-dim);
+            color: var(--emerald-hover);
+            border: 1px solid var(--emerald-border);
+        }
+
+        .dist-pill.warn {
+            background: var(--amber-dim);
+            color: var(--amber-light);
+            border: 1px solid var(--amber-border);
+        }
+
+        .dist-pill.err {
+            background: var(--rose-dim);
+            color: var(--rose-light);
+            border: 1px solid var(--rose-border);
+        }
+
+        .btn-own-goal {
+            width: 100%;
+            padding: 7px 8px;
+            border-radius: 10px;
+            background: var(--rose-dim);
+            border: 1px solid var(--rose-border);
+            color: var(--rose-light);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .gk-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+
+        .lineup-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 8px 10px;
+        }
+
+        .pool-box {
+            background: rgba(6, 10, 20, 0.7);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px;
+            margin-top: 8px;
+        }
+
+        .pool-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            max-height: 140px;
+            overflow-y: auto;
+            margin-top: 8px;
+        }
+
+        .chip-player {
+            padding: 6px 10px;
+            border-radius: 10px;
+            background: var(--bg-hover);
+            border: 1px solid var(--border-light);
+            font-size: 12px;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .chip-player:hover {
+            border-color: var(--emerald);
+            color: #fff;
+        }
+
+        .chip-player.disabled-chip {
+            opacity: 0.45;
+            cursor: not-allowed;
+            border-style: dashed;
+            background: rgba(15, 23, 42, 0.5);
+            color: var(--text-dim);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .chip-tag {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 1px 5px;
+            border-radius: 5px;
+            background: rgba(100, 116, 139, 0.25);
+            color: var(--text-muted);
+        }
+
+        .btn-primary-lg {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 16px;
+            background: var(--emerald);
+            color: #022c22;
+            font-size: 15px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-primary-lg:hover:not(:disabled) {
+            background: var(--emerald-hover);
+        }
+
+        .warning-banner {
+            background: rgba(136, 19, 55, 0.45);
+            border: 1px solid var(--rose-border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 12px;
+            color: #fecdd3;
+        }
+
+        /* ================= HISTÓRICO DE PARTIDAS ================= */
+        .match-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .match-card.inconsistent {
+            border-color: var(--rose);
+        }
+
+        .match-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .match-score-line {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-input);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+
+        .match-team-side {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        .match-team-side.right {
+            justify-content: flex-end;
+            text-align: right;
+        }
+
+        .match-score-num {
+            font-family: var(--font-mono);
+            font-size: 22px;
+            font-weight: 900;
+            background: var(--bg-card);
+            padding: 4px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* ================= ELENCO ================= */
+        .roster-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        @media (min-width: 600px) {
+            .roster-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .roster-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+
+        /* ================= MODAIS & TOAST ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.82);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 22px;
+            width: 100%;
+            max-width: 440px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            z-index: 60;
+            background: #1e293b;
+            border: 1px solid var(--emerald-border);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .profile-kpis {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            text-align: center;
+        }
+
+        .kpi-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 8px 4px;
+        }
+
+        .kpi-lbl {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .kpi-val {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= CABEÇALHO & FILTROS ================= -->
+    <header class="app-header">
+        <div class="container header-inner">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-logo">⚽</div>
+                    <div>
+                        <h1 class="brand-title">Temporada <span>Pelada</span></h1>
+                        <p class="brand-sub">Terça &amp; Sexta • Gestão Anual e Mensal</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button type="button" id="cloud-status-btn" onclick="openCloudModal()" class="btn-pill btn-pill-local" title="Configurar sincronização online compartilhada">
+                        <span class="status-dot"></span>
+                        <span id="cloud-status-label">Local</span>
+                    </button>
+                    <button type="button" onclick="exportStandaloneHTML()" class="btn-pill btn-pill-emerald" title="Baixar arquivo HTML completo para abrir offline">
+                        ⬇ Exportar HTML
+                    </button>
+                    <button type="button" onclick="openDataModal()" class="btn-pill" title="Backup JSON, Restaurar e Exemplos">
+                        💾 Backup
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Filtros Globais -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <!-- Seletor Anual vs Mensal -->
+                    <div class="segmented">
+                        <button type="button" onclick="setPeriodMode('ANNUAL')" id="period-mode-ANNUAL" class="seg-btn active">Anual</button>
+                        <button type="button" onclick="setPeriodMode('MONTHLY')" id="period-mode-MONTHLY" class="seg-btn">Mensal</button>
+                    </div>
+
+                    <!-- Seletor de Ano -->
+                    <div class="select-box">
+                        <span>📅</span>
+                        <select id="global-year-filter" onchange="updateGlobalFilters()"></select>
+                    </div>
+
+                    <!-- Seletor de Mês + Stepper (visível quando Mensal estiver ativo) -->
+                    <div id="global-month-wrapper" class="month-stepper hidden">
+                        <button type="button" onclick="stepMonth(-1)" title="Mês Anterior" class="step-btn">◀</button>
+                        <div class="select-box" style="border:none; padding: 2px 4px;">
+                            <select id="global-month-filter" onchange="updateGlobalFilters()">
+                                <option value="01">Janeiro</option>
+                                <option value="02">Fevereiro</option>
+                                <option value="03">Março</option>
+                                <option value="04">Abril</option>
+                                <option value="05">Maio</option>
+                                <option value="06">Junho</option>
+                                <option value="07">Julho</option>
+                                <option value="08">Agosto</option>
+                                <option value="09">Setembro</option>
+                                <option value="10">Outubro</option>
+                                <option value="11">Novembro</option>
+                                <option value="12">Dezembro</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="stepMonth(1)" title="Próximo Mês" class="step-btn">▶</button>
+                    </div>
+                </div>
+
+                <!-- Filtro Dia da Semana -->
+                <div class="segmented">
+                    <button type="button" onclick="setDayFilter('ALL')" id="day-filter-ALL" class="seg-btn active">Todos</button>
+                    <button type="button" onclick="setDayFilter('TERCA')" id="day-filter-TERCA" class="seg-btn">Terça</button>
+                    <button type="button" onclick="setDayFilter('SEXTA')" id="day-filter-SEXTA" class="seg-btn">Sexta</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= NAVEGAÇÃO PRINCIPAL (4 ABAS) ================= -->
+    <nav class="container main-nav">
+        <div class="nav-grid">
+            <button type="button" onclick="switchTab('rankings')" id="nav-rankings" class="nav-tab active">
+                <span>🏆</span>
+                <span>Rankings</span>
+            </button>
+            <button type="button" onclick="switchTab('new-match')" id="nav-new-match" class="nav-tab">
+                <span>➕</span>
+                <span>Novo Jogo</span>
+            </button>
+            <button type="button" onclick="switchTab('history')" id="nav-history" class="nav-tab">
+                <span>📋</span>
+                <span>Jogos (<span id="nav-matches-count">0</span>)</span>
+            </button>
+            <button type="button" onclick="switchTab('roster')" id="nav-roster" class="nav-tab">
+                <span>👥</span>
+                <span>Elenco (<span id="nav-players-count">0</span>)</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main class="container main-content">
+
+        <!-- =====================================================================
+             ABA 1: RANKINGS & ESTATÍSTICAS DA TEMPORADA
+        ====================================================================== -->
+        <section id="tab-rankings" class="section-stack">
+
+            <!-- Cabeçalho da Premiação + Botões WhatsApp -->
+            <div class="awards-top">
+                <div>
+                    <div class="awards-title-row">
+                        <h2 class="awards-heading" id="awards-main-title">Avaliação Anual: <span>2026</span></h2>
+                        <span id="awards-period-badge" class="badge badge-emerald">Ano Completo</span>
+                    </div>
+                    <p id="awards-subtitle" class="card-sub">Baseado em 0 jogos filtrados</p>
+                </div>
+
+                <div class="awards-actions">
+                    <button type="button" id="back-to-annual-btn" onclick="setPeriodMode('ANNUAL')" class="btn-pill hidden">
+                        📅 Ver Ano Completo
+                    </button>
+                    <button type="button" id="copy-monthly-summary-btn" onclick="copyMonthlyOverviewWhatsApp()" class="btn-amber-soft">
+                        📲 Resumo Mês a Mês
+                    </button>
+                    <button type="button" onclick="copySeasonRankingWhatsApp()" class="btn-wa">
+                        📲 <span id="copy-ranking-wa-label">Copiar Ranking Anual</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- GRID DE 6 CARDS DE PREMIAÇÃO -->
+            <div class="awards-grid" id="awards-cards-grid"></div>
+
+            <!-- SEÇÃO: CAMPEÕES MÊS A MÊS -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">📅 Campeões Mês a Mês (<span id="mbm-year-label">2026</span>)</h3>
+                        <p class="card-sub">Toque em qualquer mês para abrir a avaliação mensal detalhada</p>
+                    </div>
+                    <button type="button" onclick="toggleMonthlyOverviewCollapse()" id="mbm-toggle-btn" class="btn-pill">
+                        ▲ Recolher
+                    </button>
+                </div>
+                <div id="mbm-content-wrapper" class="mbm-grid"></div>
+            </div>
+
+            <!-- TABELA 1: JOGADORES (ARTILHARIA, VITÓRIAS & DERROTAS) -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">⚽ Ranking Geral de Jogadores</h3>
+                        <p class="card-sub">Toque em um jogador para ver seu desempenho completo</p>
+                    </div>
+                    <div class="select-box">
+                        <select id="player-sort-select" onchange="renderRankings()">
+                            <option value="goals">Ordenar: Artilharia (Gols)</option>
+                            <option value="wins">Ordenar: Mais Vitórias</option>
+                            <option value="winRate">Ordenar: Aproveitamento %</option>
+                            <option value="losses">Ordenar: Mais Derrotas</option>
+                            <option value="games">Ordenar: Mais Jogos</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Jogador</th>
+                                <th class="t-center">J</th>
+                                <th class="t-center c-emerald">V</th>
+                                <th class="t-center">E</th>
+                                <th class="t-center c-rose">D</th>
+                                <th class="t-center">Aprov.</th>
+                                <th class="t-center c-amber">Gols</th>
+                                <th class="t-right">Média</th>
+                            </tr>
+                        </thead>
+                        <tbody id="players-ranking-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TABELA 2: GOLEIROS (MENOS VAZADO / MAIS VAZADO) -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">🧤 Ranking de Goleiros</h3>
+                        <p class="card-sub">Contabiliza apenas partidas atuando no gol</p>
+                    </div>
+                    <div class="filter-group">
+                        <div class="select-box">
+                            <span style="font-size:11px; color:var(--text-muted);">Mín. Jogos:</span>
+                            <input type="number" id="gk-min-games" value="2" min="1" max="50" oninput="onGkMinGamesManualChange()" onchange="renderRankings()" style="width:38px; background:transparent; border:none; text-align:center; font-weight:800; color:var(--emerald-hover); outline:none;">
+                        </div>
+                        <div class="select-box">
+                            <select id="gk-sort-select" onchange="renderRankings()">
+                                <option value="avgAsc">Menos Vazado (Média)</option>
+                                <option value="goalsAgainstDesc">Mais Vazado (Total)</option>
+                                <option value="avgDesc">Mais Vazado (Média)</option>
+                                <option value="wins">Mais Vitórias no Gol</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Goleiro</th>
+                                <th class="t-center">Jogos</th>
+                                <th class="t-center c-emerald">V</th>
+                                <th class="t-center">E</th>
+                                <th class="t-center c-rose">D</th>
+                                <th class="t-center c-rose">Gols Sofr.</th>
+                                <th class="t-right c-sky">Média/Jogo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gk-ranking-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TABELA 3: TIMES MAIS VENCEDORES -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">🛡️ Desempenho dos Times</h3>
+                        <p class="card-sub">Comparativo entre os times/coletes da temporada</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th class="t-center">J</th>
+                                <th class="t-center c-emerald">V</th>
+                                <th class="t-center">E</th>
+                                <th class="t-center c-rose">D</th>
+                                <th class="t-center">GP</th>
+                                <th class="t-center">GC</th>
+                                <th class="t-center">SG</th>
+                                <th class="t-right c-amber">Aprov.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teams-ranking-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =====================================================================
+             ABA 2: REGISTRAR NOVO JOGO (SÚMULA DA RODADA)
+        ====================================================================== -->
+        <section id="tab-new-match" class="section-stack hidden">
+
+            <!-- Banner de Edição -->
+            <div id="editing-banner" class="card card-padded hidden" style="border-color: var(--amber-border); background: var(--amber-dim); flex-direction: row; align-items: center; justify-content: space-between;">
+                <span style="font-size:12px; font-weight:800; color:var(--amber-light);">✏️ Editando partida salva anteriormente</span>
+                <button type="button" onclick="cancelEditMatch()" class="btn-pill">Cancelar Edição</button>
+            </div>
+
+            <!-- 1. Data e Dia da Semana -->
+            <div class="card card-padded">
+                <h2 class="card-title" style="color:var(--emerald-hover); margin-bottom:10px;">1. Data da Pelada</h2>
+                <div class="form-grid-2">
+                    <div>
+                        <label class="field-label">Data do Jogo</label>
+                        <input type="date" id="match-date-input" onchange="onMatchDateChange(this.value)" class="input-ctrl">
+                    </div>
+                    <div>
+                        <label class="field-label">Dia da Semana (Rodada)</label>
+                        <select id="match-weekday-select" class="input-ctrl" style="color:var(--emerald-hover);">
+                            <option value="TERCA">Terça-feira</option>
+                            <option value="SEXTA">Sexta-feira</option>
+                            <option value="OUTRO">Outro dia (Extra)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Confronto & Placar -->
+            <div class="card card-padded">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                    <h2 class="card-title" style="color:var(--emerald-hover);">2. Confronto &amp; Placar</h2>
+                    <div class="filter-group">
+                        <label style="display:inline-flex; align-items:center; gap:6px; background:var(--bg-input); border:1px solid var(--border-light); padding:6px 10px; border-radius:10px; font-size:11px; font-weight:800; cursor:pointer;">
+                            <input type="checkbox" id="target-score-mode-toggle" onchange="toggleTargetScoreMode(this.checked)">
+                            <span>Definir placar antes</span>
+                        </label>
+                        <button type="button" onclick="applyQuickTeamPreset()" class="btn-pill">🔀 Nomes</button>
+                    </div>
+                </div>
+
+                <p id="score-mode-hint" style="font-size:11px; color:var(--text-muted); background:var(--bg-input); border:1px solid var(--border-color); border-radius:10px; padding:8px 10px; margin-bottom:10px;">
+                    🔒 <strong>Modo Automático:</strong> O placar do time é calculado rigorosamente pela soma dos gols dos jogadores + gols contra.
+                </p>
+
+                <div class="scoreboard-grid">
+                    <!-- TIME A -->
+                    <div class="team-score-box">
+                        <div class="team-name-row">
+                            <input type="color" id="form-teamA-color" value="#10b981" class="color-picker">
+                            <input type="text" id="form-teamA-name" value="Time Verde" oninput="updateMatchBuilderUI()" class="input-ctrl" style="padding:6px 8px; font-size:12px;">
+                        </div>
+
+                        <div id="form-teamA-score" class="big-score">0</div>
+
+                        <div id="target-score-control-A" class="target-controls hidden">
+                            <button type="button" onclick="changeTargetScore('A', -1)" class="btn-circle">-</button>
+                            <span id="target-score-val-A" class="big-score" style="font-size:36px; width:44px;">0</span>
+                            <button type="button" onclick="changeTargetScore('A', 1)" class="btn-circle btn-circle-emerald">+</button>
+                        </div>
+
+                        <div id="goal-dist-badge-A" class="dist-pill">0 gols lançados</div>
+
+                        <button type="button" id="btn-own-goal-A" onclick="addOwnGoal('A')" class="btn-own-goal">
+                            + Gol Contra p/ <span class="teamA-short-label">Time A</span>
+                        </button>
+                        <div id="own-goals-A-badge" class="hidden" style="text-align:center; font-size:11px; color:var(--rose-light); font-weight:700;">
+                            Gols contra: <span id="own-goals-A-count">0</span>
+                            <button type="button" onclick="removeOwnGoal('A')" style="text-decoration:underline; color:var(--text-muted); margin-left:4px;">(-1)</button>
+                        </div>
+                    </div>
+
+                    <div class="vs-divider">X</div>
+
+                    <!-- TIME B -->
+                    <div class="team-score-box">
+                        <div class="team-name-row">
+                            <input type="color" id="form-teamB-color" value="#38bdf8" class="color-picker">
+                            <input type="text" id="form-teamB-name" value="Time Preto" oninput="updateMatchBuilderUI()" class="input-ctrl" style="padding:6px 8px; font-size:12px;">
+                        </div>
+
+                        <div id="form-teamB-score" class="big-score">0</div>
+
+                        <div id="target-score-control-B" class="target-controls hidden">
+                            <button type="button" onclick="changeTargetScore('B', -1)" class="btn-circle">-</button>
+                            <span id="target-score-val-B" class="big-score" style="font-size:36px; width:44px;">0</span>
+                            <button type="button" onclick="changeTargetScore('B', 1)" class="btn-circle btn-circle-emerald">+</button>
+                        </div>
+
+                        <div id="goal-dist-badge-B" class="dist-pill">0 gols lançados</div>
+
+                        <button type="button" id="btn-own-goal-B" onclick="addOwnGoal('B')" class="btn-own-goal">
+                            + Gol Contra p/ <span class="teamB-short-label">Time B</span>
+                        </button>
+                        <div id="own-goals-B-badge" class="hidden" style="text-align:center; font-size:11px; color:var(--rose-light); font-weight:700;">
+                            Gols contra: <span id="own-goals-B-count">0</span>
+                            <button type="button" onclick="removeOwnGoal('B')" style="text-decoration:underline; color:var(--text-muted); margin-left:4px;">(-1)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Escalação e Gols -->
+            <div class="form-grid-2">
+                <!-- COLUNA TIME A -->
+                <div class="card card-padded" style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+                        <h3 class="card-title" style="color:var(--emerald-hover);">
+                            <span id="dot-teamA" style="width:10px; height:10px; border-radius:50%; background:var(--emerald); display:inline-block;"></span>
+                            <span id="header-builder-A">Time Verde</span>
+                        </h3>
+                        <span id="count-builder-A" class="badge badge-emerald">0 escalados</span>
+                    </div>
+
+                    <div class="gk-box">
+                        <label class="field-label" style="color:var(--sky);">🧤 Goleiro do Time</label>
+                        <div style="display:flex; gap:6px;">
+                            <select id="gk-select-A" onchange="selectGoalkeeper('A', this.value)" class="input-ctrl" style="padding:8px 10px; font-size:12px;">
+                                <option value="">-- Selecione o Goleiro --</option>
+                            </select>
+                            <button type="button" onclick="quickCreatePlayerForMatch('A', 'GK')" title="Novo Goleiro" class="btn-pill" style="border-color:var(--sky-border); color:var(--sky);">+👤</button>
+                        </div>
+                        <div id="gk-goals-control-A" class="hidden" style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border-color); display:flex; align-items:center; justify-content:space-between; font-size:12px;">
+                            <span class="c-muted">Gols do goleiro:</span>
+                            <div style="display:flex; align-items:center; gap:6px;">
+                                <button type="button" onclick="changePlayerGoals('A', draftMatch.gkA, -1)" class="btn-circle" style="width:28px; height:28px;">-</button>
+                                <span id="gk-goals-val-A" class="mono fw-black c-emerald" style="width:18px; text-align:center;">0</span>
+                                <button type="button" id="gk-add-goal-btn-A" onclick="changePlayerGoals('A', draftMatch.gkA, 1)" class="btn-circle btn-circle-emerald" style="width:28px; height:28px;">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                            <span class="field-label" style="margin:0;">Jogadores de Linha &amp; Gols</span>
+                            <button type="button" onclick="quickCreatePlayerForMatch('A', 'LINE')" style="font-size:11px; font-weight:800; color:var(--emerald-hover);">+ Novo Jogador</button>
+                        </div>
+
+                        <div id="selected-lineup-A" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+                        <div class="pool-box">
+                            <input type="text" id="search-pool-A" oninput="renderMatchBuilderLists()" placeholder="Filtrar elenco para escalar..." class="input-ctrl" style="padding:7px 10px; font-size:12px;">
+                            <div id="available-pool-A" class="pool-chips"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUNA TIME B -->
+                <div class="card card-padded" style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+                        <h3 class="card-title" style="color:var(--sky);">
+                            <span id="dot-teamB" style="width:10px; height:10px; border-radius:50%; background:var(--sky); display:inline-block;"></span>
+                            <span id="header-builder-B">Time Preto</span>
+                        </h3>
+                        <span id="count-builder-B" class="badge badge-sky">0 escalados</span>
+                    </div>
+
+                    <div class="gk-box">
+                        <label class="field-label" style="color:var(--sky);">🧤 Goleiro do Time</label>
+                        <div style="display:flex; gap:6px;">
+                            <select id="gk-select-B" onchange="selectGoalkeeper('B', this.value)" class="input-ctrl" style="padding:8px 10px; font-size:12px;">
+                                <option value="">-- Selecione o Goleiro --</option>
+                            </select>
+                            <button type="button" onclick="quickCreatePlayerForMatch('B', 'GK')" title="Novo Goleiro" class="btn-pill" style="border-color:var(--sky-border); color:var(--sky);">+👤</button>
+                        </div>
+                        <div id="gk-goals-control-B" class="hidden" style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border-color); display:flex; align-items:center; justify-content:space-between; font-size:12px;">
+                            <span class="c-muted">Gols do goleiro:</span>
+                            <div style="display:flex; align-items:center; gap:6px;">
+                                <button type="button" onclick="changePlayerGoals('B', draftMatch.gkB, -1)" class="btn-circle" style="width:28px; height:28px;">-</button>
+                                <span id="gk-goals-val-B" class="mono fw-black c-emerald" style="width:18px; text-align:center;">0</span>
+                                <button type="button" id="gk-add-goal-btn-B" onclick="changePlayerGoals('B', draftMatch.gkB, 1)" class="btn-circle btn-circle-emerald" style="width:28px; height:28px;">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                            <span class="field-label" style="margin:0;">Jogadores de Linha &amp; Gols</span>
+                            <button type="button" onclick="quickCreatePlayerForMatch('B', 'LINE')" style="font-size:11px; font-weight:800; color:var(--emerald-hover);">+ Novo Jogador</button>
+                        </div>
+
+                        <div id="selected-lineup-B" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+                        <div class="pool-box">
+                            <input type="text" id="search-pool-B" oninput="renderMatchBuilderLists()" placeholder="Filtrar elenco para escalar..." class="input-ctrl" style="padding:7px 10px; font-size:12px;">
+                            <div id="available-pool-B" class="pool-chips"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner de Bloqueio de Consistência de Gols -->
+            <div id="goal-consistency-warning" class="warning-banner hidden">
+                <div style="font-weight:900; margin-bottom:4px;">⚠️ Placar e Gols Inconsistentes — Salvamento Bloqueado</div>
+                <ul id="goal-consistency-errors" style="padding-left:18px;"></ul>
+            </div>
+
+            <!-- Botão Salvar Jogo -->
+            <button type="button" id="save-match-submit-btn" onclick="saveMatchToSeason()" class="btn-primary-lg">
+                💾 <span id="save-match-btn-label">Salvar Jogo na Temporada</span>
+            </button>
+        </section>
+
+        <!-- =====================================================================
+             ABA 3: HISTÓRICO DE JOGOS
+        ====================================================================== -->
+        <section id="tab-history" class="section-stack hidden">
+            <div class="card card-padded" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <div class="filter-group">
+                    <span id="history-period-pill-text" class="badge badge-emerald" style="font-size:11px; padding:6px 10px;">Ano Completo 2026</span>
+                    <div class="select-box">
+                        <select id="history-team-filter" onchange="renderHistory()">
+                            <option value="ALL">Todos os Times</option>
+                        </select>
+                    </div>
+                </div>
+                <span id="history-total-label" class="card-sub fw-bold">0 partidas</span>
+            </div>
+
+            <div id="history-list" class="section-stack" style="gap:12px;"></div>
+        </section>
+
+        <!-- =====================================================================
+             ABA 4: ELENCO (JOGADORES & GOLEIROS)
+        ====================================================================== -->
+        <section id="tab-roster" class="section-stack hidden">
+            <div class="card card-padded">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                    <h2 class="card-title" style="color:var(--emerald-hover);">Cadastrar Jogador / Goleiro</h2>
+                    <button type="button" onclick="openBulkRosterModal()" style="font-size:12px; font-weight:800; color:var(--emerald-hover);">📋 Colar Lista WhatsApp</button>
+                </div>
+
+                <form onsubmit="handleAddRosterPlayer(event)" style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <input type="text" id="roster-new-name" placeholder="Nome do jogador..." required class="input-ctrl" style="flex:1; min-width:180px;">
+                    <select id="roster-new-role" class="input-ctrl" style="width:auto;">
+                        <option value="LINE">Linha</option>
+                        <option value="GK">Goleiro</option>
+                        <option value="BOTH">Linha e Goleiro</option>
+                    </select>
+                    <button type="submit" class="btn-primary-lg" style="width:auto; padding:10px 18px; font-size:13px;">Adicionar</button>
+                </form>
+            </div>
+
+            <div class="card card-padded">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+                    <input type="text" id="roster-search" oninput="renderRosterTab()" placeholder="Buscar jogador no elenco..." class="input-ctrl" style="flex:1; min-width:160px; padding:8px 10px; font-size:12px;">
+                    <div class="segmented">
+                        <button type="button" onclick="setRosterRoleFilter('ALL')" id="rfilter-ALL" class="seg-btn active">Todos</button>
+                        <button type="button" onclick="setRosterRoleFilter('LINE')" id="rfilter-LINE" class="seg-btn">Linha</button>
+                        <button type="button" onclick="setRosterRoleFilter('GK')" id="rfilter-GK" class="seg-btn">Goleiros</button>
+                    </div>
+                </div>
+
+                <div id="roster-grid" class="roster-grid"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODAL: BACKUP, EXPORTAR HTML & EXEMPLOS ================= -->
+    <div id="data-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="card-title">💾 Gerenciar Dados &amp; Exportação</h3>
+                <button type="button" onclick="closeModal('data-modal')" class="btn-circle" style="width:30px; height:30px;">✕</button>
+            </div>
+
+            <p class="card-sub" style="line-height:1.5;">
+                Seus dados ficam salvos automaticamente no navegador. Você pode baixar o aplicativo completo em HTML (já incluindo seus dados atuais) ou salvar um arquivo de backup JSON.
+            </p>
+
+            <button type="button" onclick="exportStandaloneHTML()" class="btn-primary-lg" style="padding:12px; font-size:13px;">
+                ⬇ Exportar App HTML Completo (Offline)
+            </button>
+
+            <button type="button" onclick="exportBackupJSON()" class="btn-pill" style="width:100%; padding:11px; justify-content:center;">
+                📤 Exportar Backup de Dados (JSON)
+            </button>
+
+            <label class="btn-pill" style="width:100%; padding:11px; justify-content:center; cursor:pointer;">
+                📥 Importar Backup (JSON)
+                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+            </label>
+
+            <hr style="border:none; border-top:1px solid var(--border-color);">
+
+            <button type="button" onclick="loadSampleSeasonData()" class="btn-amber-soft" style="width:100%; padding:11px; justify-content:center;">
+                ✨ Carregar Dados de Exemplo (Testar App)
+            </button>
+
+            <button type="button" onclick="confirmClearAllData()" class="btn-own-goal" style="padding:10px; font-size:12px;">
+                🗑️ Apagar Todos os Dados
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: SINCRONIZAÇÃO ONLINE (FIREBASE REALTIME DB) ================= -->
+    <div id="cloud-modal" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width:480px;">
+            <div class="modal-header">
+                <div>
+                    <h3 class="card-title">☁️ Sincronização Online Compartilhada</h3>
+                    <p id="cloud-modal-subtitle" class="card-sub">Firebase Realtime Database • Modo Local ativo</p>
+                </div>
+                <button type="button" onclick="closeModal('cloud-modal')" class="btn-circle" style="width:30px; height:30px;">✕</button>
+            </div>
+
+            <div class="gk-box" style="display:flex; flex-direction:column; gap:10px;">
+                <div>
+                    <label class="field-label">URL do Firebase Realtime Database</label>
+                    <input type="url" id="cloud-db-url-input" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" class="input-ctrl" style="padding:8px 10px; font-size:12px;">
+                </div>
+
+                <div class="form-grid-2" style="gap:8px;">
+                    <div>
+                        <label class="field-label">Sala / Temporada</label>
+                        <input type="text" id="cloud-room-input" placeholder="terca-sexta-2026" class="input-ctrl" style="padding:8px 10px; font-size:12px;">
+                    </div>
+                    <div>
+                        <label class="field-label">Auth / API Key (Opcional)</label>
+                        <input type="password" id="cloud-auth-input" placeholder="Opcional (ex: auth=...)" class="input-ctrl" style="padding:8px 10px; font-size:12px;">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label">PIN de Lançamento (Opcional — trava local de escrita)</label>
+                    <input type="text" id="cloud-pin-input" inputmode="numeric" maxlength="12" placeholder="Deixe vazio para liberar lançamentos a todos" class="input-ctrl" style="padding:8px 10px; font-size:12px;">
+                </div>
+
+                <label style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#e2e8f0; cursor:pointer;">
+                    <input type="checkbox" id="cloud-auto-sync-input" checked>
+                    <span>Sincronizar automaticamente ao salvar/alterar jogos e elenco</span>
+                </label>
+
+                <button type="button" onclick="saveCloudConfigFromModal()" class="btn-primary-lg" style="padding:11px; font-size:13px;">
+                    💾 Salvar Configuração da Sala
+                </button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr; gap:8px;">
+                <button type="button" onclick="syncCloudNow()" class="btn-pill btn-pill-emerald" style="width:100%; padding:11px; justify-content:center;">
+                    🔄 Sincronizar Agora (Mesclar / Atualizar)
+                </button>
+
+                <div class="form-grid-2" style="gap:8px;">
+                    <button type="button" onclick="pushLocalToCloud()" class="btn-pill" style="width:100%; padding:10px; justify-content:center;">
+                        ⬆ Enviar Dados Locais p/ Nuvem
+                    </button>
+                    <button type="button" onclick="pullCloudToLocal()" class="btn-pill" style="width:100%; padding:10px; justify-content:center;">
+                        ⬇ Baixar da Nuvem p/ Este Aparelho
+                    </button>
+                </div>
+            </div>
+
+            <p class="card-sub" style="line-height:1.45;">
+                Por enquanto o app opera em Modo Local neste dispositivo. Quando você configurar a URL do Firebase, a sincronização mescla partidas e jogadores por ID para evitar sobrescrever lançamentos de outros membros.
+            </p>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: SOLICITAR PIN DE LANÇAMENTO ================= -->
+    <div id="cloud-pin-modal" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width:360px;">
+            <div class="modal-header">
+                <h3 class="card-title">🔐 PIN de Lançamento</h3>
+                <button type="button" onclick="cancelCloudPinPrompt()" class="btn-circle" style="width:30px; height:30px;">✕</button>
+            </div>
+            <p class="card-sub">Digite o PIN da sala para confirmar alterações na nuvem.</p>
+            <input type="password" id="cloud-pin-prompt-input" inputmode="numeric" placeholder="Digite o PIN..." class="input-ctrl" onkeydown="if(event.key==='Enter'){ event.preventDefault(); confirmCloudPinPrompt(); }">
+            <div style="display:flex; gap:8px;">
+                <button type="button" onclick="cancelCloudPinPrompt()" class="btn-pill" style="flex:1; justify-content:center; padding:10px;">Cancelar</button>
+                <button type="button" onclick="confirmCloudPinPrompt()" class="btn-primary-lg" style="flex:1; padding:10px; font-size:13px;">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: IMPORTAR LISTA DE JOGADORES ================= -->
+    <div id="bulk-roster-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="card-title">📋 Importar Lista de Jogadores</h3>
+                <button type="button" onclick="closeModal('bulk-roster-modal')" class="btn-circle" style="width:30px; height:30px;">✕</button>
+            </div>
+            <p class="card-sub">Cole a lista do WhatsApp (um nome por linha ou separados por vírgula). Números como "1 - João" são limpos automaticamente.</p>
+            <textarea id="bulk-roster-text" rows="6" placeholder="1 - Carlos&#10;2 - Rafael&#10;3 - Bruno" class="input-ctrl" style="font-weight:500;"></textarea>
+            <div style="display:flex; gap:8px;">
+                <select id="bulk-roster-role" class="input-ctrl" style="width:auto;">
+                    <option value="LINE">Linha</option>
+                    <option value="GK">Goleiro</option>
+                    <option value="BOTH">Linha/Gol</option>
+                </select>
+                <button type="button" onclick="processBulkRoster()" class="btn-primary-lg" style="padding:10px; font-size:13px;">Importar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: NOVO JOGADOR RÁPIDO NA SÚMULA ================= -->
+    <div id="quick-player-modal" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width:360px;">
+            <div class="modal-header">
+                <h3 id="quick-player-title" class="card-title">Novo Jogador na Súmula</h3>
+                <button type="button" onclick="closeModal('quick-player-modal')" class="btn-circle" style="width:30px; height:30px;">✕</button>
+            </div>
+            <form onsubmit="submitQuickPlayerForMatch(event)" style="display:flex; flex-direction:column; gap:10px;">
+                <input type="text" id="quick-player-name-input" placeholder="Nome do jogador..." required class="input-ctrl">
+                <button type="submit" class="btn-primary-lg" style="padding:12px; font-size:13px;">Salvar e Escalar Agora</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: PERFIL INDIVIDUAL DO JOGADOR ================= -->
+    <div id="player-profile-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header" style="border-bottom:1px solid var(--border-color); padding-bottom:10px;">
+                <div>
+                    <div style="display:flex; gap:6px; margin-bottom:4px;">
+                        <span id="profile-role-badge" class="badge badge-emerald">Linha</span>
+                        <span id="profile-period-badge" class="badge badge-amber">Anual 2026</span>
+                    </div>
+                    <h3 id="profile-name" class="awards-heading" style="font-size:18px;">Jogador</h3>
+                </div>
+                <button type="button" onclick="closeModal('player-profile-modal')" class="btn-circle" style="width:32px; height:32px;">✕</button>
+            </div>
+            <div id="profile-stats-body" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST DE NOTIFICAÇÃO ================= -->
+    <div id="toast" class="toast">
+        <span id="toast-message">Ação realizada!</span>
+    </div>
+
+    <!-- ================= JAVASCRIPT EMBUTIDO ================= -->
+    <script id="embedded-seed-data" type="application/json">null</script>
+    <script id="embedded-cloud-config" type="application/json">null</script>
+    <script>
+        const STORAGE_KEY = 'temporada_pelada_terca_sexta_v1';
+        const CLOUD_CONFIG_KEY = 'temporada_pelada_cloud_cfg_v1';
+
+        let db = {
+            players: [],
+            matches: [],
+            updatedAt: 0
+        };
+
+        let cloudConfig = {
+            dbUrl: '',
+            room: 'terca-sexta-2026',
+            authKey: '',
+            pin: '',
+            autoSync: true,
+            lastSyncAt: null
+        };
+
+        let cloudStatus = 'LOCAL'; // 'LOCAL' | 'SYNCED' | 'SYNCING' | 'ERROR'
+        let cloudStatusDetail = 'Modo Local ativo';
+        let pendingPinResolver = null;
+        let isApplyingRemoteState = false;
+        let lastCloudWriteAt = 0;
+        let cloudPollTimer = null;
+
+        const MONTH_NAMES = {
+            '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
+            '05': 'Maio', '06': 'Junho', '07': 'Julho', '08': 'Agosto',
+            '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
+        };
+        const MONTH_SHORT = {
+            '01': 'Jan', '02': 'Fev', '03': 'Mar', '04': 'Abr',
+            '05': 'Mai', '06': 'Jun', '07': 'Jul', '08': 'Ago',
+            '09': 'Set', '10': 'Out', '11': 'Nov', '12': 'Dez'
+        };
+
+        let periodMode = 'ANNUAL'; // 'ANNUAL' | 'MONTHLY'
+        let filterYear = new Date().getFullYear().toString();
+        let filterMonth = String(new Date().getMonth() + 1).padStart(2, '0');
+        let filterDay = 'ALL'; // 'ALL' | 'TERCA' | 'SEXTA'
+        let rosterRoleFilter = 'ALL';
+        let gkMinGamesManual = false;
+        let mbmCollapsed = false;
+
+        let editingMatchId = null;
+        let draftMatch = createEmptyDraftMatch();
+        let quickPlayerContext = { team: 'A', role: 'LINE' };
+
+        function detectWeekdayFromDate(dateStr) {
+            if (!dateStr) return 'TERCA';
+            const parts = dateStr.split('-').map(Number);
+            if (parts.length !== 3) return 'TERCA';
+            const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+            const day = dt.getDay();
+            if (day === 2) return 'TERCA';
+            if (day === 5) return 'SEXTA';
+            return 'OUTRO';
+        }
+
+        function createEmptyDraftMatch() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const dateStr = `${yyyy}-${mm}-${dd}`;
+            return {
+                date: dateStr,
+                weekday: detectWeekdayFromDate(dateStr),
+                teamAName: 'Time Verde',
+                teamAColor: '#10b981',
+                gkA: '',
+                lineA: [],
+                goalsA: {},
+                ownGoalsA: 0,
+                targetScoreA: 0,
+                teamBName: 'Time Preto',
+                teamBColor: '#38bdf8',
+                gkB: '',
+                lineB: [],
+                goalsB: {},
+                ownGoalsB: 0,
+                targetScoreB: 0,
+                useTargetScore: false
+            };
+        }
+
+        function getTeamDistributedGoals(side) {
+            const goalsMap = side === 'A' ? draftMatch.goalsA : draftMatch.goalsB;
+            const ownGoals = side === 'A' ? (draftMatch.ownGoalsA || 0) : (draftMatch.ownGoalsB || 0);
+            const playerGoalsSum = Object.values(goalsMap).reduce((acc, v) => acc + (Number(v) || 0), 0);
+            return playerGoalsSum + ownGoals;
+        }
+
+        function getMatchDuplicateIssues(matchObj) {
+            if (!matchObj || !matchObj.teamA || !matchObj.teamB) return [];
+            const issues = [];
+            const getPName = (id) => {
+                const p = db.players.find(pl => pl.id === id);
+                return p ? p.name : 'Jogador';
+            };
+
+            const rolesA = new Map();
+            if (matchObj.teamA.gkId) rolesA.set(matchObj.teamA.gkId, 'Goleiro');
+            (matchObj.teamA.lineIds || []).forEach(id => {
+                if (rolesA.has(id)) {
+                    issues.push(`${getPName(id)} aparece duplicado em ${matchObj.teamA.name} (Goleiro e Linha).`);
+                } else {
+                    rolesA.set(id, 'Linha');
+                }
+            });
+
+            const rolesB = new Map();
+            if (matchObj.teamB.gkId) rolesB.set(matchObj.teamB.gkId, 'Goleiro');
+            (matchObj.teamB.lineIds || []).forEach(id => {
+                if (rolesB.has(id)) {
+                    issues.push(`${getPName(id)} aparece duplicado em ${matchObj.teamB.name} (Goleiro e Linha).`);
+                } else {
+                    rolesB.set(id, 'Linha');
+                }
+            });
+
+            rolesA.forEach((roleA, id) => {
+                if (rolesB.has(id)) {
+                    const roleB = rolesB.get(id);
+                    issues.push(`${getPName(id)} está escalado nos dois times (${matchObj.teamA.name} [${roleA}] e ${matchObj.teamB.name} [${roleB}]).`);
+                }
+            });
+
+            return issues;
+        }
+
+        function isMatchRecordConsistent(matchObj) {
+            if (!matchObj || !matchObj.teamA || !matchObj.teamB) return false;
+            const sumA = Object.values(matchObj.teamA.goalsByPlayer || {}).reduce((a, b) => a + (Number(b) || 0), 0) + (Number(matchObj.teamA.ownGoals) || 0);
+            const sumB = Object.values(matchObj.teamB.goalsByPlayer || {}).reduce((a, b) => a + (Number(b) || 0), 0) + (Number(matchObj.teamB.ownGoals) || 0);
+            const goalsOk = sumA === Number(matchObj.teamA.score) && sumB === Number(matchObj.teamB.score);
+            const noDuplicates = getMatchDuplicateIssues(matchObj).length === 0;
+            return goalsOk && noDuplicates;
+        }
+
+        /* ================= INICIALIZAÇÃO SEGURA ================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                loadCloudConfig();
+                loadDB();
+                initYearFilter();
+                const monthEl = document.getElementById('global-month-filter');
+                if (monthEl) monthEl.value = filterMonth;
+                syncPeriodControlsUI();
+                syncDraftToForm();
+                updateCloudStatusUI();
+                renderAll();
+                startCloudPolling();
+                if (isCloudConfigured() && navigator.onLine !== false) {
+                    syncCloudNow({ silent: true, skipPin: true });
+                }
+            } catch (err) {
+                console.error('Erro na inicialização:', err);
+                db = { players: [], matches: [], updatedAt: Date.now() };
+                try {
+                    initYearFilter();
+                    syncDraftToForm();
+                    updateCloudStatusUI();
+                    renderAll();
+                } catch (e2) {
+                    console.error(e2);
+                }
+            }
+        });
+
+        function loadDB() {
+            let loaded = false;
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.players) && Array.isArray(parsed.matches)) {
+                        db.players = parsed.players;
+                        db.matches = parsed.matches;
+                        db.updatedAt = Number(parsed.updatedAt) || 0;
+                        loaded = true;
+                    }
+                }
+            } catch (e) {
+                console.warn('localStorage indisponível ou corrompido, verificando dados embutidos.');
+            }
+
+            if (!loaded) {
+                try {
+                    const seedEl = document.getElementById('embedded-seed-data');
+                    if (seedEl && seedEl.textContent && seedEl.textContent.trim() !== 'null') {
+                        const seedParsed = JSON.parse(seedEl.textContent);
+                        if (seedParsed && Array.isArray(seedParsed.players) && Array.isArray(seedParsed.matches)) {
+                            db.players = seedParsed.players;
+                            db.matches = seedParsed.matches;
+                            db.updatedAt = Number(seedParsed.updatedAt) || Date.now();
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Erro ao ler seed embutido:', e);
+                }
+            }
+        }
+
+        function saveDB(options = {}) {
+            if (!isApplyingRemoteState) {
+                db.updatedAt = Date.now();
+            }
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            } catch (e) {
+                console.warn('Não foi possível salvar no localStorage:', e);
+            }
+
+            if (!isApplyingRemoteState && !options.skipCloud && isCloudConfigured() && cloudConfig.autoSync) {
+                scheduleCloudAutoPush();
+            }
+        }
+
+        /* ================= SINCRONIZAÇÃO ONLINE (FIREBASE REALTIME DB) ================= */
+        function sanitizeRoomName(roomStr) {
+            const cleaned = (roomStr || 'terca-sexta-2026')
+                .trim()
+                .toLowerCase()
+                .replace(/[^a-z0-9_-]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+            return cleaned || 'terca-sexta-2026';
+        }
+
+        function normalizeFirebaseBaseUrl(urlStr) {
+            return (urlStr || '').trim().replace(/\/+$/, '');
+        }
+
+        function isCloudConfigured() {
+            const url = normalizeFirebaseBaseUrl(cloudConfig.dbUrl);
+            return /^https:\/\/[a-z0-9.-]+(\/.*)?$/i.test(url);
+        }
+
+        function loadCloudConfig() {
+            let loaded = false;
+            try {
+                const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        cloudConfig = {
+                            dbUrl: parsed.dbUrl || '',
+                            room: sanitizeRoomName(parsed.room || 'terca-sexta-2026'),
+                            authKey: parsed.authKey || '',
+                            pin: parsed.pin || '',
+                            autoSync: parsed.autoSync !== false,
+                            lastSyncAt: parsed.lastSyncAt || null
+                        };
+                        loaded = true;
+                    }
+                }
+            } catch (e) {
+                console.warn('Erro ao ler configuração da nuvem no localStorage:', e);
+            }
+
+            if (!loaded) {
+                try {
+                    const cfgEl = document.getElementById('embedded-cloud-config');
+                    if (cfgEl && cfgEl.textContent && cfgEl.textContent.trim() !== 'null') {
+                        const parsed = JSON.parse(cfgEl.textContent);
+                        if (parsed && typeof parsed === 'object') {
+                            cloudConfig = {
+                                dbUrl: parsed.dbUrl || '',
+                                room: sanitizeRoomName(parsed.room || 'terca-sexta-2026'),
+                                authKey: parsed.authKey || '',
+                                pin: parsed.pin || '',
+                                autoSync: parsed.autoSync !== false,
+                                lastSyncAt: parsed.lastSyncAt || null
+                            };
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Erro ao ler configuração embutida da nuvem:', e);
+                }
+            }
+
+            if (!isCloudConfigured()) {
+                cloudStatus = 'LOCAL';
+                cloudStatusDetail = 'Modo Local ativo';
+            }
+        }
+
+        function saveCloudConfigStorage() {
+            cloudConfig.room = sanitizeRoomName(cloudConfig.room);
+            cloudConfig.dbUrl = normalizeFirebaseBaseUrl(cloudConfig.dbUrl);
+            try {
+                localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloudConfig));
+            } catch (e) {
+                console.warn('Não foi possível salvar configuração da nuvem:', e);
+            }
+        }
+
+        function updateCloudStatusUI() {
+            const btn = document.getElementById('cloud-status-btn');
+            const label = document.getElementById('cloud-status-label');
+            const sub = document.getElementById('cloud-modal-subtitle');
+            if (!btn || !label) return;
+
+            btn.classList.remove('btn-pill-local', 'btn-pill-synced', 'btn-pill-syncing', 'btn-pill-error');
+
+            if (!isCloudConfigured()) {
+                cloudStatus = 'LOCAL';
+                btn.classList.add('btn-pill-local');
+                label.textContent = 'Local';
+                if (sub) sub.textContent = 'Firebase Realtime Database • Modo Local ativo';
+                return;
+            }
+
+            if (cloudStatus === 'SYNCING') {
+                btn.classList.add('btn-pill-syncing');
+                label.textContent = 'Sincronizando...';
+                if (sub) sub.textContent = `Sala "${cloudConfig.room}" • Sincronizando com a nuvem...`;
+            } else if (cloudStatus === 'ERROR') {
+                btn.classList.add('btn-pill-error');
+                label.textContent = 'Erro Nuvem';
+                if (sub) sub.textContent = `Sala "${cloudConfig.room}" • ${cloudStatusDetail}`;
+            } else {
+                cloudStatus = 'SYNCED';
+                btn.classList.add('btn-pill-synced');
+                label.textContent = 'Sincronizado';
+                const timeTxt = cloudConfig.lastSyncAt
+                    ? new Date(cloudConfig.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+                    : 'agora';
+                if (sub) sub.textContent = `Sala "${cloudConfig.room}" • Sincronizado às ${timeTxt}`;
+            }
+        }
+
+        function openCloudModal() {
+            document.getElementById('cloud-db-url-input').value = cloudConfig.dbUrl || '';
+            document.getElementById('cloud-room-input').value = cloudConfig.room || 'terca-sexta-2026';
+            document.getElementById('cloud-auth-input').value = cloudConfig.authKey || '';
+            document.getElementById('cloud-pin-input').value = cloudConfig.pin || '';
+            document.getElementById('cloud-auto-sync-input').checked = cloudConfig.autoSync !== false;
+            updateCloudStatusUI();
+            document.getElementById('cloud-modal').classList.remove('hidden');
+        }
+
+        function saveCloudConfigFromModal() {
+            const rawUrl = normalizeFirebaseBaseUrl(document.getElementById('cloud-db-url-input').value);
+            const rawRoom = sanitizeRoomName(document.getElementById('cloud-room-input').value);
+            const rawAuth = document.getElementById('cloud-auth-input').value.trim();
+            const rawPin = document.getElementById('cloud-pin-input').value.trim();
+            const autoSync = document.getElementById('cloud-auto-sync-input').checked;
+
+            if (rawUrl && !/^https:\/\/[a-z0-9.-]+(\/.*)?$/i.test(rawUrl)) {
+                showToast('URL do Firebase inválida. Use https://...firebaseio.com');
+                return;
+            }
+
+            cloudConfig.dbUrl = rawUrl;
+            cloudConfig.room = rawRoom;
+            cloudConfig.authKey = rawAuth;
+            cloudConfig.pin = rawPin;
+            cloudConfig.autoSync = autoSync;
+            saveCloudConfigStorage();
+
+            if (!isCloudConfigured()) {
+                cloudStatus = 'LOCAL';
+                cloudStatusDetail = 'Modo Local ativo';
+                updateCloudStatusUI();
+                showToast('Configuração salva em Modo Local');
+                return;
+            }
+
+            updateCloudStatusUI();
+            showToast(`Sala "${cloudConfig.room}" configurada!`);
+            syncCloudNow({ silent: false, skipPin: true });
+        }
+
+        function buildFirebaseRoomEndpoint() {
+            const base = normalizeFirebaseBaseUrl(cloudConfig.dbUrl);
+            const room = encodeURIComponent(sanitizeRoomName(cloudConfig.room));
+            let endpoint = `${base}/temporada_pelada/${room}.json`;
+            if (cloudConfig.authKey) {
+                const token = cloudConfig.authKey.replace(/^[?&]auth=/i, '');
+                endpoint += `?auth=${encodeURIComponent(token)}`;
+            }
+            return endpoint;
+        }
+
+        async function requestCloudPinIfNeeded() {
+            const requiredPin = (cloudConfig.pin || '').trim();
+            if (!requiredPin) return true;
+
+            return new Promise((resolve) => {
+                pendingPinResolver = resolve;
+                const input = document.getElementById('cloud-pin-prompt-input');
+                input.value = '';
+                document.getElementById('cloud-pin-modal').classList.remove('hidden');
+                setTimeout(() => input.focus(), 50);
+            });
+        }
+
+        function confirmCloudPinPrompt() {
+            const entered = document.getElementById('cloud-pin-prompt-input').value.trim();
+            const requiredPin = (cloudConfig.pin || '').trim();
+            document.getElementById('cloud-pin-modal').classList.add('hidden');
+            const resolver = pendingPinResolver;
+            pendingPinResolver = null;
+
+            if (entered !== requiredPin) {
+                showToast('PIN incorreto! Lançamento na nuvem cancelado.');
+                if (resolver) resolver(false);
+                return;
+            }
+            if (resolver) resolver(true);
+        }
+
+        function cancelCloudPinPrompt() {
+            document.getElementById('cloud-pin-modal').classList.add('hidden');
+            const resolver = pendingPinResolver;
+            pendingPinResolver = null;
+            if (resolver) resolver(false);
+        }
+
+        async function fetchCloudRoomData() {
+            const endpoint = buildFirebaseRoomEndpoint();
+            const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status}`);
+            }
+            const data = await res.json();
+            if (!data) return null;
+            return {
+                players: Array.isArray(data.players) ? data.players : [],
+                matches: Array.isArray(data.matches) ? data.matches : [],
+                updatedAt: Number(data.updatedAt) || 0
+            };
+        }
+
+        async function writeCloudRoomData(payloadObj) {
+            const endpoint = buildFirebaseRoomEndpoint();
+            const body = {
+                players: Array.isArray(payloadObj.players) ? payloadObj.players : [],
+                matches: Array.isArray(payloadObj.matches) ? payloadObj.matches : [],
+                updatedAt: Number(payloadObj.updatedAt) || Date.now(),
+                room: sanitizeRoomName(cloudConfig.room)
+            };
+            const res = await fetch(endpoint, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status}`);
+            }
+            lastCloudWriteAt = Date.now();
+            cloudConfig.lastSyncAt = Date.now();
+            saveCloudConfigStorage();
+            return body;
+        }
+
+        // Mescla por ID para evitar que dois lançamentos simultâneos apaguem um ao outro
+        function mergePlayersAndMatches(localDb, remoteDb) {
+            const playerMap = new Map();
+            (remoteDb.players || []).forEach(p => {
+                if (p && p.id) playerMap.set(p.id, p);
+            });
+            (localDb.players || []).forEach(p => {
+                if (p && p.id) playerMap.set(p.id, p);
+            });
+
+            const matchMap = new Map();
+            (remoteDb.matches || []).forEach(m => {
+                if (m && m.id) matchMap.set(m.id, m);
+            });
+            (localDb.matches || []).forEach(m => {
+                if (m && m.id) matchMap.set(m.id, m);
+            });
+
+            return {
+                players: Array.from(playerMap.values()),
+                matches: Array.from(matchMap.values()),
+                updatedAt: Math.max(Number(localDb.updatedAt) || 0, Number(remoteDb.updatedAt) || 0, Date.now())
+            };
+        }
+
+        function applyRemoteStateToApp(remoteData) {
+            isApplyingRemoteState = true;
+            try {
+                db.players = Array.isArray(remoteData.players) ? remoteData.players : [];
+                db.matches = Array.isArray(remoteData.matches) ? remoteData.matches : [];
+                db.updatedAt = Number(remoteData.updatedAt) || Date.now();
+                saveDB({ skipCloud: true });
+                initYearFilter();
+                renderAll();
+            } finally {
+                isApplyingRemoteState = false;
+            }
+        }
+
+        async function syncCloudNow(opts = {}) {
+            if (!isCloudConfigured()) {
+                if (!opts.silent) showToast('Configure a URL do Firebase Realtime Database primeiro');
+                openCloudModal();
+                return;
+            }
+
+            if (!opts.skipPin) {
+                const allowed = await requestCloudPinIfNeeded();
+                if (!allowed) return;
+            }
+
+            cloudStatus = 'SYNCING';
+            cloudStatusDetail = 'Sincronizando...';
+            updateCloudStatusUI();
+
+            try {
+                const remote = await fetchCloudRoomData();
+                if (!remote) {
+                    if (db.players.length > 0 || db.matches.length > 0) {
+                        await writeCloudRoomData(db);
+                    }
+                    cloudStatus = 'SYNCED';
+                    cloudConfig.lastSyncAt = Date.now();
+                    saveCloudConfigStorage();
+                    updateCloudStatusUI();
+                    if (!opts.silent) showToast('Sala inicializada na nuvem!');
+                    return;
+                }
+
+                const merged = mergePlayersAndMatches(db, remote);
+                applyRemoteStateToApp(merged);
+                await writeCloudRoomData(merged);
+                cloudStatus = 'SYNCED';
+                updateCloudStatusUI();
+                if (!opts.silent) showToast('Sincronização concluída!');
+            } catch (err) {
+                console.error('Erro na sincronização com Firebase:', err);
+                cloudStatus = 'ERROR';
+                cloudStatusDetail = 'Falha de conexão ou regra do banco';
+                updateCloudStatusUI();
+                if (!opts.silent) showToast('Sem conexão ou erro ao acessar a nuvem. Dados salvos localmente.');
+            }
+        }
+
+        async function pushLocalToCloud() {
+            if (!isCloudConfigured()) {
+                showToast('Configure a URL do Firebase Realtime Database primeiro');
+                return;
+            }
+            const allowed = await requestCloudPinIfNeeded();
+            if (!allowed) return;
+
+            cloudStatus = 'SYNCING';
+            cloudStatusDetail = 'Enviando dados locais...';
+            updateCloudStatusUI();
+
+            try {
+                const remote = await fetchCloudRoomData();
+                const payload = remote ? mergePlayersAndMatches(db, remote) : { ...db, updatedAt: Date.now() };
+                db.players = payload.players;
+                db.matches = payload.matches;
+                db.updatedAt = payload.updatedAt;
+                saveDB({ skipCloud: true });
+                await writeCloudRoomData(payload);
+                initYearFilter();
+                renderAll();
+                cloudStatus = 'SYNCED';
+                updateCloudStatusUI();
+                showToast('Dados enviados e mesclados na nuvem!');
+            } catch (err) {
+                console.error('Erro ao enviar dados para nuvem:', err);
+                cloudStatus = 'ERROR';
+                cloudStatusDetail = 'Falha ao enviar para nuvem';
+                updateCloudStatusUI();
+                showToast('Erro ao enviar dados para a nuvem');
+            }
+        }
+
+        async function pullCloudToLocal() {
+            if (!isCloudConfigured()) {
+                showToast('Configure a URL do Firebase Realtime Database primeiro');
+                return;
+            }
+
+            cloudStatus = 'SYNCING';
+            cloudStatusDetail = 'Baixando dados da nuvem...';
+            updateCloudStatusUI();
+
+            try {
+                const remote = await fetchCloudRoomData();
+                if (!remote) {
+                    cloudStatus = 'SYNCED';
+                    cloudConfig.lastSyncAt = Date.now();
+                    saveCloudConfigStorage();
+                    updateCloudStatusUI();
+                    showToast('A sala na nuvem ainda está vazia');
+                    return;
+                }
+                applyRemoteStateToApp(remote);
+                cloudStatus = 'SYNCED';
+                cloudConfig.lastSyncAt = Date.now();
+                saveCloudConfigStorage();
+                updateCloudStatusUI();
+                showToast('Dados baixados da nuvem para este aparelho!');
+            } catch (err) {
+                console.error('Erro ao baixar dados da nuvem:', err);
+                cloudStatus = 'ERROR';
+                cloudStatusDetail = 'Falha ao baixar da nuvem';
+                updateCloudStatusUI();
+                showToast('Erro ao baixar dados da nuvem');
+            }
+        }
+
+        let autoPushTimer = null;
+        function scheduleCloudAutoPush() {
+            if (!isCloudConfigured() || !cloudConfig.autoSync) return;
+            clearTimeout(autoPushTimer);
+            autoPushTimer = setTimeout(async () => {
+                cloudStatus = 'SYNCING';
+                cloudStatusDetail = 'Salvando na nuvem...';
+                updateCloudStatusUI();
+                try {
+                    const remote = await fetchCloudRoomData();
+                    const payload = remote ? mergePlayersAndMatches(db, remote) : { ...db, updatedAt: Date.now() };
+                    db.players = payload.players;
+                    db.matches = payload.matches;
+                    db.updatedAt = payload.updatedAt;
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+                    } catch (e) {}
+                    await writeCloudRoomData(payload);
+                    cloudStatus = 'SYNCED';
+                    updateCloudStatusUI();
+                } catch (err) {
+                    console.warn('Auto-sync falhou, mantendo local:', err);
+                    cloudStatus = 'ERROR';
+                    cloudStatusDetail = 'Pendente / Offline (salvo localmente)';
+                    updateCloudStatusUI();
+                }
+            }, 400);
+        }
+
+        function startCloudPolling() {
+            if (cloudPollTimer) clearInterval(cloudPollTimer);
+            cloudPollTimer = setInterval(async () => {
+                if (!isCloudConfigured()) return;
+                if (Date.now() - lastCloudWriteAt < 4000) return;
+                try {
+                    const remote = await fetchCloudRoomData();
+                    if (!remote) return;
+                    const localTs = Number(db.updatedAt) || 0;
+                    const remoteTs = Number(remote.updatedAt) || 0;
+                    if (remoteTs > localTs) {
+                        const merged = mergePlayersAndMatches(db, remote);
+                        applyRemoteStateToApp(merged);
+                        cloudStatus = 'SYNCED';
+                        cloudConfig.lastSyncAt = Date.now();
+                        saveCloudConfigStorage();
+                        updateCloudStatusUI();
+                    }
+                } catch (e) {
+                    // Silencioso em polling periódico
+                }
+            }, 15000);
+        }
+
+        /* ================= EXPORTAR APP HTML AUTÔNOMO ================= */
+        function exportStandaloneHTML() {
+            try {
+                const clone = document.documentElement.cloneNode(true);
+                const seedScript = clone.querySelector('#embedded-seed-data');
+                if (seedScript) {
+                    seedScript.textContent = JSON.stringify(db).replace(/<\//g, '<\\/');
+                }
+                const cloudScript = clone.querySelector('#embedded-cloud-config');
+                if (cloudScript) {
+                    cloudScript.textContent = JSON.stringify(cloudConfig).replace(/<\//g, '<\\/');
+                }
+                const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const dateTag = new Date().toISOString().slice(0, 10);
+                a.href = url;
+                a.download = `Temporada_Pelada_${dateTag}.html`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Arquivo HTML completo exportado!');
+            } catch (err) {
+                console.error('Erro ao exportar HTML:', err);
+                showToast('Erro ao exportar HTML');
+            }
+        }
+
+        /* ================= FILTROS GLOBAIS ================= */
+        function initYearFilter() {
+            const select = document.getElementById('global-year-filter');
+            const currentYear = new Date().getFullYear();
+            const years = new Set([currentYear.toString(), (currentYear - 1).toString(), (currentYear + 1).toString()]);
+
+            db.matches.forEach(m => {
+                if (m.date && m.date.length >= 4) {
+                    years.add(m.date.substring(0, 4));
+                }
+            });
+
+            const sortedYears = Array.from(years).sort((a, b) => b.localeCompare(a));
+            if (!sortedYears.includes(filterYear)) {
+                filterYear = sortedYears[0];
+            }
+            select.innerHTML = sortedYears.map(y => `<option value="${y}" ${y === filterYear ? 'selected' : ''}>${y}</option>`).join('');
+        }
+
+        function setPeriodMode(mode) {
+            periodMode = mode;
+            if (!gkMinGamesManual) {
+                document.getElementById('gk-min-games').value = mode === 'MONTHLY' ? '1' : '2';
+            }
+            syncPeriodControlsUI();
+            renderAll();
+        }
+
+        function selectSpecificMonth(monthStr) {
+            periodMode = 'MONTHLY';
+            filterMonth = monthStr;
+            document.getElementById('global-month-filter').value = monthStr;
+            if (!gkMinGamesManual) {
+                document.getElementById('gk-min-games').value = '1';
+            }
+            syncPeriodControlsUI();
+            renderAll();
+        }
+
+        function stepMonth(delta) {
+            let y = parseInt(filterYear, 10) || new Date().getFullYear();
+            let m = parseInt(filterMonth, 10) + delta;
+            if (m < 1) { m = 12; y -= 1; }
+            else if (m > 12) { m = 1; y += 1; }
+
+            filterYear = String(y);
+            filterMonth = String(m).padStart(2, '0');
+
+            const yearSelect = document.getElementById('global-year-filter');
+            if (!Array.from(yearSelect.options).some(o => o.value === filterYear)) {
+                const opt = document.createElement('option');
+                opt.value = filterYear;
+                opt.textContent = filterYear;
+                yearSelect.appendChild(opt);
+            }
+            yearSelect.value = filterYear;
+            document.getElementById('global-month-filter').value = filterMonth;
+            renderAll();
+        }
+
+        function onGkMinGamesManualChange() {
+            gkMinGamesManual = true;
+        }
+
+        function syncPeriodControlsUI() {
+            const btnAnnual = document.getElementById('period-mode-ANNUAL');
+            const btnMonthly = document.getElementById('period-mode-MONTHLY');
+            const monthWrapper = document.getElementById('global-month-wrapper');
+
+            if (periodMode === 'MONTHLY') {
+                btnMonthly.className = 'seg-btn active';
+                btnAnnual.className = 'seg-btn';
+                monthWrapper.classList.remove('hidden');
+            } else {
+                btnAnnual.className = 'seg-btn active';
+                btnMonthly.className = 'seg-btn';
+                monthWrapper.classList.add('hidden');
+            }
+        }
+
+        function updateGlobalFilters() {
+            filterYear = document.getElementById('global-year-filter').value;
+            filterMonth = document.getElementById('global-month-filter').value;
+            renderAll();
+        }
+
+        function setDayFilter(day) {
+            filterDay = day;
+            ['ALL', 'TERCA', 'SEXTA'].forEach(d => {
+                const btn = document.getElementById(`day-filter-${d}`);
+                btn.className = d === day ? 'seg-btn active' : 'seg-btn';
+            });
+            renderAll();
+        }
+
+        function getFilteredMatches() {
+            return db.matches.filter(m => {
+                if (!m.date || m.date.length < 7) return false;
+                const matchYear = m.date.substring(0, 4);
+                const matchMonth = m.date.substring(5, 7);
+                if (matchYear !== filterYear) return false;
+                if (periodMode === 'MONTHLY' && matchMonth !== filterMonth) return false;
+                if (filterDay !== 'ALL' && m.weekday !== filterDay) return false;
+                return true;
+            });
+        }
+
+        /* ================= MOTOR DE ESTATÍSTICAS ================= */
+        function computeSeasonStats(matchesList) {
+            const playerStats = {};
+            const gkStats = {};
+            const teamStats = {};
+
+            const getPlayerName = (id) => {
+                const p = db.players.find(pl => pl.id === id);
+                return p ? p.name : 'Jogador Removido';
+            };
+
+            const ensurePlayer = (id) => {
+                if (!id) return null;
+                if (!playerStats[id]) {
+                    playerStats[id] = { id, name: getPlayerName(id), games: 0, wins: 0, draws: 0, losses: 0, goals: 0 };
+                }
+                return playerStats[id];
+            };
+
+            const ensureGK = (id) => {
+                if (!id) return null;
+                if (!gkStats[id]) {
+                    gkStats[id] = { id, name: getPlayerName(id), games: 0, wins: 0, draws: 0, losses: 0, goalsAgainst: 0 };
+                }
+                return gkStats[id];
+            };
+
+            const ensureTeam = (name, color) => {
+                const cleanName = (name || 'Time').trim();
+                const key = cleanName.toLowerCase();
+                if (!teamStats[key]) {
+                    teamStats[key] = { name: cleanName, color: color || '#10b981', games: 0, wins: 0, draws: 0, losses: 0, gf: 0, ga: 0 };
+                }
+                return teamStats[key];
+            };
+
+            matchesList.forEach(m => {
+                const scoreA = Number(m.teamA.score) || 0;
+                const scoreB = Number(m.teamB.score) || 0;
+
+                const resA = scoreA > scoreB ? 'W' : (scoreA < scoreB ? 'L' : 'D');
+                const resB = scoreB > scoreA ? 'W' : (scoreB < scoreA ? 'L' : 'D');
+
+                const tA = ensureTeam(m.teamA.name, m.teamA.color);
+                const tB = ensureTeam(m.teamB.name, m.teamB.color);
+
+                tA.games++; tA.gf += scoreA; tA.ga += scoreB;
+                if (resA === 'W') tA.wins++; else if (resA === 'D') tA.draws++; else tA.losses++;
+
+                tB.games++; tB.gf += scoreB; tB.ga += scoreA;
+                if (resB === 'W') tB.wins++; else if (resB === 'D') tB.draws++; else tB.losses++;
+
+                if (m.teamA.gkId) {
+                    const gkA = ensureGK(m.teamA.gkId);
+                    gkA.games++;
+                    gkA.goalsAgainst += scoreB;
+                    if (resA === 'W') gkA.wins++; else if (resA === 'D') gkA.draws++; else gkA.losses++;
+                }
+                if (m.teamB.gkId) {
+                    const gkB = ensureGK(m.teamB.gkId);
+                    gkB.games++;
+                    gkB.goalsAgainst += scoreA;
+                    if (resB === 'W') gkB.wins++; else if (resB === 'D') gkB.draws++; else gkB.losses++;
+                }
+
+                const participantsA = new Set([...(m.teamA.lineIds || [])]);
+                if (m.teamA.gkId) participantsA.add(m.teamA.gkId);
+                participantsA.forEach(pid => {
+                    const ps = ensurePlayer(pid);
+                    ps.games++;
+                    if (resA === 'W') ps.wins++; else if (resA === 'D') ps.draws++; else ps.losses++;
+                    const g = (m.teamA.goalsByPlayer && m.teamA.goalsByPlayer[pid]) ? Number(m.teamA.goalsByPlayer[pid]) : 0;
+                    ps.goals += g;
+                });
+
+                const participantsB = new Set([...(m.teamB.lineIds || [])]);
+                if (m.teamB.gkId) participantsB.add(m.teamB.gkId);
+                participantsB.forEach(pid => {
+                    const ps = ensurePlayer(pid);
+                    ps.games++;
+                    if (resB === 'W') ps.wins++; else if (resB === 'D') ps.draws++; else ps.losses++;
+                    const g = (m.teamB.goalsByPlayer && m.teamB.goalsByPlayer[pid]) ? Number(m.teamB.goalsByPlayer[pid]) : 0;
+                    ps.goals += g;
+                });
+            });
+
+            const playersArr = Object.values(playerStats).map(p => ({
+                ...p,
+                avgGoals: p.games > 0 ? (p.goals / p.games) : 0,
+                winRate: p.games > 0 ? Math.round(((p.wins * 3 + p.draws) / (p.games * 3)) * 100) : 0
+            }));
+
+            const gkArr = Object.values(gkStats).map(g => ({
+                ...g,
+                avgAgainst: g.games > 0 ? (g.goalsAgainst / g.games) : 0
+            }));
+
+            const teamsArr = Object.values(teamStats).map(t => ({
+                ...t,
+                gd: t.gf - t.ga,
+                winRate: t.games > 0 ? Math.round(((t.wins * 3 + t.draws) / (t.games * 3)) * 100) : 0
+            }));
+
+            return { playersArr, gkArr, teamsArr };
+        }
+
+        /* ================= RENDERIZAÇÃO ABA 1: RANKINGS ================= */
+        function renderRankings() {
+            const matches = getFilteredMatches();
+            const { playersArr, gkArr, teamsArr } = computeSeasonStats(matches);
+
+            const dayText = filterDay === 'ALL' ? 'Terça & Sexta' : (filterDay === 'TERCA' ? 'Terças-feiras' : 'Sextas-feiras');
+            const mainTitleEl = document.getElementById('awards-main-title');
+            const badgeEl = document.getElementById('awards-period-badge');
+            const backAnnualBtn = document.getElementById('back-to-annual-btn');
+            const copyMonthlyOverviewBtn = document.getElementById('copy-monthly-summary-btn');
+            const copyRankingWaLabel = document.getElementById('copy-ranking-wa-label');
+
+            if (periodMode === 'MONTHLY') {
+                const mName = MONTH_NAMES[filterMonth];
+                mainTitleEl.innerHTML = `Avaliação Mensal: <span>${mName} / ${filterYear}</span>`;
+                badgeEl.textContent = `Mês ${filterMonth}/${filterYear}`;
+                badgeEl.className = 'badge badge-amber';
+                backAnnualBtn.classList.remove('hidden');
+                copyMonthlyOverviewBtn.classList.add('hidden');
+                copyRankingWaLabel.textContent = `Copiar Ranking ${MONTH_SHORT[filterMonth]}`;
+            } else {
+                mainTitleEl.innerHTML = `Avaliação Anual: <span>Temporada ${filterYear}</span>`;
+                badgeEl.textContent = 'Ano Completo';
+                badgeEl.className = 'badge badge-emerald';
+                backAnnualBtn.classList.add('hidden');
+                copyMonthlyOverviewBtn.classList.remove('hidden');
+                copyRankingWaLabel.textContent = 'Copiar Ranking Anual';
+            }
+
+            document.getElementById('awards-subtitle').textContent = `${dayText} • ${matches.length} partida(s) contabilizada(s)`;
+
+            const minGkGames = Math.max(1, parseInt(document.getElementById('gk-min-games').value, 10) || 1);
+            const eligibleGKs = gkArr.filter(g => g.games >= minGkGames);
+
+            const topScorer = [...playersArr].filter(p => p.goals > 0).sort((a, b) => b.goals - a.goals || b.avgGoals - a.avgGoals)[0];
+            const bestGK = [...eligibleGKs].sort((a, b) => a.avgAgainst - b.avgAgainst || b.games - a.games)[0];
+            const worstGK = [...gkArr].filter(g => g.goalsAgainst > 0).sort((a, b) => b.goalsAgainst - a.goalsAgainst || b.avgAgainst - a.avgAgainst)[0];
+            const bestTeam = [...teamsArr].sort((a, b) => b.wins - a.wins || b.winRate - a.winRate || b.gd - a.gd)[0];
+            const mostWinsPlayer = [...playersArr].filter(p => p.wins > 0).sort((a, b) => b.wins - a.wins || b.winRate - a.winRate)[0];
+            const mostLossesPlayer = [...playersArr].filter(p => p.losses > 0).sort((a, b) => b.losses - a.losses || a.winRate - b.winRate)[0];
+
+            const periodSuffix = periodMode === 'MONTHLY' ? 'do Mês' : 'do Ano';
+
+            const awardsData = [
+                {
+                    title: `Artilheiro ${periodSuffix}`,
+                    icon: '⚽',
+                    cls: 'award-amber',
+                    winner: topScorer ? topScorer.name : 'Sem dados',
+                    stat: topScorer ? `${topScorer.goals} gol${topScorer.goals > 1 ? 's' : ''}` : '-',
+                    sub: topScorer ? `Média de ${topScorer.avgGoals.toFixed(2)} gols/jogo (${topScorer.games}J)` : 'Registre gols nos jogos'
+                },
+                {
+                    title: 'Goleiro Menos Vazado',
+                    icon: '🧤',
+                    cls: 'award-emerald',
+                    winner: bestGK ? bestGK.name : 'Sem dados',
+                    stat: bestGK ? `${bestGK.avgAgainst.toFixed(2)} /jogo` : '-',
+                    sub: bestGK ? `${bestGK.goalsAgainst} sofrido(s) em ${bestGK.games} jogo(s)` : `Mínimo de ${minGkGames} jogo(s) no gol`
+                },
+                {
+                    title: 'Goleiro Mais Vazado',
+                    icon: '🔥',
+                    cls: 'award-rose',
+                    winner: worstGK ? worstGK.name : 'Sem dados',
+                    stat: worstGK ? `${worstGK.goalsAgainst} sofridos` : '-',
+                    sub: worstGK ? `Média de ${worstGK.avgAgainst.toFixed(2)} gols/jogo (${worstGK.games}J)` : 'Nenhum gol sofrido'
+                },
+                {
+                    title: 'Time Mais Vencedor',
+                    icon: '🏆',
+                    cls: 'award-amber',
+                    winner: bestTeam ? bestTeam.name : 'Sem dados',
+                    stat: bestTeam ? `${bestTeam.wins} vitória${bestTeam.wins !== 1 ? 's' : ''}` : '-',
+                    sub: bestTeam ? `${bestTeam.winRate}% de aproveitamento (${bestTeam.games}J)` : 'Aguardando partidas'
+                },
+                {
+                    title: 'Rei das Vitórias',
+                    icon: '👑',
+                    cls: 'award-sky',
+                    winner: mostWinsPlayer ? mostWinsPlayer.name : 'Sem dados',
+                    stat: mostWinsPlayer ? `${mostWinsPlayer.wins} vitória${mostWinsPlayer.wins > 1 ? 's' : ''}` : '-',
+                    sub: mostWinsPlayer ? `${mostWinsPlayer.winRate}% aproveit. em ${mostWinsPlayer.games} jogos` : 'Aguardando partidas'
+                },
+                {
+                    title: 'Mais Derrotas (Lanterna)',
+                    icon: '🔻',
+                    cls: 'award-slate',
+                    winner: mostLossesPlayer ? mostLossesPlayer.name : 'Sem dados',
+                    stat: mostLossesPlayer ? `${mostLossesPlayer.losses} derrota${mostLossesPlayer.losses > 1 ? 's' : ''}` : '-',
+                    sub: mostLossesPlayer ? `${mostLossesPlayer.wins}V - ${mostLossesPlayer.draws}E - ${mostLossesPlayer.losses}D` : 'Aguardando partidas'
+                }
+            ];
+
+            document.getElementById('awards-cards-grid').innerHTML = awardsData.map(card => `
+                <div class="award-card ${card.cls}">
+                    <div class="award-card-head">
+                        <span>${card.title}</span>
+                        <span>${card.icon}</span>
+                    </div>
+                    <div class="award-card-main">
+                        <span class="award-winner">${escapeHtml(card.winner)}</span>
+                        <span class="award-stat">${card.stat}</span>
+                    </div>
+                    <p class="award-sub">${card.sub}</p>
+                </div>
+            `).join('');
+
+            const sortBy = document.getElementById('player-sort-select').value;
+            const sortedPlayers = [...playersArr].sort((a, b) => {
+                if (sortBy === 'goals') return b.goals - a.goals || b.wins - a.wins;
+                if (sortBy === 'wins') return b.wins - a.wins || b.winRate - a.winRate;
+                if (sortBy === 'winRate') return b.winRate - a.winRate || b.wins - a.wins;
+                if (sortBy === 'losses') return b.losses - a.losses || a.winRate - b.winRate;
+                return b.games - a.games || b.wins - a.wins;
+            });
+
+            const pTbody = document.getElementById('players-ranking-tbody');
+            if (sortedPlayers.length === 0) {
+                pTbody.innerHTML = `<tr><td colspan="9" class="t-center c-muted" style="padding:24px;">Nenhuma partida registrada neste filtro. Clique em <strong>Novo Jogo</strong> ou carregue dados de exemplo em <strong>Backup</strong>.</td></tr>`;
+            } else {
+                pTbody.innerHTML = sortedPlayers.map((p, idx) => `
+                    <tr onclick="openPlayerProfile('${p.id}')" class="clickable">
+                        <td class="mono fw-bold c-muted">${idx + 1}º</td>
+                        <td class="fw-bold">${escapeHtml(p.name)}</td>
+                        <td class="t-center mono">${p.games}</td>
+                        <td class="t-center mono fw-bold c-emerald">${p.wins}</td>
+                        <td class="t-center mono c-muted">${p.draws}</td>
+                        <td class="t-center mono fw-bold c-rose">${p.losses}</td>
+                        <td class="t-center mono">${p.winRate}%</td>
+                        <td class="t-center mono fw-black c-amber">${p.goals}</td>
+                        <td class="t-right mono c-muted">${p.avgGoals.toFixed(2)}</td>
+                    </tr>
+                `).join('');
+            }
+
+            const gkSort = document.getElementById('gk-sort-select').value;
+            const sortedGKs = [...eligibleGKs].sort((a, b) => {
+                if (gkSort === 'avgAsc') return a.avgAgainst - b.avgAgainst || b.games - a.games;
+                if (gkSort === 'goalsAgainstDesc') return b.goalsAgainst - a.goalsAgainst || b.avgAgainst - a.avgAgainst;
+                if (gkSort === 'avgDesc') return b.avgAgainst - a.avgAgainst || b.goalsAgainst - a.goalsAgainst;
+                return b.wins - a.wins || a.avgAgainst - b.avgAgainst;
+            });
+
+            const gkTbody = document.getElementById('gk-ranking-tbody');
+            if (sortedGKs.length === 0) {
+                gkTbody.innerHTML = `<tr><td colspan="8" class="t-center c-muted" style="padding:24px;">Nenhum goleiro encontrado com mínimo de ${minGkGames} jogo(s).</td></tr>`;
+            } else {
+                gkTbody.innerHTML = sortedGKs.map((g, idx) => `
+                    <tr onclick="openPlayerProfile('${g.id}')" class="clickable">
+                        <td class="mono fw-bold c-muted">${idx + 1}º</td>
+                        <td class="fw-bold">${escapeHtml(g.name)}</td>
+                        <td class="t-center mono">${g.games}</td>
+                        <td class="t-center mono fw-bold c-emerald">${g.wins}</td>
+                        <td class="t-center mono c-muted">${g.draws}</td>
+                        <td class="t-center mono fw-bold c-rose">${g.losses}</td>
+                        <td class="t-center mono fw-bold c-rose">${g.goalsAgainst}</td>
+                        <td class="t-right mono fw-black c-sky">${g.avgAgainst.toFixed(2)}</td>
+                    </tr>
+                `).join('');
+            }
+
+            const sortedTeams = [...teamsArr].sort((a, b) => b.wins - a.wins || b.winRate - a.winRate || b.gd - a.gd);
+            const tTbody = document.getElementById('teams-ranking-tbody');
+            if (sortedTeams.length === 0) {
+                tTbody.innerHTML = `<tr><td colspan="9" class="t-center c-muted" style="padding:24px;">Nenhum time registrado ainda.</td></tr>`;
+            } else {
+                tTbody.innerHTML = sortedTeams.map(t => `
+                    <tr>
+                        <td class="fw-black" style="display:flex; align-items:center; gap:8px;">
+                            <span style="width:10px; height:10px; border-radius:50%; background-color:${t.color}; display:inline-block;"></span>
+                            <span>${escapeHtml(t.name)}</span>
+                        </td>
+                        <td class="t-center mono">${t.games}</td>
+                        <td class="t-center mono fw-bold c-emerald">${t.wins}</td>
+                        <td class="t-center mono c-muted">${t.draws}</td>
+                        <td class="t-center mono fw-bold c-rose">${t.losses}</td>
+                        <td class="t-center mono">${t.gf}</td>
+                        <td class="t-center mono">${t.ga}</td>
+                        <td class="t-center mono fw-bold ${t.gd >= 0 ? 'c-emerald' : 'c-rose'}">${t.gd > 0 ? '+' + t.gd : t.gd}</td>
+                        <td class="t-right mono fw-black c-amber">${t.winRate}%</td>
+                    </tr>
+                `).join('');
+            }
+
+            renderMonthByMonthOverview();
+        }
+
+        function toggleMonthlyOverviewCollapse() {
+            mbmCollapsed = !mbmCollapsed;
+            const wrapper = document.getElementById('mbm-content-wrapper');
+            const btn = document.getElementById('mbm-toggle-btn');
+            if (mbmCollapsed) {
+                wrapper.classList.add('hidden');
+                btn.textContent = '▼ Expandir';
+            } else {
+                wrapper.classList.remove('hidden');
+                btn.textContent = '▲ Recolher';
+            }
+        }
+
+        function renderMonthByMonthOverview() {
+            document.getElementById('mbm-year-label').textContent = filterYear;
+            const container = document.getElementById('mbm-content-wrapper');
+
+            const yearMatches = db.matches.filter(m => {
+                if (!m.date || m.date.substring(0, 4) !== filterYear) return false;
+                if (filterDay !== 'ALL' && m.weekday !== filterDay) return false;
+                return true;
+            });
+
+            const monthsKeys = Object.keys(MONTH_NAMES).sort();
+            container.innerHTML = monthsKeys.map(mKey => {
+                const mMatches = yearMatches.filter(m => m.date.substring(5, 7) === mKey);
+                const isSelected = periodMode === 'MONTHLY' && filterMonth === mKey;
+                const hasGames = mMatches.length > 0;
+
+                if (!hasGames) {
+                    return `
+                        <button type="button" onclick="selectSpecificMonth('${mKey}')" class="mbm-card empty ${isSelected ? 'selected' : ''}">
+                            <div class="mbm-head">
+                                <span class="mbm-month-name">${MONTH_NAMES[mKey]}</span>
+                                <span class="mono" style="font-size:10px; color:var(--text-dim);">0 jogos</span>
+                            </div>
+                            <span style="font-size:11px; color:var(--text-dim);">Sem partidas registradas</span>
+                        </button>
+                    `;
+                }
+
+                const { playersArr, gkArr, teamsArr } = computeSeasonStats(mMatches);
+                const topScorer = [...playersArr].filter(p => p.goals > 0).sort((a, b) => b.goals - a.goals || b.avgGoals - a.avgGoals)[0];
+                const bestGK = [...gkArr].sort((a, b) => a.avgAgainst - b.avgAgainst || b.games - a.games)[0];
+                const bestTeam = [...teamsArr].sort((a, b) => b.wins - a.wins || b.winRate - a.winRate)[0];
+
+                return `
+                    <button type="button" onclick="selectSpecificMonth('${mKey}')" class="mbm-card ${isSelected ? 'selected' : ''}">
+                        <div class="mbm-head">
+                            <span class="mbm-month-name">${MONTH_NAMES[mKey]}</span>
+                            <span class="badge badge-emerald">${mMatches.length} jogo${mMatches.length > 1 ? 's' : ''}</span>
+                        </div>
+                        <div class="mbm-row">
+                            <span>⚽ ${topScorer ? escapeHtml(topScorer.name) : '-'}</span>
+                            <span class="mono fw-bold c-amber">${topScorer ? `${topScorer.goals}G` : ''}</span>
+                        </div>
+                        <div class="mbm-row">
+                            <span>🧤 ${bestGK ? escapeHtml(bestGK.name) : '-'}</span>
+                            <span class="mono fw-bold c-sky">${bestGK ? `${bestGK.avgAgainst.toFixed(2)}/J` : ''}</span>
+                        </div>
+                        <div class="mbm-row">
+                            <span>🏆 ${bestTeam ? escapeHtml(bestTeam.name) : '-'}</span>
+                            <span class="mono fw-bold c-emerald">${bestTeam ? `${bestTeam.wins}V` : ''}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /* ================= ABA 2: CONSTRUTOR DE PARTIDA ================= */
+        function onMatchDateChange(val) {
+            draftMatch.date = val;
+            draftMatch.weekday = detectWeekdayFromDate(val);
+            document.getElementById('match-weekday-select').value = draftMatch.weekday;
+        }
+
+        function toggleTargetScoreMode(checked) {
+            draftMatch.useTargetScore = checked;
+            if (checked) {
+                draftMatch.targetScoreA = getTeamDistributedGoals('A');
+                draftMatch.targetScoreB = getTeamDistributedGoals('B');
+            }
+            updateMatchBuilderUI();
+        }
+
+        function changeTargetScore(side, delta) {
+            if (side === 'A') {
+                draftMatch.targetScoreA = Math.max(0, (draftMatch.targetScoreA || 0) + delta);
+            } else {
+                draftMatch.targetScoreB = Math.max(0, (draftMatch.targetScoreB || 0) + delta);
+            }
+            updateMatchBuilderUI();
+        }
+
+        function applyQuickTeamPreset() {
+            const presets = [
+                ['Time Verde', '#10b981', 'Time Preto', '#38bdf8'],
+                ['Time Azul', '#3b82f6', 'Time Vermelho', '#ef4444'],
+                ['Time Amarelo', '#eab308', 'Time Branco', '#f8fafc'],
+                ['Sem Colete', '#f97316', 'Com Colete', '#10b981']
+            ];
+            const currA = document.getElementById('form-teamA-name').value.trim();
+            const idx = presets.findIndex(p => p[0] === currA);
+            const next = presets[(idx + 1) % presets.length];
+            document.getElementById('form-teamA-name').value = next[0];
+            document.getElementById('form-teamA-color').value = next[1];
+            document.getElementById('form-teamB-name').value = next[2];
+            document.getElementById('form-teamB-color').value = next[3];
+            updateMatchBuilderUI();
+        }
+
+        function selectGoalkeeper(side, playerId) {
+            const getPName = (id) => {
+                const p = db.players.find(pl => pl.id === id);
+                return p ? p.name : 'Jogador';
+            };
+
+            if (side === 'A') {
+                if (playerId) {
+                    const inOtherTeam = draftMatch.gkB === playerId || draftMatch.lineB.includes(playerId);
+                    const inSameLine = draftMatch.lineA.includes(playerId);
+                    if (inOtherTeam) {
+                        showToast(`${getPName(playerId)} já está escalado no ${draftMatch.teamBName}!`);
+                        updateMatchBuilderUI();
+                        return;
+                    }
+                    if (inSameLine) {
+                        showToast(`${getPName(playerId)} já está na linha do ${draftMatch.teamAName}. Remova da linha primeiro.`);
+                        updateMatchBuilderUI();
+                        return;
+                    }
+                }
+                if (draftMatch.gkA && draftMatch.gkA !== playerId) {
+                    delete draftMatch.goalsA[draftMatch.gkA];
+                }
+                draftMatch.gkA = playerId;
+            } else {
+                if (playerId) {
+                    const inOtherTeam = draftMatch.gkA === playerId || draftMatch.lineA.includes(playerId);
+                    const inSameLine = draftMatch.lineB.includes(playerId);
+                    if (inOtherTeam) {
+                        showToast(`${getPName(playerId)} já está escalado no ${draftMatch.teamAName}!`);
+                        updateMatchBuilderUI();
+                        return;
+                    }
+                    if (inSameLine) {
+                        showToast(`${getPName(playerId)} já está na linha do ${draftMatch.teamBName}. Remova da linha primeiro.`);
+                        updateMatchBuilderUI();
+                        return;
+                    }
+                }
+                if (draftMatch.gkB && draftMatch.gkB !== playerId) {
+                    delete draftMatch.goalsB[draftMatch.gkB];
+                }
+                draftMatch.gkB = playerId;
+            }
+            updateMatchBuilderUI();
+        }
+
+        function addPlayerToLineup(side, playerId) {
+            const getPName = (id) => {
+                const p = db.players.find(pl => pl.id === id);
+                return p ? p.name : 'Jogador';
+            };
+
+            if (draftMatch.gkA === playerId || draftMatch.gkB === playerId) {
+                const gkTeam = draftMatch.gkA === playerId ? draftMatch.teamAName : draftMatch.teamBName;
+                showToast(`${getPName(playerId)} já está escalado como Goleiro (${gkTeam})!`);
+                return;
+            }
+
+            if (side === 'A') {
+                if (draftMatch.lineB.includes(playerId)) {
+                    showToast(`${getPName(playerId)} já está escalado no ${draftMatch.teamBName}!`);
+                    return;
+                }
+                if (!draftMatch.lineA.includes(playerId)) draftMatch.lineA.push(playerId);
+            } else {
+                if (draftMatch.lineA.includes(playerId)) {
+                    showToast(`${getPName(playerId)} já está escalado no ${draftMatch.teamAName}!`);
+                    return;
+                }
+                if (!draftMatch.lineB.includes(playerId)) draftMatch.lineB.push(playerId);
+            }
+            updateMatchBuilderUI();
+        }
+
+        function removePlayerFromLineup(side, playerId) {
+            if (side === 'A') {
+                draftMatch.lineA = draftMatch.lineA.filter(id => id !== playerId);
+                delete draftMatch.goalsA[playerId];
+            } else {
+                draftMatch.lineB = draftMatch.lineB.filter(id => id !== playerId);
+                delete draftMatch.goalsB[playerId];
+            }
+            updateMatchBuilderUI();
+        }
+
+        function changePlayerGoals(side, playerId, delta) {
+            if (!playerId) return;
+            const goalsMap = side === 'A' ? draftMatch.goalsA : draftMatch.goalsB;
+            const curr = Number(goalsMap[playerId]) || 0;
+
+            if (delta > 0 && draftMatch.useTargetScore) {
+                const target = side === 'A' ? draftMatch.targetScoreA : draftMatch.targetScoreB;
+                const dist = getTeamDistributedGoals(side);
+                if (dist >= target) {
+                    showToast(`Limite de ${target} gol(s) do time já atingido!`);
+                    return;
+                }
+            }
+
+            const next = Math.max(0, curr + delta);
+            if (next === 0) delete goalsMap[playerId];
+            else goalsMap[playerId] = next;
+
+            updateMatchBuilderUI();
+        }
+
+        function addOwnGoal(side) {
+            if (draftMatch.useTargetScore) {
+                const target = side === 'A' ? draftMatch.targetScoreA : draftMatch.targetScoreB;
+                const dist = getTeamDistributedGoals(side);
+                if (dist >= target) {
+                    showToast(`Limite de ${target} gol(s) do time já atingido!`);
+                    return;
+                }
+            }
+            if (side === 'A') draftMatch.ownGoalsA = (draftMatch.ownGoalsA || 0) + 1;
+            else draftMatch.ownGoalsB = (draftMatch.ownGoalsB || 0) + 1;
+            updateMatchBuilderUI();
+        }
+
+        function removeOwnGoal(side) {
+            if (side === 'A') draftMatch.ownGoalsA = Math.max(0, (draftMatch.ownGoalsA || 0) - 1);
+            else draftMatch.ownGoalsB = Math.max(0, (draftMatch.ownGoalsB || 0) - 1);
+            updateMatchBuilderUI();
+        }
+
+        function syncDraftToForm() {
+            document.getElementById('match-date-input').value = draftMatch.date;
+            document.getElementById('match-weekday-select').value = draftMatch.weekday;
+            document.getElementById('form-teamA-name').value = draftMatch.teamAName;
+            document.getElementById('form-teamA-color').value = draftMatch.teamAColor;
+            document.getElementById('form-teamB-name').value = draftMatch.teamBName;
+            document.getElementById('form-teamB-color').value = draftMatch.teamBColor;
+            document.getElementById('target-score-mode-toggle').checked = !!draftMatch.useTargetScore;
+            updateMatchBuilderUI();
+        }
+
+        function updateMatchBuilderUI() {
+            const nameA = document.getElementById('form-teamA-name').value || 'Time A';
+            const nameB = document.getElementById('form-teamB-name').value || 'Time B';
+            const colorA = document.getElementById('form-teamA-color').value;
+            const colorB = document.getElementById('form-teamB-color').value;
+
+            draftMatch.teamAName = nameA;
+            draftMatch.teamBName = nameB;
+            draftMatch.teamAColor = colorA;
+            draftMatch.teamBColor = colorB;
+
+            document.getElementById('header-builder-A').textContent = nameA;
+            document.getElementById('header-builder-B').textContent = nameB;
+            document.getElementById('dot-teamA').style.backgroundColor = colorA;
+            document.getElementById('dot-teamB').style.backgroundColor = colorB;
+            document.querySelectorAll('.teamA-short-label').forEach(el => el.textContent = nameA);
+            document.querySelectorAll('.teamB-short-label').forEach(el => el.textContent = nameB);
+
+            const distA = getTeamDistributedGoals('A');
+            const distB = getTeamDistributedGoals('B');
+
+            const autoScoreElA = document.getElementById('form-teamA-score');
+            const autoScoreElB = document.getElementById('form-teamB-score');
+            const targetCtrlA = document.getElementById('target-score-control-A');
+            const targetCtrlB = document.getElementById('target-score-control-B');
+            const badgeA = document.getElementById('goal-dist-badge-A');
+            const badgeB = document.getElementById('goal-dist-badge-B');
+            const hintEl = document.getElementById('score-mode-hint');
+
+            if (draftMatch.useTargetScore) {
+                autoScoreElA.classList.add('hidden');
+                autoScoreElB.classList.add('hidden');
+                targetCtrlA.classList.remove('hidden');
+                targetCtrlB.classList.remove('hidden');
+
+                document.getElementById('target-score-val-A').textContent = draftMatch.targetScoreA;
+                document.getElementById('target-score-val-B').textContent = draftMatch.targetScoreB;
+
+                hintEl.innerHTML = `🎯 <strong>Modo Placar Definido:</strong> Distribua exatamente o número de gols de cada time entre seus jogadores (ou gol contra).`;
+
+                badgeA.textContent = `Distribuídos: ${distA} / ${draftMatch.targetScoreA}`;
+                badgeA.className = distA === draftMatch.targetScoreA ? 'dist-pill' : (distA < draftMatch.targetScoreA ? 'dist-pill warn' : 'dist-pill err');
+
+                badgeB.textContent = `Distribuídos: ${distB} / ${draftMatch.targetScoreB}`;
+                badgeB.className = distB === draftMatch.targetScoreB ? 'dist-pill' : (distB < draftMatch.targetScoreB ? 'dist-pill warn' : 'dist-pill err');
+
+                document.getElementById('btn-own-goal-A').disabled = distA >= draftMatch.targetScoreA;
+                document.getElementById('btn-own-goal-B').disabled = distB >= draftMatch.targetScoreB;
+            } else {
+                autoScoreElA.classList.remove('hidden');
+                autoScoreElB.classList.remove('hidden');
+                targetCtrlA.classList.add('hidden');
+                targetCtrlB.classList.add('hidden');
+
+                autoScoreElA.textContent = distA;
+                autoScoreElB.textContent = distB;
+
+                hintEl.innerHTML = `🔒 <strong>Modo Automático:</strong> O placar do time é calculado rigorosamente pela soma dos gols dos jogadores + gols contra.`;
+
+                badgeA.textContent = `${distA} gol(s) lançado(s)`;
+                badgeA.className = 'dist-pill';
+                badgeB.textContent = `${distB} gol(s) lançado(s)`;
+                badgeB.className = 'dist-pill';
+
+                document.getElementById('btn-own-goal-A').disabled = false;
+                document.getElementById('btn-own-goal-B').disabled = false;
+            }
+
+            const ogBadgeA = document.getElementById('own-goals-A-badge');
+            if ((draftMatch.ownGoalsA || 0) > 0) {
+                ogBadgeA.classList.remove('hidden');
+                document.getElementById('own-goals-A-count').textContent = draftMatch.ownGoalsA;
+            } else {
+                ogBadgeA.classList.add('hidden');
+            }
+
+            const ogBadgeB = document.getElementById('own-goals-B-badge');
+            if ((draftMatch.ownGoalsB || 0) > 0) {
+                ogBadgeB.classList.remove('hidden');
+                document.getElementById('own-goals-B-count').textContent = draftMatch.ownGoalsB;
+            } else {
+                ogBadgeB.classList.add('hidden');
+            }
+
+            const validationErrors = validateMatch(false);
+            const warnBox = document.getElementById('goal-consistency-warning');
+            const errList = document.getElementById('goal-consistency-errors');
+            const saveBtn = document.getElementById('save-match-submit-btn');
+
+            if (validationErrors.length > 0) {
+                warnBox.classList.remove('hidden');
+                errList.innerHTML = validationErrors.map(e => `<li>${escapeHtml(e)}</li>`).join('');
+                saveBtn.disabled = true;
+            } else {
+                warnBox.classList.add('hidden');
+                errList.innerHTML = '';
+                saveBtn.disabled = false;
+            }
+
+            renderMatchBuilderLists();
+        }
+
+        function validateMatch(checkDate = true) {
+            const errors = [];
+            const nameA = draftMatch.teamAName.trim() || 'Time A';
+            const nameB = draftMatch.teamBName.trim() || 'Time B';
+
+            if (checkDate) {
+                const dateVal = document.getElementById('match-date-input').value;
+                if (!dateVal) {
+                    errors.push('Selecione a data do jogo.');
+                }
+            }
+
+            const distA = getTeamDistributedGoals('A');
+            const distB = getTeamDistributedGoals('B');
+
+            if (draftMatch.useTargetScore) {
+                if (distA !== draftMatch.targetScoreA) {
+                    errors.push(`${nameA}: placar definido em ${draftMatch.targetScoreA}, mas há ${distA} gol(s) distribuído(s).`);
+                }
+                if (distB !== draftMatch.targetScoreB) {
+                    errors.push(`${nameB}: placar definido em ${draftMatch.targetScoreB}, mas há ${distB} gol(s) distribuído(s).`);
+                }
+            }
+
+            const tempMatch = {
+                teamA: { name: nameA, gkId: draftMatch.gkA, lineIds: draftMatch.lineA },
+                teamB: { name: nameB, gkId: draftMatch.gkB, lineIds: draftMatch.lineB }
+            };
+            const dupIssues = getMatchDuplicateIssues(tempMatch);
+            errors.push(...dupIssues);
+
+            return errors;
+        }
+
+        function renderMatchBuilderLists() {
+            const sortedAllPlayers = [...db.players].sort((a, b) => a.name.localeCompare(b.name));
+
+            ['A', 'B'].forEach(side => {
+                const gkId = side === 'A' ? draftMatch.gkA : draftMatch.gkB;
+                const otherGkId = side === 'A' ? draftMatch.gkB : draftMatch.gkA;
+                const lineIds = side === 'A' ? draftMatch.lineA : draftMatch.lineB;
+                const otherLineIds = side === 'A' ? draftMatch.lineB : draftMatch.lineA;
+                const goalsMap = side === 'A' ? draftMatch.goalsA : draftMatch.goalsB;
+                const dist = getTeamDistributedGoals(side);
+                const target = side === 'A' ? draftMatch.targetScoreA : draftMatch.targetScoreB;
+                const canAddMoreGoals = !draftMatch.useTargetScore || dist < target;
+
+                const unavailableForGk = new Set([...otherLineIds, ...lineIds]);
+                if (otherGkId) unavailableForGk.add(otherGkId);
+
+                const gkSelect = document.getElementById(`gk-select-${side}`);
+                const gkCandidates = sortedAllPlayers.filter(p => (p.role === 'GK' || p.role === 'BOTH' || p.id === gkId) && !unavailableForGk.has(p.id));
+                const otherCandidates = sortedAllPlayers.filter(p => p.role === 'LINE' && p.id !== gkId && !unavailableForGk.has(p.id));
+
+                gkSelect.innerHTML = `<option value="">-- Selecione o Goleiro --</option>` +
+                    (gkCandidates.length ? `<optgroup label="Goleiros Disponíveis">${gkCandidates.map(p => `<option value="${p.id}" ${p.id === gkId ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}</optgroup>` : '') +
+                    (otherCandidates.length ? `<optgroup label="Jogadores de Linha Disponíveis">${otherCandidates.map(p => `<option value="${p.id}" ${p.id === gkId ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}</optgroup>` : '');
+
+                const gkGoalsCtrl = document.getElementById(`gk-goals-control-${side}`);
+                if (gkId) {
+                    gkGoalsCtrl.classList.remove('hidden');
+                    document.getElementById(`gk-goals-val-${side}`).textContent = goalsMap[gkId] || 0;
+                    document.getElementById(`gk-add-goal-btn-${side}`).disabled = !canAddMoreGoals;
+                } else {
+                    gkGoalsCtrl.classList.add('hidden');
+                }
+
+                const totalEscalados = lineIds.length + (gkId ? 1 : 0);
+                document.getElementById(`count-builder-${side}`).textContent = `${totalEscalados} escalado(s)`;
+
+                const lineupContainer = document.getElementById(`selected-lineup-${side}`);
+                if (lineIds.length === 0) {
+                    lineupContainer.innerHTML = `<div style="text-align:center; padding:12px; font-size:11px; color:var(--text-dim); border:1px dashed var(--border-color); border-radius:12px;">Toque nos jogadores abaixo para escalar</div>`;
+                } else {
+                    lineupContainer.innerHTML = lineIds.map(pid => {
+                        const pl = db.players.find(p => p.id === pid);
+                        const pName = pl ? pl.name : 'Jogador';
+                        const gCount = goalsMap[pid] || 0;
+                        return `
+                            <div class="lineup-item">
+                                <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+                                    <button type="button" onclick="removePlayerFromLineup('${side}', '${pid}')" title="Remover da escalação" style="color:var(--rose-light); font-weight:900; font-size:12px;">✕</button>
+                                    <span style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(pName)}</span>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                                    <button type="button" onclick="changePlayerGoals('${side}', '${pid}', -1)" class="btn-circle" style="width:28px; height:28px;">-</button>
+                                    <span class="mono fw-black ${gCount > 0 ? 'c-amber' : 'c-muted'}" style="width:22px; text-align:center; font-size:13px;">${gCount}</span>
+                                    <button type="button" onclick="changePlayerGoals('${side}', '${pid}', 1)" ${!canAddMoreGoals ? 'disabled' : ''} class="btn-circle btn-circle-emerald" style="width:28px; height:28px;">+</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                const searchVal = document.getElementById(`search-pool-${side}`).value.toLowerCase().trim();
+                const sameLineSet = new Set(lineIds);
+
+                const poolCandidates = sortedAllPlayers.filter(p => {
+                    if (sameLineSet.has(p.id)) return false;
+                    if (searchVal && !p.name.toLowerCase().includes(searchVal)) return false;
+                    return true;
+                });
+
+                const poolEl = document.getElementById(`available-pool-${side}`);
+                if (poolCandidates.length === 0) {
+                    poolEl.innerHTML = `<span style="font-size:11px; color:var(--text-dim);">Nenhum jogador disponível</span>`;
+                } else {
+                    poolEl.innerHTML = poolCandidates.map(p => {
+                        let statusTag = '';
+                        if (p.id === gkId || p.id === otherGkId) {
+                            statusTag = 'No gol';
+                        } else if (otherLineIds.includes(p.id)) {
+                            statusTag = 'Em outro time';
+                        }
+
+                        if (statusTag) {
+                            return `
+                                <button type="button" disabled title="Jogador já escalado (${statusTag})" class="chip-player disabled-chip">
+                                    <span>${escapeHtml(p.name)}</span>
+                                    <span class="chip-tag">${statusTag}</span>
+                                </button>
+                            `;
+                        }
+
+                        return `
+                            <button type="button" onclick="addPlayerToLineup('${side}', '${p.id}')" class="chip-player">
+                                + ${escapeHtml(p.name)}
+                            </button>
+                        `;
+                    }).join('');
+                }
+            });
+        }
+
+        function quickCreatePlayerForMatch(side, role) {
+            quickPlayerContext = { team: side, role };
+            document.getElementById('quick-player-title').textContent = role === 'GK' ? 'Novo Goleiro na Súmula' : 'Novo Jogador na Súmula';
+            document.getElementById('quick-player-name-input').value = '';
+            document.getElementById('quick-player-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('quick-player-name-input').focus(), 50);
+        }
+
+        function submitQuickPlayerForMatch(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('quick-player-name-input');
+            const name = nameInput.value.trim();
+            if (!name) return;
+
+            let player = db.players.find(p => p.name.toLowerCase() === name.toLowerCase());
+            if (!player) {
+                player = {
+                    id: 'p_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+                    name,
+                    role: quickPlayerContext.role
+                };
+                db.players.push(player);
+                saveDB();
+            }
+
+            if (quickPlayerContext.role === 'GK') {
+                selectGoalkeeper(quickPlayerContext.team, player.id);
+            } else {
+                addPlayerToLineup(quickPlayerContext.team, player.id);
+            }
+
+            closeModal('quick-player-modal');
+            renderAll();
+            showToast(`${player.name} escalado!`);
+        }
+
+        function saveMatchToSeason() {
+            const errors = validateMatch(true);
+            if (errors.length > 0) {
+                showToast(errors[0]);
+                updateMatchBuilderUI();
+                return;
+            }
+
+            const dateVal = document.getElementById('match-date-input').value;
+            const weekdayVal = document.getElementById('match-weekday-select').value;
+
+            const distA = getTeamDistributedGoals('A');
+            const distB = getTeamDistributedGoals('B');
+
+            const finalScoreA = draftMatch.useTargetScore ? draftMatch.targetScoreA : distA;
+            const finalScoreB = draftMatch.useTargetScore ? draftMatch.targetScoreB : distB;
+
+            const matchRecord = {
+                id: editingMatchId || ('m_' + Date.now()),
+                date: dateVal,
+                weekday: weekdayVal,
+                teamA: {
+                    name: draftMatch.teamAName.trim() || 'Time A',
+                    color: draftMatch.teamAColor,
+                    gkId: draftMatch.gkA || '',
+                    lineIds: [...draftMatch.lineA],
+                    goalsByPlayer: { ...draftMatch.goalsA },
+                    ownGoals: Number(draftMatch.ownGoalsA) || 0,
+                    score: finalScoreA
+                },
+                teamB: {
+                    name: draftMatch.teamBName.trim() || 'Time B',
+                    color: draftMatch.teamBColor,
+                    gkId: draftMatch.gkB || '',
+                    lineIds: [...draftMatch.lineB],
+                    goalsByPlayer: { ...draftMatch.goalsB },
+                    ownGoals: Number(draftMatch.ownGoalsB) || 0,
+                    score: finalScoreB
+                }
+            };
+
+            if (editingMatchId) {
+                const idx = db.matches.findIndex(m => m.id === editingMatchId);
+                if (idx !== -1) db.matches[idx] = matchRecord;
+                editingMatchId = null;
+                document.getElementById('editing-banner').classList.add('hidden');
+                document.getElementById('save-match-btn-label').textContent = 'Salvar Jogo na Temporada';
+            } else {
+                db.matches.push(matchRecord);
+            }
+
+            saveDB();
+            initYearFilter();
+            filterYear = dateVal.substring(0, 4);
+            document.getElementById('global-year-filter').value = filterYear;
+
+            draftMatch = createEmptyDraftMatch();
+            syncDraftToForm();
+            switchTab('rankings');
+            showToast('Partida salva na temporada!');
+        }
+
+        function editMatch(matchId) {
+            const m = db.matches.find(item => item.id === matchId);
+            if (!m) return;
+
+            editingMatchId = m.id;
+            const consistent = isMatchRecordConsistent(m);
+            draftMatch = {
+                date: m.date,
+                weekday: m.weekday,
+                teamAName: m.teamA.name,
+                teamAColor: m.teamA.color || '#10b981',
+                gkA: m.teamA.gkId || '',
+                lineA: [...(m.teamA.lineIds || [])],
+                goalsA: { ...(m.teamA.goalsByPlayer || {}) },
+                ownGoalsA: Number(m.teamA.ownGoals) || 0,
+                targetScoreA: Number(m.teamA.score) || 0,
+                teamBName: m.teamB.name,
+                teamBColor: m.teamB.color || '#38bdf8',
+                gkB: m.teamB.gkId || '',
+                lineB: [...(m.teamB.lineIds || [])],
+                goalsB: { ...(m.teamB.goalsByPlayer || {}) },
+                ownGoalsB: Number(m.teamB.ownGoals) || 0,
+                targetScoreB: Number(m.teamB.score) || 0,
+                useTargetScore: !consistent
+            };
+
+            document.getElementById('editing-banner').classList.remove('hidden');
+            document.getElementById('save-match-btn-label').textContent = 'Atualizar Partida Salva';
+            syncDraftToForm();
+            switchTab('new-match');
+        }
+
+        function cancelEditMatch() {
+            editingMatchId = null;
+            draftMatch = createEmptyDraftMatch();
+            document.getElementById('editing-banner').classList.add('hidden');
+            document.getElementById('save-match-btn-label').textContent = 'Salvar Jogo na Temporada';
+            syncDraftToForm();
+        }
+
+        function deleteMatch(matchId) {
+            db.matches = db.matches.filter(m => m.id !== matchId);
+            saveDB();
+            initYearFilter();
+            renderAll();
+            showToast('Partida excluída');
+        }
+
+        /* ================= ABA 3: HISTÓRICO DE JOGOS ================= */
+        function renderHistory() {
+            const baseMatches = getFilteredMatches();
+            const teamFilter = document.getElementById('history-team-filter').value;
+
+            document.getElementById('history-period-pill-text').textContent = periodMode === 'MONTHLY'
+                ? `${MONTH_NAMES[filterMonth]} / ${filterYear}`
+                : `Ano Completo ${filterYear}`;
+
+            const teamNames = new Set();
+            baseMatches.forEach(m => {
+                teamNames.add(m.teamA.name);
+                teamNames.add(m.teamB.name);
+            });
+            const teamSelect = document.getElementById('history-team-filter');
+            const prevTeamVal = teamSelect.value;
+            teamSelect.innerHTML = `<option value="ALL">Todos os Times</option>` +
+                Array.from(teamNames).sort().map(t => `<option value="${escapeHtml(t)}" ${t === prevTeamVal ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('');
+
+            const finalMatches = baseMatches
+                .filter(m => teamFilter === 'ALL' || m.teamA.name === teamFilter || m.teamB.name === teamFilter)
+                .sort((a, b) => b.date.localeCompare(a.date));
+
+            document.getElementById('history-total-label').textContent = `${finalMatches.length} partida(s)`;
+
+            const listEl = document.getElementById('history-list');
+            if (finalMatches.length === 0) {
+                listEl.innerHTML = `<div class="card card-padded t-center c-muted" style="padding:32px; font-size:13px;">Nenhuma partida encontrada neste período.</div>`;
+                return;
+            }
+
+            const getPName = (id) => {
+                const p = db.players.find(pl => pl.id === id);
+                return p ? p.name : 'Removido';
+            };
+
+            listEl.innerHTML = finalMatches.map(m => {
+                const [y, mo, d] = m.date.split('-');
+                const dayBadge = m.weekday === 'TERCA' ? 'Terça-feira' : (m.weekday === 'SEXTA' ? 'Sexta-feira' : 'Extra');
+                const dupIssues = getMatchDuplicateIssues(m);
+                const sumA = Object.values(m.teamA.goalsByPlayer || {}).reduce((a, b) => a + (Number(b) || 0), 0) + (Number(m.teamA.ownGoals) || 0);
+                const sumB = Object.values(m.teamB.goalsByPlayer || {}).reduce((a, b) => a + (Number(b) || 0), 0) + (Number(m.teamB.ownGoals) || 0);
+                const goalsMismatch = sumA !== Number(m.teamA.score) || sumB !== Number(m.teamB.score);
+                const consistent = !goalsMismatch && dupIssues.length === 0;
+
+                let alertText = '';
+                if (dupIssues.length > 0 && goalsMismatch) {
+                    alertText = '⚠️ Jogador duplicado e placar divergente';
+                } else if (dupIssues.length > 0) {
+                    alertText = '⚠️ Jogador repetido nos times';
+                } else if (goalsMismatch) {
+                    alertText = '⚠️ Placar divergente';
+                }
+
+                const scorersA = Object.entries(m.teamA.goalsByPlayer || {})
+                    .filter(([, g]) => g > 0)
+                    .map(([pid, g]) => `${escapeHtml(getPName(pid))} (${g})`)
+                    .concat(m.teamA.ownGoals > 0 ? [`Gol Contra (${m.teamA.ownGoals})`] : []);
+
+                const scorersB = Object.entries(m.teamB.goalsByPlayer || {})
+                    .filter(([, g]) => g > 0)
+                    .map(([pid, g]) => `${escapeHtml(getPName(pid))} (${g})`)
+                    .concat(m.teamB.ownGoals > 0 ? [`Gol Contra (${m.teamB.ownGoals})`] : []);
+
+                return `
+                    <div class="match-card ${!consistent ? 'inconsistent' : ''}">
+                        <div class="match-meta">
+                            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <span class="badge badge-emerald">${dayBadge}</span>
+                                <span class="mono fw-bold">${d}/${mo}/${y}</span>
+                                ${!consistent ? `<span class="badge badge-rose" title="${escapeHtml(dupIssues.join(' '))}">${alertText}</span>` : ''}
+                            </div>
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" onclick="copySingleMatchWhatsApp('${m.id}')" class="btn-wa" style="padding:4px 8px; font-size:11px;">📲 WhatsApp</button>
+                                <button type="button" onclick="editMatch('${m.id}')" class="btn-pill" style="padding:4px 8px; font-size:11px;">${!consistent ? 'Corrigir' : '✏️ Editar'}</button>
+                                <button type="button" onclick="deleteMatch('${m.id}')" class="btn-pill" style="padding:4px 8px; font-size:11px; color:var(--rose-light);">🗑️</button>
+                            </div>
+                        </div>
+
+                        <div class="match-score-line">
+                            <div class="match-team-side">
+                                <span style="width:10px; height:10px; border-radius:50%; background:${m.teamA.color || '#10b981'}; display:inline-block;"></span>
+                                <span>${escapeHtml(m.teamA.name)}</span>
+                            </div>
+                            <div class="match-score-num">${m.teamA.score} x ${m.teamB.score}</div>
+                            <div class="match-team-side right">
+                                <span>${escapeHtml(m.teamB.name)}</span>
+                                <span style="width:10px; height:10px; border-radius:50%; background:${m.teamB.color || '#38bdf8'}; display:inline-block;"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2" style="font-size:11px; color:var(--text-muted);">
+                            <div>
+                                <div>🧤 Gol: <strong style="color:#fff;">${m.teamA.gkId ? escapeHtml(getPName(m.teamA.gkId)) : '-'}</strong></div>
+                                <div>⚽ Gols: ${scorersA.length ? scorersA.join(', ') : 'Nenhum'}</div>
+                            </div>
+                            <div>
+                                <div>🧤 Gol: <strong style="color:#fff;">${m.teamB.gkId ? escapeHtml(getPName(m.teamB.gkId)) : '-'}</strong></div>
+                                <div>⚽ Gols: ${scorersB.length ? scorersB.join(', ') : 'Nenhum'}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* ================= ABA 4: ELENCO ================= */
+        function handleAddRosterPlayer(e) {
+            e.preventDefault();
+            const input = document.getElementById('roster-new-name');
+            const role = document.getElementById('roster-new-role').value;
+            const name = input.value.trim();
+            if (!name) return;
+
+            if (db.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+                showToast('Jogador já cadastrado no elenco');
+                return;
+            }
+
+            db.players.push({
+                id: 'p_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+                name,
+                role
+            });
+
+            input.value = '';
+            saveDB();
+            renderAll();
+            showToast(`${name} adicionado ao elenco!`);
+        }
+
+        function setRosterRoleFilter(role) {
+            rosterRoleFilter = role;
+            ['ALL', 'LINE', 'GK'].forEach(r => {
+                const btn = document.getElementById(`rfilter-${r}`);
+                btn.className = r === role ? 'seg-btn active' : 'seg-btn';
+            });
+            renderRosterTab();
+        }
+
+        function togglePlayerRole(playerId) {
+            const p = db.players.find(pl => pl.id === playerId);
+            if (!p) return;
+            const order = ['LINE', 'GK', 'BOTH'];
+            p.role = order[(order.indexOf(p.role) + 1) % order.length];
+            saveDB();
+            renderAll();
+        }
+
+        function deleteRosterPlayer(playerId) {
+            db.players = db.players.filter(p => p.id !== playerId);
+            saveDB();
+            renderAll();
+            showToast('Jogador removido do cadastro');
+        }
+
+        function renderRosterTab() {
+            const search = document.getElementById('roster-search').value.toLowerCase().trim();
+            const filtered = db.players
+                .filter(p => {
+                    if (rosterRoleFilter === 'LINE' && p.role === 'GK') return false;
+                    if (rosterRoleFilter === 'GK' && p.role === 'LINE') return false;
+                    if (search && !p.name.toLowerCase().includes(search)) return false;
+                    return true;
+                })
+                .sort((a, b) => a.name.localeCompare(b.name));
+
+            const grid = document.getElementById('roster-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="t-center c-muted" style="grid-column:1/-1; padding:24px; font-size:12px;">Nenhum jogador encontrado no elenco.</div>`;
+                return;
+            }
+
+            const roleLabels = {
+                LINE: { text: 'Linha', cls: 'badge badge-emerald' },
+                GK: { text: '🧤 Goleiro', cls: 'badge badge-sky' },
+                BOTH: { text: '🧤 Linha/Gol', cls: 'badge badge-amber' }
+            };
+
+            grid.innerHTML = filtered.map(p => {
+                const rl = roleLabels[p.role] || roleLabels.LINE;
+                return `
+                    <div class="roster-item">
+                        <button type="button" onclick="openPlayerProfile('${p.id}')" style="font-size:13px; font-weight:800; color:#fff; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                            ${escapeHtml(p.name)}
+                        </button>
+                        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                            <button type="button" onclick="togglePlayerRole('${p.id}')" title="Toque para alternar posição" class="${rl.cls}">${rl.text}</button>
+                            <button type="button" onclick="deleteRosterPlayer('${p.id}')" title="Remover jogador" style="color:var(--rose-light); font-size:13px; padding:4px;">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openBulkRosterModal() {
+            document.getElementById('bulk-roster-text').value = '';
+            document.getElementById('bulk-roster-modal').classList.remove('hidden');
+        }
+
+        function processBulkRoster() {
+            const raw = document.getElementById('bulk-roster-text').value;
+            const role = document.getElementById('bulk-roster-role').value;
+            const lines = raw.split(/[\n,]+/).map(l => l.replace(/^\d+[\s\-\.\)]+/, '').trim()).filter(Boolean);
+
+            let added = 0;
+            lines.forEach(name => {
+                if (!db.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+                    db.players.push({
+                        id: 'p_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+                        name,
+                        role
+                    });
+                    added++;
+                }
+            });
+
+            closeModal('bulk-roster-modal');
+            saveDB();
+            renderAll();
+            showToast(`${added} novo(s) jogador(es) importado(s)!`);
+        }
+
+        /* ================= PERFIL INDIVIDUAL DO JOGADOR ================= */
+        function openPlayerProfile(playerId) {
+            const player = db.players.find(p => p.id === playerId);
+            if (!player) return;
+
+            const matches = getFilteredMatches();
+            const { playersArr, gkArr } = computeSeasonStats(matches);
+            const pStat = playersArr.find(p => p.id === playerId) || { games: 0, wins: 0, draws: 0, losses: 0, goals: 0, avgGoals: 0, winRate: 0 };
+            const gStat = gkArr.find(g => g.id === playerId);
+
+            const roleNames = { LINE: 'Jogador de Linha', GK: 'Goleiro', BOTH: 'Linha & Goleiro' };
+            document.getElementById('profile-role-badge').textContent = roleNames[player.role] || 'Jogador';
+            document.getElementById('profile-period-badge').textContent = periodMode === 'MONTHLY'
+                ? `${MONTH_SHORT[filterMonth]}/${filterYear}`
+                : `Anual ${filterYear}`;
+            document.getElementById('profile-name').textContent = player.name;
+
+            let html = `
+                <div class="profile-kpis">
+                    <div class="kpi-box"><div class="kpi-lbl">Jogos</div><div class="kpi-val">${pStat.games}</div></div>
+                    <div class="kpi-box"><div class="kpi-lbl c-emerald">Vitórias</div><div class="kpi-val c-emerald">${pStat.wins}</div></div>
+                    <div class="kpi-box"><div class="kpi-lbl c-rose">Derrotas</div><div class="kpi-val c-rose">${pStat.losses}</div></div>
+                    <div class="kpi-box"><div class="kpi-lbl c-amber">Gols</div><div class="kpi-val c-amber">${pStat.goals}</div></div>
+                </div>
+                <div class="gk-box" style="display:flex; justify-content:space-between; font-size:12px;">
+                    <span class="c-muted">Aproveitamento: <strong style="color:#fff;">${pStat.winRate}%</strong></span>
+                    <span class="c-muted">Média Gols: <strong class="c-amber">${pStat.avgGoals.toFixed(2)} /jogo</strong></span>
+                </div>
+            `;
+
+            if (gStat && gStat.games > 0) {
+                html += `
+                    <div class="gk-box" style="border-color:var(--sky-border);">
+                        <div style="font-size:11px; font-weight:800; color:var(--sky); text-transform:uppercase; margin-bottom:6px;">🧤 Desempenho no Gol</div>
+                        <div style="display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-size:12px;">
+                            <div><span class="c-muted" style="display:block; font-size:10px;">Jogos</span><strong class="mono">${gStat.games}</strong></div>
+                            <div><span class="c-muted" style="display:block; font-size:10px;">Sofridos</span><strong class="mono c-rose">${gStat.goalsAgainst}</strong></div>
+                            <div><span class="c-muted" style="display:block; font-size:10px;">Média</span><strong class="mono c-sky">${gStat.avgAgainst.toFixed(2)}</strong></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('profile-stats-body').innerHTML = html;
+            document.getElementById('player-profile-modal').classList.remove('hidden');
+        }
+
+        /* ================= COMPARTILHAMENTO WHATSAPP ================= */
+        function copySeasonRankingWhatsApp() {
+            const matches = getFilteredMatches();
+            if (matches.length === 0) {
+                showToast('Nenhuma partida para gerar ranking neste período');
+                return;
+            }
+            const { playersArr, gkArr, teamsArr } = computeSeasonStats(matches);
+            const dayLabel = filterDay === 'ALL' ? 'Terça & Sexta' : (filterDay === 'TERCA' ? 'Terças' : 'Sextas');
+
+            const headerTitle = periodMode === 'MONTHLY'
+                ? `🏆 *RANKING MENSAL — ${MONTH_NAMES[filterMonth].toUpperCase()}/${filterYear} (${dayLabel})*`
+                : `🏆 *RANKING ANUAL — TEMPORADA ${filterYear} (${dayLabel})*`;
+
+            let text = `${headerTitle}\n`;
+            text += `📊 Total de Jogos: ${matches.length}\n`;
+            text += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+            const topScorers = [...playersArr].filter(p => p.goals > 0).sort((a, b) => b.goals - a.goals).slice(0, 5);
+            if (topScorers.length > 0) {
+                text += `⚽ *ARTILHARIA (TOP 5):*\n`;
+                topScorers.forEach((p, i) => {
+                    text += `${i + 1}º ${p.name} — *${p.goals} gols* (${p.games}J)\n`;
+                });
+                text += `\n`;
+            }
+
+            const sortedGKs = [...gkArr].sort((a, b) => a.avgAgainst - b.avgAgainst);
+            if (sortedGKs.length > 0) {
+                text += `🧤 *GOLEIROS (MÉDIA GOLS SOFRIDOS):*\n`;
+                sortedGKs.forEach((g, i) => {
+                    text += `${i + 1}º ${g.name} — *${g.avgAgainst.toFixed(2)}/jogo* (${g.goalsAgainst} GS em ${g.games}J)\n`;
+                });
+                text += `\n`;
+            }
+
+            const sortedTeams = [...teamsArr].sort((a, b) => b.wins - a.wins || b.winRate - a.winRate);
+            if (sortedTeams.length > 0) {
+                text += `🛡️ *TIMES:*\n`;
+                sortedTeams.forEach(t => {
+                    text += `• *${t.name}*: ${t.wins}V ${t.draws}E ${t.losses}D (${t.winRate}%)\n`;
+                });
+                text += `\n`;
+            }
+
+            const kingWins = [...playersArr].sort((a, b) => b.wins - a.wins)[0];
+            const mostLosses = [...playersArr].sort((a, b) => b.losses - a.losses)[0];
+            if (kingWins) text += `👑 *Rei das Vitórias:* ${kingWins.name} (${kingWins.wins}V)\n`;
+            if (mostLosses) text += `🔻 *Mais Derrotas:* ${mostLosses.name} (${mostLosses.losses}D)\n`;
+
+            copyToClipboard(text, periodMode === 'MONTHLY' ? `Ranking de ${MONTH_NAMES[filterMonth]} copiado!` : 'Ranking Anual copiado!');
+        }
+
+        function copyMonthlyOverviewWhatsApp() {
+            const yearMatches = db.matches.filter(m => {
+                if (!m.date || m.date.substring(0, 4) !== filterYear) return false;
+                if (filterDay !== 'ALL' && m.weekday !== filterDay) return false;
+                return true;
+            });
+
+            if (yearMatches.length === 0) {
+                showToast(`Nenhuma partida registrada em ${filterYear}`);
+                return;
+            }
+
+            const dayLabel = filterDay === 'ALL' ? 'Terça & Sexta' : (filterDay === 'TERCA' ? 'Terças' : 'Sextas');
+            let text = `📅 *CAMPEÕES MÊS A MÊS — ${filterYear} (${dayLabel})*\n`;
+            text += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+            Object.keys(MONTH_NAMES).sort().forEach(mKey => {
+                const mMatches = yearMatches.filter(m => m.date.substring(5, 7) === mKey);
+                if (mMatches.length === 0) return;
+
+                const { playersArr, gkArr, teamsArr } = computeSeasonStats(mMatches);
+                const topScorer = [...playersArr].filter(p => p.goals > 0).sort((a, b) => b.goals - a.goals)[0];
+                const bestGK = [...gkArr].sort((a, b) => a.avgAgainst - b.avgAgainst)[0];
+                const bestTeam = [...teamsArr].sort((a, b) => b.wins - a.wins || b.winRate - a.winRate)[0];
+
+                text += `*${MONTH_NAMES[mKey].toUpperCase()}* (${mMatches.length}J)\n`;
+                text += `⚽ Artilheiro: ${topScorer ? `${topScorer.name} (${topScorer.goals}G)` : '-'}\n`;
+                text += `🧤 Menos Vazado: ${bestGK ? `${bestGK.name} (${bestGK.avgAgainst.toFixed(2)}/J)` : '-'}\n`;
+                text += `🏆 Time Campeão: ${bestTeam ? `${bestTeam.name} (${bestTeam.wins}V)` : '-'}\n\n`;
+            });
+
+            copyToClipboard(text, `Resumo Mês a Mês de ${filterYear} copiado!`);
+        }
+
+        function copySingleMatchWhatsApp(matchId) {
+            const m = db.matches.find(item => item.id === matchId);
+            if (!m) return;
+
+            const [y, mo, d] = m.date.split('-');
+            const dayName = m.weekday === 'TERCA' ? 'Terça-feira' : (m.weekday === 'SEXTA' ? 'Sexta-feira' : 'Pelada');
+            const getPName = (id) => {
+                const p = db.players.find(pl => pl.id === id);
+                return p ? p.name : 'Não informado';
+            };
+
+            let text = `⚽ *SÚMULA DA PELADA — ${d}/${mo}/${y} (${dayName})*\n`;
+            text += `━━━━━━━━━━━━━━━━━━━━\n`;
+            text += `🏆 *${m.teamA.name} ${m.teamA.score} x ${m.teamB.score} ${m.teamB.name}*\n`;
+            text += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+            text += `🟢 *${m.teamA.name}*\n`;
+            text += `🧤 Goleiro: ${m.teamA.gkId ? getPName(m.teamA.gkId) : '-'}\n`;
+            Object.entries(m.teamA.goalsByPlayer || {}).forEach(([pid, g]) => {
+                if (g > 0) text += `⚽ ${getPName(pid)} (${g})\n`;
+            });
+            if (m.teamA.ownGoals > 0) text += `⚽ Gol Contra (${m.teamA.ownGoals})\n`;
+
+            text += `\n🔵 *${m.teamB.name}*\n`;
+            text += `🧤 Goleiro: ${m.teamB.gkId ? getPName(m.teamB.gkId) : '-'}\n`;
+            Object.entries(m.teamB.goalsByPlayer || {}).forEach(([pid, g]) => {
+                if (g > 0) text += `⚽ ${getPName(pid)} (${g})\n`;
+            });
+            if (m.teamB.ownGoals > 0) text += `⚽ Gol Contra (${m.teamB.ownGoals})\n`;
+
+            copyToClipboard(text, 'Resumo do jogo copiado!');
+        }
+
+        function copyToClipboard(text, successMsg) {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMsg))
+                    .catch(() => fallbackCopyText(text, successMsg));
+            } else {
+                fallbackCopyText(text, successMsg);
+            }
+        }
+
+        function fallbackCopyText(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('Não foi possível copiar');
+            }
+            document.body.removeChild(ta);
+        }
+
+        /* ================= BACKUP JSON & DADOS DE EXEMPLO ================= */
+        function openDataModal() {
+            document.getElementById('data-modal').classList.remove('hidden');
+        }
+
+        function exportBackupJSON() {
+            const dataStr = JSON.stringify(db, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const dateTag = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `backup_temporada_pelada_${dateTag}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON baixado!');
+        }
+
+        function importBackupJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed.players) && Array.isArray(parsed.matches)) {
+                        db.players = parsed.players;
+                        db.matches = parsed.matches;
+                        const inconsistentCount = db.matches.filter(m => !isMatchRecordConsistent(m)).length;
+                        saveDB();
+                        initYearFilter();
+                        renderAll();
+                        closeModal('data-modal');
+                        if (inconsistentCount > 0) {
+                            showToast(`Backup restaurado! ${inconsistentCount} jogo(s) divergente(s) no Histórico.`);
+                        } else {
+                            showToast('Backup restaurado com sucesso!');
+                        }
+                    } else {
+                        showToast('Arquivo JSON inválido');
+                    }
+                } catch (err) {
+                    showToast('Erro ao ler arquivo JSON');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function loadSampleSeasonData() {
+            const year = new Date().getFullYear();
+            db.players = [
+                { id: 'p1', name: 'Carlos (Goleiro)', role: 'GK' },
+                { id: 'p2', name: 'Rafael (Goleiro)', role: 'GK' },
+                { id: 'p3', name: 'Lucas Matador', role: 'LINE' },
+                { id: 'p4', name: 'Bruno Silva', role: 'LINE' },
+                { id: 'p5', name: 'Gabriel Costa', role: 'LINE' },
+                { id: 'p6', name: 'Thiago Alves', role: 'LINE' },
+                { id: 'p7', name: 'Mateus Pereira', role: 'LINE' },
+                { id: 'p8', name: 'João Pedro', role: 'LINE' },
+                { id: 'p9', name: 'Diego Souza', role: 'LINE' },
+                { id: 'p10', name: 'Felipe Rocha', role: 'LINE' }
+            ];
+
+            db.matches = [
+                {
+                    id: 'm_sample_1',
+                    date: `${year}-01-13`,
+                    weekday: 'TERCA',
+                    teamA: { name: 'Time Verde', color: '#10b981', gkId: 'p1', lineIds: ['p3', 'p4', 'p5', 'p6'], goalsByPlayer: { p3: 3, p4: 1 }, ownGoals: 0, score: 4 },
+                    teamB: { name: 'Time Preto', color: '#38bdf8', gkId: 'p2', lineIds: ['p7', 'p8', 'p9', 'p10'], goalsByPlayer: { p7: 1, p9: 1 }, ownGoals: 0, score: 2 }
+                },
+                {
+                    id: 'm_sample_2',
+                    date: `${year}-01-23`,
+                    weekday: 'SEXTA',
+                    teamA: { name: 'Time Verde', color: '#10b981', gkId: 'p1', lineIds: ['p3', 'p7', 'p8', 'p10'], goalsByPlayer: { p3: 2, p8: 2, p7: 1 }, ownGoals: 0, score: 5 },
+                    teamB: { name: 'Time Preto', color: '#38bdf8', gkId: 'p2', lineIds: ['p4', 'p5', 'p6', 'p9'], goalsByPlayer: { p5: 2, p6: 1 }, ownGoals: 0, score: 3 }
+                },
+                {
+                    id: 'm_sample_3',
+                    date: `${year}-02-10`,
+                    weekday: 'TERCA',
+                    teamA: { name: 'Time Verde', color: '#10b981', gkId: 'p2', lineIds: ['p4', 'p6', 'p8', 'p9'], goalsByPlayer: { p6: 3, p4: 1 }, ownGoals: 0, score: 4 },
+                    teamB: { name: 'Time Preto', color: '#38bdf8', gkId: 'p1', lineIds: ['p3', 'p5', 'p7', 'p10'], goalsByPlayer: { p3: 1, p5: 1 }, ownGoals: 0, score: 2 }
+                },
+                {
+                    id: 'm_sample_4',
+                    date: `${year}-03-06`,
+                    weekday: 'SEXTA',
+                    teamA: { name: 'Time Verde', color: '#10b981', gkId: 'p1', lineIds: ['p5', 'p6', 'p8', 'p10'], goalsByPlayer: { p5: 2, p8: 1 }, ownGoals: 0, score: 3 },
+                    teamB: { name: 'Time Preto', color: '#38bdf8', gkId: 'p2', lineIds: ['p3', 'p4', 'p7', 'p9'], goalsByPlayer: { p3: 2, p7: 1 }, ownGoals: 0, score: 3 }
+                }
+            ];
+
+            filterYear = year.toString();
+            saveDB();
+            initYearFilter();
+            renderAll();
+            closeModal('data-modal');
+            showToast('Dados de exemplo carregados (Jan, Fev e Mar)!');
+        }
+
+        function confirmClearAllData() {
+            db = { players: [], matches: [] };
+            saveDB();
+            initYearFilter();
+            draftMatch = createEmptyDraftMatch();
+            syncDraftToForm();
+            renderAll();
+            closeModal('data-modal');
+            showToast('Todos os dados foram apagados');
+        }
+
+        /* ================= NAVEGAÇÃO & UTILITÁRIOS ================= */
+        function switchTab(tabId) {
+            ['rankings', 'new-match', 'history', 'roster'].forEach(t => {
+                const sec = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`nav-${t}`);
+                if (t === tabId) {
+                    sec.classList.remove('hidden');
+                    btn.className = 'nav-tab active';
+                } else {
+                    sec.classList.add('hidden');
+                    btn.className = 'nav-tab';
+                }
+            });
+            renderAll();
+        }
+
+        function renderAll() {
+            document.getElementById('nav-matches-count').textContent = getFilteredMatches().length;
+            document.getElementById('nav-players-count').textContent = db.players.length;
+
+            renderRankings();
+            renderHistory();
+            renderRosterTab();
+            renderMatchBuilderLists();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str || '';
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
