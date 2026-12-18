@@ -2,20 +2,15 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Amigos do Futebol — Terça &amp; Sexta</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigos do Futebol — Temporada Terça &amp; Sexta</title>
     <style>
-        /* ==========================================================================
-           ESTILOS EMBUTIDOS 100% AUTÔNOMOS (ZERO DEPENDÊNCIA DE CDN EXTERNO)
-           ========================================================================== */
         :root {
-            --bg-body: #070b09;
-            --bg-header: rgba(15, 23, 42, 0.96);
-            --bg-card: #0f172a;
-            --bg-card-alt: #131c31;
-            --bg-input: #060a14;
-            --bg-hover: #1e293b;
+            --bg-body: #060a14;
+            --bg-card: rgba(15, 23, 42, 0.88);
+            --bg-card-solid: #0f172a;
+            --bg-input: #080d1a;
+            --bg-hover: rgba(30, 41, 59, 0.65);
             --border-color: #1e293b;
             --border-light: #334155;
             --text-main: #f8fafc;
@@ -26,7 +21,7 @@
             --emerald-dim: rgba(16, 185, 129, 0.14);
             --emerald-border: rgba(16, 185, 129, 0.35);
             --amber: #f59e0b;
-            --amber-light: #fbbf24;
+            --amber-light: #fcd34d;
             --amber-dim: rgba(245, 158, 11, 0.14);
             --amber-border: rgba(245, 158, 11, 0.35);
             --sky: #38bdf8;
@@ -35,1197 +30,414 @@
             --rose: #f43f5e;
             --rose-light: #fda4af;
             --rose-dim: rgba(244, 63, 94, 0.14);
-            --rose-border: rgba(244, 63, 94, 0.38);
-            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            --rose-border: rgba(244, 63, 94, 0.35);
+            --radius-xl: 20px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html, body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            font-family: var(--font-sans);
-            min-height: 100vh;
-            line-height: 1.4;
-            overflow-x: hidden;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            display: flex;
-            flex-direction: column;
-            padding-bottom: 5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12), transparent 55%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 64px;
+            -webkit-font-smoothing: antialiased;
         }
 
-        button, input, select, textarea {
-            font-family: inherit;
-            color: inherit;
-        }
+        button, input, select, textarea { font-family: inherit; color: inherit; }
+        button { cursor: pointer; background: none; border: none; }
+        .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .hidden { display: none !important; }
 
-        button {
-            cursor: pointer;
-            border: none;
-            background: none;
-            transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease, opacity 0.15s ease;
-        }
-
-        button:active:not(:disabled) {
-            transform: scale(0.97);
-        }
-
-        button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .mono {
-            font-family: var(--font-mono);
-        }
-
-        .container {
-            width: 100%;
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 0 12px;
-        }
-
-        /* ================= CABEÇALHO ================= */
-        .app-header {
-            position: sticky;
-            top: 0;
-            z-index: 30;
-            background: var(--bg-header);
+        .topbar {
+            position: sticky; top: 0; z-index: 40;
+            background: rgba(10, 15, 29, 0.9); backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-color);
-            padding: 10px 0;
         }
-
-        .header-inner {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+        .topbar-inner {
+            max-width: 1120px; margin: 0 auto; padding: 12px 16px;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
         }
-
-        .header-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-icon {
+            width: 42px; height: 42px; border-radius: 14px;
+            background: linear-gradient(135deg, #10b981, #047857);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.45);
         }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .brand-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+        .version-badge {
+            font-size: 10px; font-weight: 800; letter-spacing: 0.04em;
+            padding: 2px 7px; border-radius: 999px;
+            background: rgba(148, 163, 184, 0.12); color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.25);
         }
+        .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-        .brand-logo {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            background: var(--emerald);
-            color: #022c22;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 900;
-            flex-shrink: 0;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+        .nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .nav-btn {
+            display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+            border-radius: var(--radius-md); font-size: 12px; font-weight: 700;
+            color: var(--text-muted); background: rgba(30, 41, 59, 0.45);
+            border: 1px solid transparent; transition: all 0.15s ease;
         }
-
-        .brand-title {
-            font-size: 16px;
-            font-weight: 900;
-            letter-spacing: -0.02em;
-            color: #fff;
+        .nav-btn:hover { color: #fff; background: rgba(30, 41, 59, 0.9); }
+        .nav-btn.active {
+            background: var(--emerald); color: #042f2e;
+            box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.5);
         }
-
-        .brand-title span {
-            color: var(--emerald);
-        }
-
-        .brand-sub {
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
+        .nav-count {
+            font-size: 10px; padding: 1px 6px; border-radius: 999px;
+            background: rgba(0, 0, 0, 0.25); color: inherit;
         }
 
         .btn-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 8px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 700;
-            background: var(--bg-hover);
-            border: 1px solid var(--border-light);
-            color: var(--text-main);
+            display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+            border-radius: var(--radius-md); font-size: 12px; font-weight: 700;
+            background: var(--bg-card-solid); border: 1px solid var(--border-light);
+            color: #e2e8f0; transition: all 0.15s ease;
         }
-
-        .btn-pill:hover {
-            background: #283548;
-        }
-
+        .btn-pill:hover { border-color: var(--emerald); color: #fff; }
         .btn-pill-emerald {
-            background: var(--emerald-dim);
-            border-color: var(--emerald-border);
-            color: var(--emerald-hover);
+            background: var(--emerald-dim); border-color: var(--emerald-border); color: var(--emerald-hover);
         }
+        .btn-pill-emerald:hover { background: rgba(16, 185, 129, 0.24); }
 
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-            flex-shrink: 0;
-        }
+        .btn-pill-local { background: rgba(100, 116, 139, 0.14); border-color: rgba(148, 163, 184, 0.3); color: #cbd5e1; }
+        .btn-pill-synced { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #34d399; }
+        .btn-pill-syncing { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+        .btn-pill-error { background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+        .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
 
-        .btn-pill-local {
-            background: rgba(148, 163, 184, 0.12);
-            border-color: var(--border-light);
-            color: #cbd5e1;
-        }
+        .container { max-width: 1120px; margin: 0 auto; padding: 18px 16px 0; }
+        .section-stack { display: flex; flex-direction: column; gap: 18px; }
 
-        .btn-pill-local .status-dot {
-            background: #94a3b8;
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
         }
+        .card-padded { padding: 18px; }
+        .card-header-row {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 12px; margin-bottom: 14px;
+        }
+        .card-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+        .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-        .btn-pill-synced {
-            background: var(--emerald-dim);
-            border-color: var(--emerald-border);
-            color: var(--emerald-hover);
-        }
-
-        .btn-pill-synced .status-dot {
-            background: var(--emerald);
-            box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
-        }
-
-        .btn-pill-syncing {
-            background: var(--sky-dim);
-            border-color: var(--sky-border);
-            color: var(--sky);
-        }
-
-        .btn-pill-syncing .status-dot {
-            background: var(--sky);
-        }
-
-        .btn-pill-error {
-            background: var(--rose-dim);
-            border-color: var(--rose-border);
-            color: var(--rose-light);
-        }
-
-        .btn-pill-error .status-dot {
-            background: var(--rose);
-        }
-
-        /* ================= BARRA DE FILTROS GLOBAIS ================= */
-        .filter-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 6px;
-        }
-
-        .filter-group {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-        }
+        .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+        .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .filter-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-right: 2px; }
 
         .segmented {
-            display: inline-flex;
-            align-items: center;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 2px;
+            display: inline-flex; background: var(--bg-input); padding: 3px;
+            border-radius: var(--radius-md); border: 1px solid var(--border-color);
         }
-
         .seg-btn {
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-muted);
+            padding: 6px 11px; border-radius: 9px; font-size: 12px; font-weight: 700;
+            color: var(--text-muted); transition: all 0.15s ease;
         }
+        .seg-btn:hover { color: #fff; }
+        .seg-btn.active { background: var(--emerald); color: #042f2e; }
 
-        .seg-btn:hover {
-            color: #fff;
-        }
-
-        .seg-btn.active {
-            background: var(--emerald);
-            color: #022c22;
-            font-weight: 800;
-        }
-
-        .select-box {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-light);
-            border-radius: 10px;
-            padding: 4px 8px;
-        }
-
+        .select-box { position: relative; display: inline-flex; align-items: center; }
         .select-box select {
-            background: transparent;
-            border: none;
-            color: var(--emerald-hover);
-            font-weight: 800;
-            font-size: 12px;
-            outline: none;
-            cursor: pointer;
+            appearance: none; background: var(--bg-input); border: 1px solid var(--border-light);
+            border-radius: var(--radius-md); padding: 7px 28px 7px 11px;
+            font-size: 12px; font-weight: 700; color: #f1f5f9; cursor: pointer;
         }
-
-        .select-box select option {
-            background: #0f172a;
-            color: #f8fafc;
+        .select-box select:focus { outline: none; border-color: var(--emerald); }
+        .select-box::after {
+            content: "▾"; position: absolute; right: 10px; pointer-events: none;
+            color: var(--text-muted); font-size: 11px;
         }
 
         .month-stepper {
-            display: inline-flex;
-            align-items: center;
-            gap: 2px;
-            background: var(--bg-input);
-            border: 1px solid var(--emerald-border);
-            border-radius: 10px;
-            padding: 2px 4px;
+            display: inline-flex; align-items: center; gap: 4px;
+            background: var(--bg-input); border: 1px solid var(--border-light);
+            border-radius: var(--radius-md); padding: 2px 4px;
         }
-
-        .step-btn {
-            width: 24px;
-            height: 24px;
-            border-radius: 7px;
-            color: var(--text-muted);
-            font-weight: 900;
-            font-size: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .month-step-btn {
+            width: 24px; height: 26px; border-radius: 7px; font-size: 12px; font-weight: 800;
+            color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center;
         }
+        .month-step-btn:hover { background: rgba(30, 41, 59, 0.9); color: #fff; }
+        .month-stepper .select-box select { border: none; background: transparent; padding: 5px 22px 5px 6px; }
 
-        .step-btn:hover {
-            background: var(--bg-hover);
-            color: #fff;
+        .awards-hero {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.95) 48%, rgba(245, 158, 11, 0.1));
+            border: 1px solid var(--emerald-border); border-radius: var(--radius-xl); padding: 18px;
         }
-
-        /* ================= NAVEGAÇÃO PRINCIPAL ================= */
-        .main-nav {
-            margin-top: 12px;
-        }
-
-        .nav-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 6px;
-        }
-
-        .nav-tab {
-            padding: 10px 6px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-muted);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            text-align: center;
-        }
-
-        @media (min-width: 640px) {
-            .nav-tab {
-                flex-direction: row;
-                font-size: 13px;
-                gap: 6px;
-            }
-        }
-
-        .nav-tab:hover {
-            color: #fff;
-        }
-
-        .nav-tab.active {
-            background: var(--emerald);
-            color: #022c22;
-            font-weight: 800;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
-        }
-
-        /* ================= LAYOUT DE SEÇÕES & CARDS ================= */
-        .main-content {
-            margin-top: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .section-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            overflow: hidden;
-        }
-
-        .card-padded {
-            padding: 16px;
-        }
-
-        .card-header {
-            padding: 14px 16px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .card-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .card-sub {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        /* ================= CABEÇALHO DE PREMIAÇÃO & CARDS ================= */
         .awards-top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 12px; margin-bottom: 16px;
         }
+        .awards-heading { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+        .awards-heading span { color: var(--emerald-hover); }
 
-        .awards-title-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .awards-heading {
-            font-size: 18px;
-            font-weight: 900;
-            color: #fff;
-        }
-
-        .awards-heading span {
-            color: var(--emerald);
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 3px 9px;
-            border-radius: 999px;
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .badge-emerald {
-            background: var(--emerald-dim);
-            color: var(--emerald-hover);
-            border: 1px solid var(--emerald-border);
-        }
-
-        .badge-amber {
-            background: var(--amber-dim);
-            color: var(--amber-light);
-            border: 1px solid var(--amber-border);
-        }
-
-        .badge-sky {
-            background: var(--sky-dim);
-            color: var(--sky);
-            border: 1px solid var(--sky-border);
-        }
-
-        .badge-rose {
-            background: var(--rose-dim);
-            color: var(--rose-light);
-            border: 1px solid var(--rose-border);
-        }
-
-        .awards-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-wa {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 800;
-            background: rgba(37, 211, 102, 0.14);
-            border: 1px solid rgba(37, 211, 102, 0.38);
-            color: #4ade80;
-        }
-
-        .btn-wa:hover {
-            background: rgba(37, 211, 102, 0.24);
-        }
-
-        .btn-amber-soft {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 800;
-            background: var(--amber-dim);
-            border: 1px solid var(--amber-border);
-            color: var(--amber-light);
-        }
-
-        .awards-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-        }
-
-        @media (min-width: 600px) {
-            .awards-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (min-width: 860px) {
-            .awards-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
+        .awards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        @media (max-width: 900px) { .awards-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px) { .awards-grid { grid-template-columns: 1fr; } }
 
         .award-card {
-            border-radius: 16px;
-            padding: 14px;
-            border: 1px solid var(--border-light);
-            background: var(--bg-card);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 6px;
+            background: rgba(8, 13, 26, 0.78); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); padding: 14px; display: flex; flex-direction: column;
+            justify-content: space-between; gap: 10px; transition: transform 0.15s ease, border-color 0.15s ease;
         }
-
-        .award-amber {
-            border-color: var(--amber-border);
-            background: linear-gradient(145deg, rgba(245, 158, 11, 0.12), #0f172a 70%);
-            color: var(--amber-light);
-        }
-
-        .award-emerald {
-            border-color: var(--emerald-border);
-            background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), #0f172a 70%);
-            color: var(--emerald-hover);
-        }
-
-        .award-rose {
-            border-color: var(--rose-border);
-            background: linear-gradient(145deg, rgba(244, 63, 94, 0.12), #0f172a 70%);
-            color: var(--rose-light);
-        }
-
-        .award-sky {
-            border-color: var(--sky-border);
-            background: linear-gradient(145deg, rgba(56, 189, 248, 0.12), #0f172a 70%);
-            color: var(--sky);
-        }
-
-        .award-slate {
-            border-color: var(--border-light);
-            background: linear-gradient(145deg, rgba(100, 116, 139, 0.16), #0f172a 70%);
-            color: #cbd5e1;
-        }
-
+        .award-card:hover { transform: translateY(-2px); }
         .award-card-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
         }
+        .award-card-main { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+        .award-winner { font-size: 16px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .award-stat { font-size: 14px; font-weight: 900; flex-shrink: 0; }
+        .award-sub { font-size: 11px; color: var(--text-muted); line-height: 1.35; }
 
-        .award-card-main {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 8px;
-        }
+        .award-amber { border-color: var(--amber-border); }
+        .award-amber .award-card-head, .award-amber .award-stat { color: var(--amber-light); }
+        .award-emerald { border-color: var(--emerald-border); }
+        .award-emerald .award-card-head, .award-emerald .award-stat { color: var(--emerald-hover); }
+        .award-sky { border-color: var(--sky-border); }
+        .award-sky .award-card-head, .award-sky .award-stat { color: var(--sky); }
+        .award-rose { border-color: var(--rose-border); }
+        .award-rose .award-card-head, .award-rose .award-stat { color: var(--rose-light); }
+        .award-slate { border-color: rgba(148, 163, 184, 0.3); }
+        .award-slate .award-card-head, .award-slate .award-stat { color: #e2e8f0; }
 
-        .award-winner {
-            font-size: 16px;
-            font-weight: 900;
-            color: #fff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .award-stat {
-            font-family: var(--font-mono);
-            font-size: 13px;
-            font-weight: 800;
-            flex-shrink: 0;
-        }
-
-        .award-sub {
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-
-        /* ================= GRID MÊS A MÊS ================= */
-        .mbm-grid {
-            padding: 12px;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 8px;
-        }
-
-        @media (min-width: 560px) {
-            .mbm-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (min-width: 860px) {
-            .mbm-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
+        .mbm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        @media (max-width: 960px) { .mbm-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 640px) { .mbm-grid { grid-template-columns: repeat(2, 1fr); } }
 
         .mbm-card {
-            text-align: left;
-            border-radius: 14px;
-            padding: 11px 12px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-input);
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
+            text-align: left; background: var(--bg-input); border: 1px solid var(--border-color);
+            border-radius: var(--radius-md); padding: 11px 12px; display: flex; flex-direction: column;
+            gap: 6px; transition: all 0.15s ease;
         }
+        .mbm-card:hover { border-color: var(--emerald); background: rgba(15, 23, 42, 0.95); transform: translateY(-1px); }
+        .mbm-card.selected { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); background: rgba(245, 158, 11, 0.08); }
+        .mbm-card.empty { opacity: 0.62; }
+        .mbm-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .mbm-month-name { font-size: 13px; font-weight: 800; color: #f1f5f9; }
+        .mbm-row { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+        .mbm-row strong { color: #e2e8f0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .mbm-card:hover {
-            border-color: var(--emerald-border);
-        }
-
-        .mbm-card.selected {
-            background: var(--emerald-dim);
-            border-color: var(--emerald);
-        }
-
-        .mbm-card.empty {
-            opacity: 0.55;
-        }
-
-        .mbm-card.empty:hover {
-            opacity: 0.95;
-        }
-
-        .mbm-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 5px;
-            margin-bottom: 2px;
-        }
-
-        .mbm-month-name {
-            font-size: 13px;
-            font-weight: 900;
-            color: #fff;
-        }
-
-        .mbm-card.selected .mbm-month-name {
-            color: var(--emerald-hover);
-        }
-
-        .mbm-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-
-        .mbm-row span:first-child {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* ================= TABELAS ================= */
-        .table-wrap {
-            width: 100%;
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-        }
-
-        th {
-            background: rgba(6, 10, 20, 0.85);
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            padding: 10px 10px;
-            border-bottom: 1px solid var(--border-color);
-            white-space: nowrap;
-        }
-
-        td {
-            padding: 10px 10px;
-            font-size: 12px;
-            border-bottom: 1px solid rgba(30, 41, 59, 0.65);
-            white-space: nowrap;
-        }
-
-        tr.clickable:hover {
-            background: rgba(30, 41, 59, 0.55);
-            cursor: pointer;
-        }
-
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+        thead tr { border-bottom: 1px solid var(--border-color); color: var(--text-dim); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+        th { padding: 10px 10px; font-weight: 800; white-space: nowrap; }
+        td { padding: 11px 10px; border-bottom: 1px solid rgba(30, 41, 59, 0.55); white-space: nowrap; }
+        tbody tr.clickable { cursor: pointer; transition: background 0.12s ease; }
+        tbody tr.clickable:hover { background: var(--bg-hover); }
         .t-center { text-align: center; }
         .t-right { text-align: right; }
+
+        .badge {
+            display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px;
+            border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.02em;
+        }
+        .badge-emerald { background: var(--emerald-dim); color: var(--emerald-hover); border: 1px solid var(--emerald-border); }
+        .badge-amber { background: var(--amber-dim); color: var(--amber-light); border: 1px solid var(--amber-border); }
+        .badge-sky { background: var(--sky-dim); color: var(--sky); border: 1px solid var(--sky-border); }
+        .badge-rose { background: var(--rose-dim); color: var(--rose-light); border: 1px solid var(--rose-border); }
+
         .c-emerald { color: var(--emerald-hover); }
-        .c-rose { color: var(--rose-light); }
         .c-amber { color: var(--amber-light); }
         .c-sky { color: var(--sky); }
+        .c-rose { color: var(--rose-light); }
         .c-muted { color: var(--text-muted); }
         .fw-bold { font-weight: 700; }
         .fw-black { font-weight: 900; }
 
-        /* ================= FORMULÁRIOS & CONSTRUTOR DE JOGO ================= */
-        .form-grid-2 {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-        }
+        .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        @media (max-width: 768px) { .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; } }
 
-        @media (min-width: 680px) {
-            .form-grid-2 {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .field-label {
-            display: block;
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--text-muted);
-            margin-bottom: 5px;
-        }
-
+        .field-label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 6px; }
         .input-ctrl {
-            width: 100%;
-            background: var(--bg-input);
-            border: 1px solid var(--border-light);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 13px;
-            font-weight: 700;
-            color: #fff;
-            outline: none;
+            width: 100%; background: var(--bg-input); border: 1px solid var(--border-light);
+            border-radius: var(--radius-md); padding: 10px 12px; font-size: 13px; font-weight: 600; color: #fff;
         }
+        .input-ctrl:focus { outline: none; border-color: var(--emerald); }
 
-        .input-ctrl:focus {
-            border-color: var(--emerald);
-        }
-
-        .scoreboard-grid {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: stretch;
-            gap: 8px;
-        }
+        .scoreboard-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; }
+        @media (max-width: 640px) { .scoreboard-grid { grid-template-columns: 1fr; } .vs-divider { display: none; } }
 
         .team-score-box {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 8px;
+            background: rgba(8, 13, 26, 0.72); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); padding: 14px; display: flex; flex-direction: column; gap: 10px;
         }
-
-        .team-name-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .color-picker {
-            width: 28px;
-            height: 28px;
-            border: none;
-            background: transparent;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .big-score {
-            font-family: var(--font-mono);
-            font-size: 46px;
-            font-weight: 900;
-            text-align: center;
-            color: #fff;
-            line-height: 1.1;
-            padding: 4px 0;
-        }
-
-        .target-controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 4px 0;
-        }
+        .team-name-row { display: flex; align-items: center; gap: 8px; }
+        .color-picker { width: 34px; height: 34px; border: none; border-radius: 8px; background: transparent; cursor: pointer; }
+        .big-score { font-size: 42px; font-weight: 900; text-align: center; line-height: 1; color: #fff; }
+        .target-controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
 
         .btn-circle {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            font-weight: 900;
-            font-size: 16px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--bg-hover);
-            color: #fff;
+            width: 34px; height: 34px; border-radius: 50%; background: #1e293b;
+            border: 1px solid var(--border-light); font-size: 16px; font-weight: 800;
+            display: inline-flex; align-items: center; justify-content: center; transition: all 0.12s ease;
         }
-
-        .btn-circle-emerald {
-            background: var(--emerald);
-            color: #022c22;
-        }
-
-        .vs-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            color: var(--text-dim);
-            font-size: 16px;
-        }
+        .btn-circle:hover { background: #334155; }
+        .btn-circle:disabled { opacity: 0.35; cursor: not-allowed; }
+        .btn-circle-emerald { background: var(--emerald-dim); border-color: var(--emerald-border); color: var(--emerald-hover); }
+        .btn-circle-emerald:hover:not(:disabled) { background: var(--emerald); color: #042f2e; }
 
         .dist-pill {
-            text-align: center;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 5px 8px;
-            border-radius: 8px;
-            background: var(--emerald-dim);
-            color: var(--emerald-hover);
-            border: 1px solid var(--emerald-border);
+            font-size: 11px; font-weight: 700; text-align: center; padding: 5px 8px;
+            border-radius: 999px; background: rgba(30, 41, 59, 0.7); color: var(--text-muted);
         }
-
-        .dist-pill.warn {
-            background: var(--amber-dim);
-            color: var(--amber-light);
-            border-color: var(--amber-border);
-        }
-
-        .dist-pill.err {
-            background: var(--rose-dim);
-            color: var(--rose-light);
-            border-color: var(--rose-border);
-        }
+        .dist-pill.warn { background: var(--amber-dim); color: var(--amber-light); border: 1px solid var(--amber-border); }
+        .dist-pill.err { background: var(--rose-dim); color: var(--rose-light); border: 1px solid var(--rose-border); }
 
         .btn-own-goal {
-            width: 100%;
-            padding: 7px 8px;
-            border-radius: 10px;
-            background: var(--rose-dim);
-            border: 1px solid var(--rose-border);
-            color: var(--rose-light);
-            font-size: 11px;
-            font-weight: 800;
+            width: 100%; padding: 8px 10px; border-radius: var(--radius-md);
+            background: var(--rose-dim); border: 1px solid var(--rose-border);
+            color: var(--rose-light); font-size: 11px; font-weight: 800; transition: background 0.15s ease;
         }
+        .btn-own-goal:hover:not(:disabled) { background: rgba(244, 63, 94, 0.24); }
+        .btn-own-goal:disabled { opacity: 0.35; cursor: not-allowed; }
+        .vs-divider { font-size: 20px; font-weight: 900; color: var(--text-dim); text-align: center; }
 
-        .gk-box {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 10px 12px;
-        }
-
+        .gk-box { background: rgba(8, 13, 26, 0.65); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px; }
         .lineup-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 8px 10px;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-color);
+            border-radius: var(--radius-md); padding: 8px 10px;
         }
-
         .pool-box {
-            background: rgba(6, 10, 20, 0.7);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 10px;
-            margin-top: 8px;
+            background: rgba(8, 13, 26, 0.55); border: 1px solid var(--border-color);
+            border-radius: var(--radius-md); padding: 10px; margin-top: 8px;
         }
-
-        .pool-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            max-height: 140px;
-            overflow-y: auto;
-            margin-top: 8px;
-        }
-
+        .pool-chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 132px; overflow-y: auto; margin-top: 8px; }
         .chip-player {
-            padding: 6px 10px;
-            border-radius: 10px;
-            background: var(--bg-hover);
-            border: 1px solid var(--border-light);
-            font-size: 12px;
-            font-weight: 700;
-            color: #e2e8f0;
+            display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
+            border-radius: 999px; background: #1e293b; border: 1px solid var(--border-light);
+            font-size: 11px; font-weight: 700; color: #e2e8f0; transition: all 0.12s ease;
         }
-
-        .chip-player:hover {
-            border-color: var(--emerald);
-            color: #fff;
-        }
-
-        .chip-player.disabled-chip {
-            opacity: 0.45;
-            cursor: not-allowed;
-            border-style: dashed;
-            background: rgba(15, 23, 42, 0.5);
-            color: var(--text-dim);
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .chip-tag {
-            font-size: 9px;
-            font-weight: 800;
-            text-transform: uppercase;
-            padding: 1px 5px;
-            border-radius: 5px;
-            background: rgba(100, 116, 139, 0.25);
-            color: var(--text-muted);
-        }
-
-        .btn-primary-lg {
-            width: 100%;
-            padding: 15px 20px;
-            border-radius: 16px;
-            background: var(--emerald);
-            color: #022c22;
-            font-size: 15px;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
-        }
-
-        .btn-primary-lg:hover:not(:disabled) {
-            background: var(--emerald-hover);
-        }
+        .chip-player:hover:not(.disabled-chip) { border-color: var(--emerald); color: var(--emerald-hover); }
+        .chip-player.disabled-chip { opacity: 0.48; cursor: not-allowed; background: rgba(15, 23, 42, 0.6); border-style: dashed; }
+        .chip-tag { font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
 
         .warning-banner {
-            background: rgba(136, 19, 55, 0.45);
-            border: 1px solid var(--rose-border);
-            border-radius: 14px;
-            padding: 12px 14px;
-            font-size: 12px;
-            color: #fecdd3;
+            background: var(--rose-dim); border: 1px solid var(--rose-border);
+            border-radius: var(--radius-lg); padding: 12px 14px; font-size: 12px; color: var(--rose-light);
         }
+        .btn-primary-lg {
+            width: 100%; padding: 15px 20px; border-radius: var(--radius-lg);
+            background: var(--emerald); color: #042f2e; font-size: 15px; font-weight: 900;
+            box-shadow: 0 10px 24px -6px rgba(16, 185, 129, 0.45); transition: all 0.15s ease;
+        }
+        .btn-primary-lg:hover:not(:disabled) { background: var(--emerald-hover); transform: translateY(-1px); }
+        .btn-primary-lg:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
 
-        /* ================= HISTÓRICO DE PARTIDAS ================= */
         .match-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl); padding: 16px; display: flex; flex-direction: column; gap: 12px;
         }
+        .match-card.inconsistent { border-color: var(--rose-border); }
+        .match-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+        .match-score-line { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; text-align: center; }
+        .match-team-side { display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-weight: 800; font-size: 15px; }
+        .match-team-side.right { justify-content: flex-end; text-align: right; }
+        .match-score-num { font-size: 26px; font-weight: 900; padding: 4px 14px; border-radius: var(--radius-md); background: var(--bg-input); border: 1px solid var(--border-color); }
 
-        .match-card.inconsistent {
-            border-color: var(--rose);
-        }
-
-        .match-meta {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-
-        .match-score-line {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            gap: 10px;
-            background: var(--bg-input);
-            border-radius: 14px;
-            padding: 10px 12px;
-        }
-
-        .match-team-side {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 900;
-            font-size: 14px;
-        }
-
-        .match-team-side.right {
-            justify-content: flex-end;
-            text-align: right;
-        }
-
-        .match-score-num {
-            font-family: var(--font-mono);
-            font-size: 22px;
-            font-weight: 900;
-            background: var(--bg-card);
-            padding: 4px 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-        }
-
-        /* ================= ELENCO ================= */
-        .roster-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 8px;
-        }
-
-        @media (min-width: 600px) {
-            .roster-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
+        .roster-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        @media (max-width: 680px) { .roster-grid { grid-template-columns: 1fr; } }
         .roster-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 10px 12px;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            background: rgba(8, 13, 26, 0.72); border: 1px solid var(--border-color);
+            border-radius: var(--radius-md); padding: 10px 12px;
         }
 
-        /* ================= MODAIS & TOAST ================= */
         .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            background: rgba(0, 0, 0, 0.82);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
+            position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px;
         }
-
         .modal-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            border-radius: 22px;
-            width: 100%;
-            max-width: 440px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            max-height: 90vh;
-            overflow-y: auto;
+            width: 100%; max-width: 440px; background: var(--bg-card-solid);
+            border: 1px solid var(--border-light); border-radius: var(--radius-xl);
+            padding: 20px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8);
+            display: flex; flex-direction: column; gap: 14px; max-height: 90vh; overflow-y: auto;
         }
+        .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 
-        .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
+        .profile-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .kpi-box { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 10px 6px; text-align: center; }
+        .kpi-lbl { font-size: 10px; color: var(--text-dim); text-transform: uppercase; font-weight: 800; }
+        .kpi-val { font-size: 18px; font-weight: 900; margin-top: 2px; }
 
         .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(16px);
-            z-index: 60;
-            background: #1e293b;
-            border: 1px solid var(--emerald-border);
-            color: #fff;
-            padding: 10px 16px;
-            border-radius: 14px;
-            font-size: 12px;
-            font-weight: 800;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease, transform 0.25s ease;
+            position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+            z-index: 80; background: #10b981; color: #042f2e; font-size: 12px; font-weight: 800;
+            padding: 10px 18px; border-radius: 999px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+            opacity: 0; pointer-events: none; transition: all 0.22s ease;
         }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .profile-kpis {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            text-align: center;
-        }
-
-        .kpi-box {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 8px 4px;
-        }
-
-        .kpi-lbl {
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: var(--text-muted);
-        }
-
-        .kpi-val {
-            font-family: var(--font-mono);
-            font-size: 18px;
-            font-weight: 900;
-            margin-top: 2px;
-        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .btn-amber-soft { background: var(--amber-dim); border: 1px solid var(--amber-border); color: var(--amber-light); font-weight: 800; font-size: 12px; border-radius: var(--radius-md); }
+        .btn-amber-soft:hover { background: rgba(245, 158, 11, 0.24); }
     </style>
 </head>
 <body>
 
-    <!-- ================= CABEÇALHO & FILTROS ================= -->
-    <header class="app-header">
-        <div class="container header-inner">
-            <div class="header-top">
-                <div class="brand">
-                    <div class="brand-logo">⚽</div>
-                    <div>
-                        <h1 class="brand-title">Amigos do <span>Futebol</span></h1>
-                        <p class="brand-sub">
-                            Terça &amp; Sexta • Gestão Anual e Mensal • <span id="app-version-label">v1.0</span>
-                        </p>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-icon">⚽</div>
+                <div>
+                    <div class="brand-title-row">
+                        <h1 class="brand-title">Amigos do Futebol</h1>
+                        <span id="app-version-label" class="version-badge">v1.1</span>
                     </div>
-                </div>
-
-                <div class="header-actions">
-                    <button type="button" id="cloud-status-btn" onclick="openCloudModal()" class="btn-pill btn-pill-local" title="Configurar sincronização online compartilhada">
-                        <span class="status-dot"></span>
-                        <span id="cloud-status-label">Local</span>
-                    </button>
-                    <button type="button" onclick="exportStandaloneHTML()" class="btn-pill btn-pill-emerald" title="Baixar arquivo HTML completo para abrir offline">
-                        ⬇ Exportar HTML
-                    </button>
-                    <button type="button" onclick="openDataModal()" class="btn-pill" title="Backup JSON, Restaurar e Exemplos">
-                        💾 Backup
-                    </button>
+                    <p class="brand-sub">Temporada Terça &amp; Sexta • Atualizado <span id="app-build-date">18/12/2026</span></p>
                 </div>
             </div>
 
-            <!-- Barra de Filtros Globais -->
+            <nav class="nav-group">
+                <button type="button" onclick="switchTab('rankings')" id="nav-rankings" class="nav-btn active">
+                    🏆 Rankings
+                </button>
+                <button type="button" onclick="switchTab('new-match')" id="nav-new-match" class="nav-btn">
+                    ➕ Novo Jogo
+                </button>
+                <button type="button" onclick="switchTab('history')" id="nav-history" class="nav-btn">
+                    📅 Jogos <span id="nav-matches-count" class="nav-count">0</span>
+                </button>
+                <button type="button" onclick="switchTab('roster')" id="nav-roster" class="nav-btn">
+                    👥 Elenco <span id="nav-players-count" class="nav-count">0</span>
+                </button>
+                <button type="button" onclick="openCloudModal()" id="cloud-status-btn" class="btn-pill btn-pill-local" title="Configurar sincronização online compartilhada">
+                    <span class="status-dot"></span>
+                    <span id="cloud-status-label">Local</span>
+                </button>
+                <button type="button" onclick="openModal('data-modal')" class="btn-pill btn-pill-emerald" title="Backup, Exportar HTML e Dados de Exemplo">
+                    💾 Backup
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="card card-padded" style="margin-bottom: 18px;">
             <div class="filter-bar">
                 <div class="filter-group">
-                    <!-- Seletor Anual vs Mensal -->
+                    <span class="filter-label">Período:</span>
                     <div class="segmented">
                         <button type="button" onclick="setPeriodMode('ANNUAL')" id="period-mode-ANNUAL" class="seg-btn active">Anual</button>
                         <button type="button" onclick="setPeriodMode('MONTHLY')" id="period-mode-MONTHLY" class="seg-btn">Mensal</button>
                     </div>
 
-                    <!-- Seletor de Ano -->
                     <div class="select-box">
-                        <span>📅</span>
                         <select id="global-year-filter" onchange="updateGlobalFilters()"></select>
                     </div>
 
-                    <!-- Seletor de Mês + Stepper (visível quando Mensal estiver ativo) -->
                     <div id="global-month-wrapper" class="month-stepper hidden">
-                        <button type="button" onclick="stepMonth(-1)" title="Mês Anterior" class="step-btn">◀</button>
-                        <div class="select-box" style="border:none; padding: 2px 4px;">
+                        <button type="button" onclick="stepMonth(-1)" class="month-step-btn" title="Mês anterior">◀</button>
+                        <div class="select-box">
                             <select id="global-month-filter" onchange="updateGlobalFilters()">
                                 <option value="01">Janeiro</option>
                                 <option value="02">Fevereiro</option>
@@ -1241,107 +453,83 @@
                                 <option value="12">Dezembro</option>
                             </select>
                         </div>
-                        <button type="button" onclick="stepMonth(1)" title="Próximo Mês" class="step-btn">▶</button>
+                        <button type="button" onclick="stepMonth(1)" class="month-step-btn" title="Próximo mês">▶</button>
                     </div>
+
+                    <button type="button" onclick="setPeriodMode('ANNUAL')" id="back-to-annual-btn" class="btn-pill hidden" style="padding:6px 10px; font-size:11px;">
+                        ↩ Ver Ano Completo
+                    </button>
                 </div>
 
-                <!-- Filtro Dia da Semana -->
-                <div class="segmented">
-                    <button type="button" onclick="setDayFilter('ALL')" id="day-filter-ALL" class="seg-btn active">Todos</button>
-                    <button type="button" onclick="setDayFilter('TERCA')" id="day-filter-TERCA" class="seg-btn">Terça</button>
-                    <button type="button" onclick="setDayFilter('SEXTA')" id="day-filter-SEXTA" class="seg-btn">Sexta</button>
+                <div class="filter-group">
+                    <span class="filter-label">Dia:</span>
+                    <div class="segmented">
+                        <button type="button" onclick="setDayFilter('ALL')" id="day-filter-ALL" class="seg-btn active">Terça &amp; Sexta</button>
+                        <button type="button" onclick="setDayFilter('TERCA')" id="day-filter-TERCA" class="seg-btn">Terças</button>
+                        <button type="button" onclick="setDayFilter('SEXTA')" id="day-filter-SEXTA" class="seg-btn">Sextas</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </header>
 
-    <!-- ================= NAVEGAÇÃO PRINCIPAL (4 ABAS) ================= -->
-    <nav class="container main-nav">
-        <div class="nav-grid">
-            <button type="button" onclick="switchTab('rankings')" id="nav-rankings" class="nav-tab active">
-                <span>🏆</span>
-                <span>Rankings</span>
-            </button>
-            <button type="button" onclick="switchTab('new-match')" id="nav-new-match" class="nav-tab">
-                <span>➕</span>
-                <span>Novo Jogo</span>
-            </button>
-            <button type="button" onclick="switchTab('history')" id="nav-history" class="nav-tab">
-                <span>📋</span>
-                <span>Jogos (<span id="nav-matches-count">0</span>)</span>
-            </button>
-            <button type="button" onclick="switchTab('roster')" id="nav-roster" class="nav-tab">
-                <span>👥</span>
-                <span>Elenco (<span id="nav-players-count">0</span>)</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
-    <main class="container main-content">
-
-        <!-- =====================================================================
-             ABA 1: RANKINGS & ESTATÍSTICAS DA TEMPORADA
-        ====================================================================== -->
         <section id="tab-rankings" class="section-stack">
-            
-            <!-- Cabeçalho da Premiação + Botões WhatsApp -->
-            <div class="awards-top">
-                <div>
-                    <div class="awards-title-row">
-                        <h2 class="awards-heading" id="awards-main-title">Avaliação Anual: <span>2026</span></h2>
-                        <span id="awards-period-badge" class="badge badge-emerald">Ano Completo</span>
+            <div class="awards-hero">
+                <div class="awards-top">
+                    <div>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <h2 id="awards-main-title" class="awards-heading">Avaliação Anual: <span>2026</span></h2>
+                            <span id="awards-period-badge" class="badge badge-emerald">Ano Completo</span>
+                        </div>
+                        <p id="awards-subtitle" class="card-sub">Ano 2026 • Terça &amp; Sexta • 0 jogos</p>
                     </div>
-                    <p id="awards-subtitle" class="card-sub">Baseado em 0 jogos filtrados</p>
+
+                    <div class="filter-group">
+                        <label class="filter-label" for="gk-min-games">Mín. Jogos Gol:</label>
+                        <input type="number" id="gk-min-games" min="1" max="50" value="2" onchange="onGkMinGamesManualChange(); renderRankings();" class="input-ctrl mono" style="width:58px; padding:6px 8px; text-align:center;">
+                        <button type="button" onclick="copySeasonRankingWhatsApp()" class="btn-pill btn-pill-emerald">
+                            📲 <span id="copy-ranking-wa-label">Copiar Ranking Anual</span>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="awards-actions">
-                    <button type="button" id="back-to-annual-btn" onclick="setPeriodMode('ANNUAL')" class="btn-pill hidden">
-                        📅 Ver Ano Completo
-                    </button>
-                    <button type="button" id="copy-monthly-summary-btn" onclick="copyMonthlyOverviewWhatsApp()" class="btn-amber-soft">
-                        📲 Resumo Mês a Mês
-                    </button>
-                    <button type="button" onclick="copySeasonRankingWhatsApp()" class="btn-wa">
-                        📲 <span id="copy-ranking-wa-label">Copiar Ranking Anual</span>
-                    </button>
-                </div>
+                <div id="awards-cards-grid" class="awards-grid"></div>
             </div>
 
-            <!-- GRID DE 6 CARDS DE PREMIAÇÃO -->
-            <div class="awards-grid" id="awards-cards-grid"></div>
-
-            <!-- SEÇÃO: CAMPEÕES MÊS A MÊS -->
-            <div class="card">
-                <div class="card-header">
+            <div class="card card-padded">
+                <div class="card-header-row">
                     <div>
-                        <h3 class="card-title">📅 Campeões Mês a Mês (<span id="mbm-year-label">2026</span>)</h3>
-                        <p class="card-sub">Toque em qualquer mês para abrir a avaliação mensal detalhada</p>
+                        <h3 class="card-title">📅 Resumo Mês a Mês (<span id="mbm-year-label">2026</span>)</h3>
+                        <p class="card-sub">Clique em qualquer mês para abrir a avaliação mensal completa no topo.</p>
                     </div>
-                    <button type="button" onclick="toggleMonthlyOverviewCollapse()" id="mbm-toggle-btn" class="btn-pill">
-                        ▲ Recolher
-                    </button>
+                    <div class="filter-group">
+                        <button type="button" onclick="copyMonthlyOverviewWhatsApp()" class="btn-amber-soft" style="padding:7px 11px;">
+                            📲 Copiar Mês a Mês
+                        </button>
+                        <button type="button" onclick="toggleMonthlyOverviewCollapse()" id="mbm-toggle-btn" class="btn-pill" style="padding:7px 11px;">
+                            ▲ Recolher
+                        </button>
+                    </div>
                 </div>
                 <div id="mbm-content-wrapper" class="mbm-grid"></div>
             </div>
 
-            <!-- TABELA 1: JOGADORES (ARTILHARIA, VITÓRIAS & DERROTAS) -->
-            <div class="card">
-                <div class="card-header">
+            <div class="card card-padded">
+                <div class="card-header-row">
                     <div>
                         <h3 class="card-title">⚽ Ranking Geral de Jogadores</h3>
-                        <p class="card-sub">Toque em um jogador para ver seu desempenho completo</p>
+                        <p class="card-sub">Clique em um jogador para ver o detalhamento individual.</p>
                     </div>
                     <div class="select-box">
                         <select id="player-sort-select" onchange="renderRankings()">
-                            <option value="goals">Ordenar: Artilharia (Gols)</option>
+                            <option value="goals">Ordenar: Gols (Artilharia)</option>
                             <option value="wins">Ordenar: Mais Vitórias</option>
-                            <option value="winRate">Ordenar: Aproveitamento %</option>
+                            <option value="winRate">Ordenar: % Aproveitamento</option>
                             <option value="losses">Ordenar: Mais Derrotas</option>
-                            <option value="games">Ordenar: Mais Jogos</option>
+                            <option value="games">Ordenar: Jogos Disputados</option>
                         </select>
                     </div>
                 </div>
+
                 <div class="table-wrap">
                     <table>
                         <thead>
@@ -1349,12 +537,12 @@
                                 <th>#</th>
                                 <th>Jogador</th>
                                 <th class="t-center">J</th>
-                                <th class="t-center c-emerald">V</th>
+                                <th class="t-center">V</th>
                                 <th class="t-center">E</th>
-                                <th class="t-center c-rose">D</th>
-                                <th class="t-center">Aprov.</th>
-                                <th class="t-center c-amber">Gols</th>
-                                <th class="t-right">Média</th>
+                                <th class="t-center">D</th>
+                                <th class="t-center">%</th>
+                                <th class="t-center">Gols</th>
+                                <th class="t-right">Média/J</th>
                             </tr>
                         </thead>
                         <tbody id="players-ranking-tbody"></tbody>
@@ -1362,40 +550,34 @@
                 </div>
             </div>
 
-            <!-- TABELA 2: GOLEIROS (MENOS VAZADO / MAIS VAZADO) -->
-            <div class="card">
-                <div class="card-header">
+            <div class="card card-padded">
+                <div class="card-header-row">
                     <div>
                         <h3 class="card-title">🧤 Ranking de Goleiros</h3>
-                        <p class="card-sub">Contabiliza apenas partidas atuando no gol</p>
+                        <p class="card-sub">Média de gols sofridos por partida como goleiro titular/escalado.</p>
                     </div>
-                    <div class="filter-group">
-                        <div class="select-box">
-                            <span style="font-size:11px; color:var(--text-muted);">Mín. Jogos:</span>
-                            <input type="number" id="gk-min-games" value="2" min="1" max="50" oninput="onGkMinGamesManualChange()" onchange="renderRankings()" style="width:38px; background:transparent; border:none; text-align:center; font-weight:800; color:var(--emerald-hover); outline:none;">
-                        </div>
-                        <div class="select-box">
-                            <select id="gk-sort-select" onchange="renderRankings()">
-                                <option value="avgAsc">Menos Vazado (Média)</option>
-                                <option value="goalsAgainstDesc">Mais Vazado (Total)</option>
-                                <option value="avgDesc">Mais Vazado (Média)</option>
-                                <option value="wins">Mais Vitórias no Gol</option>
-                            </select>
-                        </div>
+                    <div class="select-box">
+                        <select id="gk-sort-select" onchange="renderRankings()">
+                            <option value="avgAsc">Menor Média Sofrida (Menos Vazado)</option>
+                            <option value="goalsAgainstDesc">Mais Gols Sofridos</option>
+                            <option value="avgDesc">Maior Média Sofrida</option>
+                            <option value="wins">Mais Vitórias como Goleiro</option>
+                        </select>
                     </div>
                 </div>
+
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
                                 <th>#</th>
                                 <th>Goleiro</th>
-                                <th class="t-center">Jogos</th>
-                                <th class="t-center c-emerald">V</th>
+                                <th class="t-center">J</th>
+                                <th class="t-center">V</th>
                                 <th class="t-center">E</th>
-                                <th class="t-center c-rose">D</th>
-                                <th class="t-center c-rose">Gols Sofr.</th>
-                                <th class="t-right c-sky">Média/Jogo</th>
+                                <th class="t-center">D</th>
+                                <th class="t-center">GS</th>
+                                <th class="t-right">Média GS</th>
                             </tr>
                         </thead>
                         <tbody id="gk-ranking-tbody"></tbody>
@@ -1403,70 +585,67 @@
                 </div>
             </div>
 
-            <!-- TABELA 3: TIMES MAIS VENCEDORES -->
-            <div class="card">
-                <div class="card-header">
+            <div class="card card-padded">
+                <div class="card-header-row">
                     <div>
-                        <h3 class="card-title">🛡️ Desempenho dos Times</h3>
-                        <p class="card-sub">Comparativo entre os times/coletes da temporada</p>
+                        <h3 class="card-title">🛡️ Desempenho por Time / Colete</h3>
+                        <p class="card-sub">Comparativo de vitórias, saldo de gols e aproveitamento.</p>
                     </div>
                 </div>
+
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
                                 <th>Time</th>
                                 <th class="t-center">J</th>
-                                <th class="t-center c-emerald">V</th>
+                                <th class="t-center">V</th>
                                 <th class="t-center">E</th>
-                                <th class="t-center c-rose">D</th>
+                                <th class="t-center">D</th>
                                 <th class="t-center">GP</th>
                                 <th class="t-center">GC</th>
                                 <th class="t-center">SG</th>
-                                <th class="t-right c-amber">Aprov.</th>
+                                <th class="t-right">%</th>
                             </tr>
                         </thead>
                         <tbody id="teams-ranking-tbody"></tbody>
                     </table>
                 </div>
             </div>
-
         </section>
 
-        <!-- =====================================================================
-             ABA 2: REGISTRAR NOVO JOGO (SÚMULA DA RODADA)
-        ====================================================================== -->
         <section id="tab-new-match" class="section-stack hidden">
-            
-            <!-- Banner de Edição -->
-            <div id="editing-banner" class="card card-padded hidden" style="border-color: var(--amber-border); background: var(--amber-dim); flex-direction: row; align-items: center; justify-content: space-between;">
-                <span style="font-size:12px; font-weight:800; color:var(--amber-light);">✏️ Editando partida salva anteriormente</span>
-                <button type="button" onclick="cancelEditMatch()" class="btn-pill">Cancelar Edição</button>
+            <div id="editing-banner" class="card card-padded hidden" style="border-color: var(--amber-border); background: rgba(245, 158, 11, 0.1);">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                    <span class="fw-bold c-amber" style="font-size:13px;">✏️ Editando partida existente da temporada</span>
+                    <button type="button" onclick="cancelEditMatch()" class="btn-pill" style="padding:6px 10px; font-size:11px;">Cancelar edição</button>
+                </div>
             </div>
 
-            <!-- 1. Data e Dia da Semana -->
             <div class="card card-padded">
-                <h2 class="card-title" style="color:var(--emerald-hover); margin-bottom:10px;">1. Data da Pelada</h2>
-                <div class="form-grid-2">
+                <div class="form-grid-3">
                     <div>
-                        <label class="field-label">Data do Jogo</label>
+                        <label class="field-label" for="match-date-input">Data da Partida</label>
                         <input type="date" id="match-date-input" onchange="onMatchDateChange(this.value)" class="input-ctrl">
                     </div>
                     <div>
-                        <label class="field-label">Dia da Semana (Rodada)</label>
-                        <select id="match-weekday-select" class="input-ctrl" style="color:var(--emerald-hover);">
+                        <label class="field-label" for="match-weekday-select">Dia da Semana</label>
+                        <select id="match-weekday-select" class="input-ctrl">
                             <option value="TERCA">Terça-feira</option>
                             <option value="SEXTA">Sexta-feira</option>
-                            <option value="OUTRO">Outro dia (Extra)</option>
+                            <option value="OUTRO">Jogo Extra / Outro Dia</option>
                         </select>
+                    </div>
+                    <div>
+                        <label class="field-label">Dica Rápida</label>
+                        <div class="card-sub" style="padding-top:6px;">Selecione goleiro, escale os jogadores de linha e lance os gols.</div>
                     </div>
                 </div>
             </div>
 
-            <!-- 2. Confronto & Placar -->
             <div class="card card-padded">
-                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-                    <h2 class="card-title" style="color:var(--emerald-hover);">2. Confronto &amp; Placar</h2>
+                <div class="card-header-row" style="margin-bottom: 10px;">
+                    <h2 class="card-title">Placar da Partida</h2>
                     <div class="filter-group">
                         <label style="display:inline-flex; align-items:center; gap:6px; background:var(--bg-input); border:1px solid var(--border-light); padding:6px 10px; border-radius:10px; font-size:11px; font-weight:800; cursor:pointer;">
                             <input type="checkbox" id="target-score-mode-toggle" onchange="toggleTargetScoreMode(this.checked)">
@@ -1481,7 +660,6 @@
                 </p>
 
                 <div class="scoreboard-grid">
-                    <!-- TIME A -->
                     <div class="team-score-box">
                         <div class="team-name-row">
                             <input type="color" id="form-teamA-color" value="#10b981" class="color-picker">
@@ -1509,7 +687,6 @@
 
                     <div class="vs-divider">X</div>
 
-                    <!-- TIME B -->
                     <div class="team-score-box">
                         <div class="team-name-row">
                             <input type="color" id="form-teamB-color" value="#38bdf8" class="color-picker">
@@ -1537,9 +714,7 @@
                 </div>
             </div>
 
-            <!-- 3. Escalação e Gols -->
             <div class="form-grid-2">
-                <!-- COLUNA TIME A -->
                 <div class="card card-padded" style="display:flex; flex-direction:column; gap:12px;">
                     <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
                         <h3 class="card-title" style="color:var(--emerald-hover);">
@@ -1582,7 +757,6 @@
                     </div>
                 </div>
 
-                <!-- COLUNA TIME B -->
                 <div class="card card-padded" style="display:flex; flex-direction:column; gap:12px;">
                     <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
                         <h3 class="card-title" style="color:var(--sky);">
@@ -1626,21 +800,16 @@
                 </div>
             </div>
 
-            <!-- Banner de Bloqueio de Consistência de Gols -->
             <div id="goal-consistency-warning" class="warning-banner hidden">
                 <div style="font-weight:900; margin-bottom:4px;">⚠️ Placar e Gols Inconsistentes — Salvamento Bloqueado</div>
                 <ul id="goal-consistency-errors" style="padding-left:18px;"></ul>
             </div>
 
-            <!-- Botão Salvar Jogo -->
             <button type="button" id="save-match-submit-btn" onclick="saveMatchToSeason()" class="btn-primary-lg">
                 💾 <span id="save-match-btn-label">Salvar Jogo na Temporada</span>
             </button>
         </section>
 
-        <!-- =====================================================================
-             ABA 3: HISTÓRICO DE JOGOS
-        ====================================================================== -->
         <section id="tab-history" class="section-stack hidden">
             <div class="card card-padded" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
                 <div class="filter-group">
@@ -1657,9 +826,6 @@
             <div id="history-list" class="section-stack" style="gap:12px;"></div>
         </section>
 
-        <!-- =====================================================================
-             ABA 4: ELENCO (JOGADORES & GOLEIROS)
-        ====================================================================== -->
         <section id="tab-roster" class="section-stack hidden">
             <div class="card card-padded">
                 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
@@ -1694,7 +860,6 @@
 
     </main>
 
-    <!-- ================= MODAL: BACKUP, EXPORTAR HTML & EXEMPLOS ================= -->
     <div id="data-modal" class="modal-backdrop hidden">
         <div class="modal-box">
             <div class="modal-header">
@@ -1703,7 +868,7 @@
             </div>
 
             <p class="card-sub" style="line-height:1.5;">
-                Seus dados ficam salvos automaticamente no navegador. Você pode baixar o aplicativo completo em HTML (já incluindo seus dados atuais) ou salvar um arquivo de backup JSON.
+                Os seus dados ficam salvos automaticamente no navegador. Pode baixar a aplicação completa em HTML (já incluindo os dados atuais) ou salvar um ficheiro de cópia de segurança JSON.
             </p>
 
             <button type="button" onclick="exportStandaloneHTML()" class="btn-primary-lg" style="padding:12px; font-size:13px;">
@@ -1711,11 +876,11 @@
             </button>
 
             <button type="button" onclick="exportBackupJSON()" class="btn-pill" style="width:100%; padding:11px; justify-content:center;">
-                📤 Exportar Backup de Dados (JSON)
+                📤 Exportar Cópia de Segurança (JSON)
             </button>
 
             <label class="btn-pill" style="width:100%; padding:11px; justify-content:center; cursor:pointer;">
-                📥 Importar Backup (JSON)
+                📥 Importar Cópia de Segurança (JSON)
                 <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
             </label>
 
@@ -1731,7 +896,6 @@
         </div>
     </div>
 
-    <!-- ================= MODAL: SINCRONIZAÇÃO ONLINE (FIREBASE REALTIME DB) ================= -->
     <div id="cloud-modal" class="modal-backdrop hidden">
         <div class="modal-box" style="max-width:480px;">
             <div class="modal-header">
@@ -1790,12 +954,11 @@
             </div>
 
             <p class="card-sub" style="line-height:1.45;">
-                Visualização aberta para todos. Se um PIN for definido, quem for salvar/editar/excluir jogos ou alterar o elenco precisará informar o PIN; sem internet ou sem URL configurada, o app continua salvando normalmente neste dispositivo.
+                Visualização aberta para todos. Se um PIN for definido, quem for salvar/editar/excluir jogos ou alterar o elenco precisará informar o PIN; sem internet ou sem URL configurada, a aplicação continua salvando normalmente neste dispositivo.
             </p>
         </div>
     </div>
 
-    <!-- ================= MODAL: SOLICITAR PIN DE LANÇAMENTO ================= -->
     <div id="cloud-pin-modal" class="modal-backdrop hidden">
         <div class="modal-box" style="max-width:360px;">
             <div class="modal-header">
@@ -1811,7 +974,6 @@
         </div>
     </div>
 
-    <!-- ================= MODAL: IMPORTAR LISTA DE JOGADORES ================= -->
     <div id="bulk-roster-modal" class="modal-backdrop hidden">
         <div class="modal-box">
             <div class="modal-header">
@@ -1831,7 +993,6 @@
         </div>
     </div>
 
-    <!-- ================= MODAL: NOVO JOGADOR RÁPIDO NA SÚMULA ================= -->
     <div id="quick-player-modal" class="modal-backdrop hidden">
         <div class="modal-box" style="max-width:360px;">
             <div class="modal-header">
@@ -1845,7 +1006,6 @@
         </div>
     </div>
 
-    <!-- ================= MODAL: PERFIL INDIVIDUAL DO JOGADOR ================= -->
     <div id="player-profile-modal" class="modal-backdrop hidden">
         <div class="modal-box">
             <div class="modal-header" style="border-bottom:1px solid var(--border-color); padding-bottom:10px;">
@@ -1862,12 +1022,10 @@
         </div>
     </div>
 
-    <!-- ================= TOAST DE NOTIFICAÇÃO ================= -->
     <div id="toast" class="toast">
         <span id="toast-message">Ação realizada!</span>
     </div>
 
-    <!-- ================= JAVASCRIPT EMBUTIDO ================= -->
     <script id="embedded-seed-data" type="application/json">null</script>
     <script id="embedded-cloud-config" type="application/json">
 {
@@ -1879,8 +1037,9 @@
   "lastSyncAt": null
 }
     </script>
-    <script>
-        const APP_VERSION = "v1.0"; // Altere aqui (ex: "v1.1", "v1.2") a cada atualização
+<script>
+        const APP_VERSION = "v1.1";
+        const APP_BUILD_DATE = "18/12/2026";
         const STORAGE_KEY = 'temporada_pelada_terca_sexta_v1';
         const CLOUD_CONFIG_KEY = 'temporada_pelada_cloud_cfg_v1';
 
@@ -1899,7 +1058,7 @@
             lastSyncAt: null
         };
 
-        let cloudStatus = 'LOCAL'; // 'LOCAL' | 'SYNCED' | 'SYNCING' | 'ERROR'
+        let cloudStatus = 'LOCAL';
         let cloudStatusDetail = 'Modo Local ativo';
         let pendingPinResolver = null;
         let isApplyingRemoteState = false;
@@ -1917,10 +1076,10 @@
             '09': 'Set', '10': 'Out', '11': 'Nov', '12': 'Dez'
         };
 
-        let periodMode = 'ANNUAL'; // 'ANNUAL' | 'MONTHLY'
+        let periodMode = 'ANNUAL';
         let filterYear = new Date().getFullYear().toString();
         let filterMonth = String(new Date().getMonth() + 1).padStart(2, '0');
-        let filterDay = 'ALL'; // 'ALL' | 'TERCA' | 'SEXTA'
+        let filterDay = 'ALL';
         let rosterRoleFilter = 'ALL';
         let gkMinGamesManual = false;
         let mbmCollapsed = false;
@@ -1930,10 +1089,10 @@
         let quickPlayerContext = { team: 'A', role: 'LINE' };
 
         function renderAppVersion() {
-            const el = document.getElementById('app-version-label');
-            if (el) {
-                el.textContent = APP_VERSION;
-            }
+            const versionEl = document.getElementById('app-version-label');
+            if (versionEl) versionEl.textContent = APP_VERSION;
+            const dateEl = document.getElementById('app-build-date');
+            if (dateEl) dateEl.textContent = APP_BUILD_DATE;
         }
 
         function detectWeekdayFromDate(dateStr) {
@@ -1941,7 +1100,7 @@
             const parts = dateStr.split('-').map(Number);
             if (parts.length !== 3) return 'TERCA';
             const dt = new Date(parts[0], parts[1] - 1, parts[2]);
-            const day = dt.getDay(); // 2 = Terça, 5 = Sexta
+            const day = dt.getDay();
             if (day === 2) return 'TERCA';
             if (day === 5) return 'SEXTA';
             return 'OUTRO';
@@ -2028,7 +1187,6 @@
             return goalsOk && noDuplicates;
         }
 
-        /* ================= INICIALIZAÇÃO SEGURA ================= */
         document.addEventListener('DOMContentLoaded', () => {
             try {
                 renderAppVersion();
@@ -2109,7 +1267,6 @@
             }
         }
 
-        /* ================= SINCRONIZAÇÃO ONLINE (FIREBASE REALTIME DB) ================= */
         function sanitizeRoomName(roomStr) {
             const cleaned = (roomStr || 'terca-sexta-2026')
                 .trim()
@@ -2234,4 +1391,2043 @@
 
         function saveCloudConfigFromModal() {
             const rawUrl = normalizeFirebaseBaseUrl(document.getElementById('cloud-db-url-input').value);
-            const rawRoom = sanitizeRoomName(document.getElementBy
+            const rawRoom = sanitizeRoomName(document.getElementById('cloud-room-input').value);
+            const rawAuth = (document.getElementById('cloud-auth-input').value || '').trim();
+            const rawPin = (document.getElementById('cloud-pin-input').value || '').trim();
+            const autoSync = !!document.getElementById('cloud-auto-sync-input').checked;
+
+            if (rawUrl && !/^https:\/\/[a-z0-9.-]+(\/.*)?$/i.test(rawUrl)) {
+                showToast('Informe uma URL válida do Firebase (https://...firebaseio.com)');
+                return;
+            }
+
+            cloudConfig.dbUrl = rawUrl;
+            cloudConfig.room = rawRoom;
+            cloudConfig.authKey = rawAuth;
+            cloudConfig.pin = rawPin;
+            cloudConfig.autoSync = autoSync;
+            saveCloudConfigStorage();
+
+            if (!isCloudConfigured()) {
+                cloudStatus = 'LOCAL';
+                cloudStatusDetail = 'Modo Local ativo';
+                updateCloudStatusUI();
+                showToast('Modo Local salvo.');
+                return;
+            }
+
+            updateCloudStatusUI();
+            showToast(`Sala "${cloudConfig.room}" configurada!`);
+            syncCloudNow();
+        }
+
+        function buildFirebaseRoomEndpoint() {
+            const base = normalizeFirebaseBaseUrl(cloudConfig.dbUrl);
+            const room = sanitizeRoomName(cloudConfig.room);
+            let url = `${base}/rooms/${encodeURIComponent(room)}.json`;
+            if (cloudConfig.authKey) {
+                const cleanKey = cloudConfig.authKey.replace(/^[?&]auth=/i, '');
+                url += `?auth=${encodeURIComponent(cleanKey)}`;
+            }
+            return url;
+        }
+
+        function requestCloudWritePin() {
+            if (!cloudConfig.pin) return Promise.resolve(true);
+            return new Promise((resolve) => {
+                pendingPinResolver = resolve;
+                const input = document.getElementById('cloud-pin-prompt-input');
+                input.value = '';
+                document.getElementById('cloud-pin-modal').classList.remove('hidden');
+                setTimeout(() => input.focus(), 50);
+            });
+        }
+
+        function confirmCloudPinPrompt() {
+            const input = document.getElementById('cloud-pin-prompt-input');
+            const typed = (input.value || '').trim();
+            document.getElementById('cloud-pin-modal').classList.add('hidden');
+            const resolver = pendingPinResolver;
+            pendingPinResolver = null;
+            if (!resolver) return;
+            if (typed === cloudConfig.pin) {
+                resolver(true);
+            } else {
+                showToast('PIN incorreto. Alteração na nuvem cancelada.');
+                resolver(false);
+            }
+        }
+
+        function cancelCloudPinPrompt() {
+            document.getElementById('cloud-pin-modal').classList.add('hidden');
+            const resolver = pendingPinResolver;
+            pendingPinResolver = null;
+            if (resolver) resolver(false);
+        }
+
+        async function ensureCanWriteCloud() {
+            if (!isCloudConfigured()) return false;
+            if (!cloudConfig.pin) return true;
+            return await requestCloudWritePin();
+        }
+
+        function normalizeRemotePayload(remoteRaw) {
+            if (!remoteRaw || typeof remoteRaw !== 'object') return null;
+            const players = Array.isArray(remoteRaw.players)
+                ? remoteRaw.players
+                : (remoteRaw.players && typeof remoteRaw.players === 'object' ? Object.values(remoteRaw.players) : []);
+            const matches = Array.isArray(remoteRaw.matches)
+                ? remoteRaw.matches
+                : (remoteRaw.matches && typeof remoteRaw.matches === 'object' ? Object.values(remoteRaw.matches) : []);
+            return {
+                players: players.filter(p => p && p.id && p.name),
+                matches: matches.filter(m => m && m.id && m.teamA && m.teamB),
+                updatedAt: Number(remoteRaw.updatedAt) || 0
+            };
+        }
+
+        function mergeDatasets(localData, remoteData) {
+            const playerMap = new Map();
+            (localData.players || []).forEach(p => {
+                playerMap.set(p.id, { ...p });
+            });
+            (remoteData.players || []).forEach(rp => {
+                if (!playerMap.has(rp.id)) {
+                    playerMap.set(rp.id, { ...rp });
+                } else {
+                    const lp = playerMap.get(rp.id);
+                    const rTime = Number(rp.updatedAt) || 0;
+                    const lTime = Number(lp.updatedAt) || 0;
+                    playerMap.set(rp.id, rTime >= lTime ? { ...lp, ...rp } : { ...rp, ...lp });
+                }
+            });
+
+            const matchMap = new Map();
+            (localData.matches || []).forEach(m => {
+                matchMap.set(m.id, { ...m });
+            });
+            (remoteData.matches || []).forEach(rm => {
+                if (!matchMap.has(rm.id)) {
+                    matchMap.set(rm.id, { ...rm });
+                } else {
+                    const lm = matchMap.get(rm.id);
+                    const rTime = Number(rm.updatedAt) || 0;
+                    const lTime = Number(lm.updatedAt) || 0;
+                    if (rTime > lTime) {
+                        matchMap.set(rm.id, { ...rm });
+                    }
+                }
+            });
+
+            return {
+                players: Array.from(playerMap.values()),
+                matches: Array.from(matchMap.values()),
+                updatedAt: Math.max(Number(localData.updatedAt) || 0, Number(remoteData.updatedAt) || 0, Date.now())
+            };
+        }
+
+        async function fetchRemoteState() {
+            const endpoint = buildFirebaseRoomEndpoint();
+            const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const json = await res.json();
+            return normalizeRemotePayload(json);
+        }
+
+        async function writeRemoteState(payloadObj) {
+            const endpoint = buildFirebaseRoomEndpoint();
+            const bodyObj = {
+                players: payloadObj.players || [],
+                matches: payloadObj.matches || [],
+                updatedAt: Number(payloadObj.updatedAt) || Date.now(),
+                room: cloudConfig.room
+            };
+            const res = await fetch(endpoint, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(bodyObj)
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            lastCloudWriteAt = Date.now();
+            cloudConfig.lastSyncAt = Date.now();
+            saveCloudConfigStorage();
+        }
+
+        function applyMergedDatasetToLocal(merged) {
+            isApplyingRemoteState = true;
+            try {
+                db.players = merged.players;
+                db.matches = merged.matches;
+                db.updatedAt = merged.updatedAt;
+                saveDB({ skipCloud: true });
+                initYearFilter();
+                renderAll();
+            } finally {
+                isApplyingRemoteState = false;
+            }
+        }
+
+        async function syncCloudNow(opts = {}) {
+            if (!isCloudConfigured()) {
+                if (!opts.silent) showToast('Configure a URL do Firebase primeiro.');
+                return;
+            }
+            if (navigator.onLine === false) {
+                cloudStatus = 'ERROR';
+                cloudStatusDetail = 'Sem conexão com a internet';
+                updateCloudStatusUI();
+                if (!opts.silent) showToast('Sem internet no momento. Dados salvos localmente.');
+                return;
+            }
+
+            cloudStatus = 'SYNCING';
+            updateCloudStatusUI();
+
+            try {
+                const remote = await fetchRemoteState();
+                if (!remote) {
+                    if (db.players.length > 0 || db.matches.length > 0) {
+                        if (!opts.skipPin) {
+                            const ok = await ensureCanWriteCloud();
+                            if (!ok) {
+                                cloudStatus = 'SYNCED';
+                                updateCloudStatusUI();
+                                return;
+                            }
+                        }
+                        await writeRemoteState(db);
+                    }
+                    cloudStatus = 'SYNCED';
+                    cloudConfig.lastSyncAt = Date.now();
+                    saveCloudConfigStorage();
+                    updateCloudStatusUI();
+                    if (!opts.silent) showToast('Sala online conectada e sincronizada!');
+                    return;
+                }
+
+                const localSnapshot = {
+                    players: db.players,
+                    matches: db.matches,
+                    updatedAt: db.updatedAt
+                };
+
+                const hasLocalChangesAhead = (Number(localSnapshot.updatedAt) || 0) > (Number(remote.updatedAt) || 0);
+                const merged = mergeDatasets(localSnapshot, remote);
+                applyMergedDatasetToLocal(merged);
+
+                if (hasLocalChangesAhead) {
+                    if (!opts.skipPin) {
+                        const ok = await ensureCanWriteCloud();
+                        if (ok) await writeRemoteState(merged);
+                    } else if (!cloudConfig.pin) {
+                        await writeRemoteState(merged);
+                    }
+                }
+
+                cloudConfig.lastSyncAt = Date.now();
+                saveCloudConfigStorage();
+                cloudStatus = 'SYNCED';
+                updateCloudStatusUI();
+                if (!opts.silent) showToast('Dados sincronizados com a nuvem!');
+            } catch (err) {
+                console.warn('Falha ao sincronizar com Firebase:', err);
+                cloudStatus = 'ERROR';
+                cloudStatusDetail = 'Falha de conexão/permissão';
+                updateCloudStatusUI();
+                if (!opts.silent) showToast('Não foi possível sincronizar agora. Modo local mantido.');
+            }
+        }
+
+        async function pushLocalToCloud() {
+            if (!isCloudConfigured()) {
+                showToast('Configure a URL do Firebase primeiro.');
+                return;
+            }
+            const ok = await ensureCanWriteCloud();
+            if (!ok) return;
+
+            cloudStatus = 'SYNCING';
+            updateCloudStatusUI();
+            try {
+                db.updatedAt = Date.now();
+                saveDB({ skipCloud: true });
+                await writeRemoteState(db);
+                cloudStatus = 'SYNCED';
+                updateCloudStatusUI();
+                showToast('Dados locais enviados para a nuvem!');
+            } catch (err) {
+                console.warn('Erro ao enviar para nuvem:', err);
+                cloudStatus = 'ERROR';
+                cloudStatusDetail = 'Falha ao enviar dados';
+                updateCloudStatusUI();
+                showToast('Erro ao enviar dados para a nuvem.');
+            }
+        }
+
+        async function pullCloudToLocal() {
+            if (!isCloudConfigured()) {
+                showToast('Configure a URL do Firebase primeiro.');
+                return;
+            }
+            cloudStatus = 'SYNCING';
+            updateCloudStatusUI();
+            try {
+                const remote = await fetchRemoteState();
+                if (!remote) {
+                    cloudStatus = 'SYNCED';
+                    updateCloudStatusUI();
+                    showToast('A sala na nuvem ainda está vazia.');
+                    return;
+                }
+                applyMergedDatasetToLocal(remote);
+                cloudConfig.lastSyncAt = Date.now();
+                saveCloudConfigStorage();
+                cloudStatus = 'SYNCED';
+                updateCloudStatusUI();
+                showToast('Dados baixados da nuvem para este aparelho!');
+            } catch (err) {
+                console.warn('Erro ao baixar da nuvem:', err);
+                cloudStatus = 'ERROR';
+                cloudStatusDetail = 'Falha ao baixar dados';
+                updateCloudStatusUI();
+                showToast('Erro ao baixar dados da nuvem.');
+            }
+        }
+
+        let cloudAutoPushTimer = null;
+        function scheduleCloudAutoPush() {
+            if (!isCloudConfigured() || !cloudConfig.autoSync) return;
+            if (cloudAutoPushTimer) clearTimeout(cloudAutoPushTimer);
+            cloudAutoPushTimer = setTimeout(async () => {
+                if (Date.now() - lastCloudWriteAt < 800) return;
+                if (cloudConfig.pin) {
+                    const ok = await requestCloudWritePin();
+                    if (!ok) return;
+                }
+                cloudStatus = 'SYNCING';
+                updateCloudStatusUI();
+                try {
+                    await writeRemoteState(db);
+                    cloudStatus = 'SYNCED';
+                    updateCloudStatusUI();
+                } catch (err) {
+                    cloudStatus = 'ERROR';
+                    cloudStatusDetail = 'Falha no auto-sync';
+                    updateCloudStatusUI();
+                }
+            }, 450);
+        }
+
+        function startCloudPolling() {
+            if (cloudPollTimer) clearInterval(cloudPollTimer);
+            cloudPollTimer = setInterval(() => {
+                if (!isCloudConfigured() || !cloudConfig.autoSync) return;
+                if (document.hidden || navigator.onLine === false) return;
+                if (cloudStatus === 'SYNCING') return;
+                if (Date.now() - lastCloudWriteAt < 4000) return;
+                syncCloudNow({ silent: true, skipPin: true });
+            }, 25000);
+        }
+
+        function switchTab(tabName) {
+            ['rankings', 'new-match', 'history', 'roster'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                document.getElementById(`nav-${t}`).classList.remove('active');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.getElementById(`nav-${tabName}`).classList.add('active');
+
+            if (tabName === 'new-match') {
+                renderMatchBuilderLists();
+                updateMatchBuilderUI();
+            } else if (tabName === 'history') {
+                renderHistory();
+            } else if (tabName === 'roster') {
+                renderRosterTab();
+            } else if (tabName === 'rankings') {
+                renderRankings();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function initYearFilter() {
+            const select = document.getElementById('global-year-filter');
+            const yearsSet = new Set([new Date().getFullYear().toString(), '2026']);
+            db.matches.forEach(m => {
+                if (m.date && m.date.length >= 4) yearsSet.add(m.date.slice(0, 4));
+            });
+            const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+            if (!sortedYears.includes(filterYear)) filterYear = sortedYears[0];
+            select.innerHTML = sortedYears.map(y => `<option value="${y}">${y}</option>`).join('');
+            select.value = filterYear;
+        }
+
+        function setPeriodMode(mode) {
+            periodMode = mode;
+            syncPeriodControlsUI();
+            renderAll();
+        }
+
+        function selectMonthForAnalysis(mm) {
+            filterMonth = mm;
+            periodMode = 'MONTHLY';
+            const monthSel = document.getElementById('global-month-filter');
+            if (monthSel) monthSel.value = mm;
+            syncPeriodControlsUI();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function stepMonth(delta) {
+            let mIdx = parseInt(filterMonth, 10) - 1 + delta;
+            let yNum = parseInt(filterYear, 10);
+            if (mIdx < 0) {
+                mIdx = 11;
+                yNum -= 1;
+            } else if (mIdx > 11) {
+                mIdx = 0;
+                yNum += 1;
+            }
+            filterMonth = String(mIdx + 1).padStart(2, '0');
+            filterYear = String(yNum);
+
+            const yearSel = document.getElementById('global-year-filter');
+            if (!Array.from(yearSel.options).some(o => o.value === filterYear)) {
+                const opt = document.createElement('option');
+                opt.value = filterYear;
+                opt.textContent = filterYear;
+                yearSel.appendChild(opt);
+            }
+            yearSel.value = filterYear;
+            document.getElementById('global-month-filter').value = filterMonth;
+            periodMode = 'MONTHLY';
+            syncPeriodControlsUI();
+            renderAll();
+        }
+
+        function syncPeriodControlsUI() {
+            const isMonthly = periodMode === 'MONTHLY';
+            document.getElementById('period-mode-ANNUAL').classList.toggle('active', !isMonthly);
+            document.getElementById('period-mode-MONTHLY').classList.toggle('active', isMonthly);
+            document.getElementById('global-month-wrapper').classList.toggle('hidden', !isMonthly);
+            document.getElementById('back-to-annual-btn').classList.toggle('hidden', !isMonthly);
+        }
+
+        function setDayFilter(day) {
+            filterDay = day;
+            ['ALL', 'TERCA', 'SEXTA'].forEach(d => {
+                document.getElementById(`day-filter-${d}`).classList.toggle('active', d === day);
+            });
+            renderAll();
+        }
+
+        function updateGlobalFilters() {
+            filterYear = document.getElementById('global-year-filter').value;
+            filterMonth = document.getElementById('global-month-filter').value;
+            renderAll();
+        }
+
+        function getPeriodLabel(includeYear = true) {
+            const mName = MONTH_NAMES[filterMonth] || filterMonth;
+            if (periodMode === 'MONTHLY') return includeYear ? `${mName} / ${filterYear}` : mName;
+            return includeYear ? `Ano ${filterYear}` : 'Ano Completo';
+        }
+
+        function getFilteredMatches(options = {}) {
+            const ignoreMonth = !!options.ignoreMonth;
+            const dayOverride = options.dayOverride !== undefined ? options.dayOverride : filterDay;
+            return db.matches.filter(m => {
+                if (!m.date) return false;
+                const [y, mo] = m.date.split('-');
+                if (y !== filterYear) return false;
+                if (!ignoreMonth && periodMode === 'MONTHLY' && mo !== filterMonth) return false;
+                if (dayOverride !== 'ALL' && m.weekday !== dayOverride) return false;
+                return true;
+            });
+        }
+
+        function computeStatsForMatches(matchesList) {
+            const playerMap = new Map();
+            const gkMap = new Map();
+            const teamMap = new Map();
+
+            db.players.forEach(p => {
+                playerMap.set(p.id, {
+                    id: p.id, name: p.name, role: p.role || 'LINE',
+                    games: 0, wins: 0, draws: 0, losses: 0, goals: 0, teamGoalsFor: 0, teamGoalsAgainst: 0
+                });
+            });
+
+            const ensurePlayer = (id) => {
+                if (!playerMap.has(id)) {
+                    playerMap.set(id, {
+                        id, name: 'Jogador Removido', role: 'LINE',
+                        games: 0, wins: 0, draws: 0, losses: 0, goals: 0, teamGoalsFor: 0, teamGoalsAgainst: 0
+                    });
+                }
+                return playerMap.get(id);
+            };
+
+            const ensureGk = (id) => {
+                const p = db.players.find(pl => pl.id === id);
+                if (!gkMap.has(id)) {
+                    gkMap.set(id, {
+                        id, name: p ? p.name : 'Goleiro',
+                        games: 0, wins: 0, draws: 0, losses: 0, goalsAgainst: 0, goalsFor: 0, cleanSheets: 0
+                    });
+                }
+                return gkMap.get(id);
+            };
+
+            const ensureTeam = (name, color) => {
+                const key = (name || 'Time').trim();
+                if (!teamMap.has(key)) {
+                    teamMap.set(key, {
+                        name: key, color: color || '#10b981',
+                        games: 0, wins: 0, draws: 0, losses: 0, gf: 0, ga: 0
+                    });
+                }
+                return teamMap.get(key);
+            };
+
+            matchesList.forEach(m => {
+                const scoreA = Number(m.teamA.score) || 0;
+                const scoreB = Number(m.teamB.score) || 0;
+
+                let resA = 'D';
+                let resB = 'D';
+                if (scoreA > scoreB) { resA = 'W'; resB = 'L'; }
+                else if (scoreB > scoreA) { resA = 'L'; resB = 'W'; }
+
+                const tA = ensureTeam(m.teamA.name, m.teamA.color);
+                const tB = ensureTeam(m.teamB.name, m.teamB.color);
+                tA.games += 1; tB.games += 1;
+                tA.gf += scoreA; tA.ga += scoreB;
+                tB.gf += scoreB; tB.ga += scoreA;
+                if (resA === 'W') { tA.wins += 1; tB.losses += 1; }
+                else if (resB === 'W') { tB.wins += 1; tA.losses += 1; }
+                else { tA.draws += 1; tB.draws += 1; }
+
+                const processSide = (sideObj, gf, ga, outcome) => {
+                    const participants = new Set();
+                    if (sideObj.gkId) participants.add(sideObj.gkId);
+                    (sideObj.lineIds || []).forEach(id => participants.add(id));
+
+                    participants.forEach(pid => {
+                        const ps = ensurePlayer(pid);
+                        ps.games += 1;
+                        ps.teamGoalsFor += gf;
+                        ps.teamGoalsAgainst += ga;
+                        if (outcome === 'W') ps.wins += 1;
+                        else if (outcome === 'L') ps.losses += 1;
+                        else ps.draws += 1;
+
+                        const gScored = Number((sideObj.goalsByPlayer && sideObj.goalsByPlayer[pid]) || 0);
+                        ps.goals += gScored;
+                    });
+
+                    if (sideObj.gkId) {
+                        const gs = ensureGk(sideObj.gkId);
+                        gs.games += 1;
+                        gs.goalsAgainst += ga;
+                        gs.goalsFor += Number((sideObj.goalsByPlayer && sideObj.goalsByPlayer[sideObj.gkId]) || 0);
+                        if (ga === 0) gs.cleanSheets += 1;
+                        if (outcome === 'W') gs.wins += 1;
+                        else if (outcome === 'L') gs.losses += 1;
+                        else gs.draws += 1;
+                    }
+                };
+
+                processSide(m.teamA, scoreA, scoreB, resA);
+                processSide(m.teamB, scoreB, scoreA, resB);
+            });
+
+            const players = Array.from(playerMap.values()).map(p => ({
+                ...p,
+                winRate: p.games > 0 ? Math.round((p.wins / p.games) * 100) : 0,
+                goalsAvg: p.games > 0 ? (p.goals / p.games) : 0
+            }));
+
+            const goalkeepers = Array.from(gkMap.values())
+                .filter(g => g.games > 0)
+                .map(g => ({
+                    ...g,
+                    avgAgainst: g.games > 0 ? (g.goalsAgainst / g.games) : 0,
+                    winRate: g.games > 0 ? Math.round((g.wins / g.games) * 100) : 0
+                }));
+
+            const teams = Array.from(teamMap.values()).map(t => ({
+                ...t,
+                gd: t.gf - t.ga,
+                winRate: t.games > 0 ? Math.round((t.wins / t.games) * 100) : 0
+            }));
+
+            return { players, goalkeepers, teams };
+        }
+
+        function getHighlightAwards(stats, minGkGamesOverride = null) {
+            const activePlayers = stats.players.filter(p => p.games > 0);
+            const minGkInputEl = document.getElementById('gk-min-games');
+            const minGk = minGkGamesOverride !== null
+                ? minGkGamesOverride
+                : Math.max(1, parseInt(minGkInputEl ? minGkInputEl.value : '2', 10) || 1);
+
+            const topScorer = [...activePlayers].sort((a, b) => b.goals - a.goals || b.wins - a.wins || a.goalsAvg - b.goalsAvg)[0] || null;
+            const mostWins = [...activePlayers].sort((a, b) => b.wins - a.wins || b.winRate - a.winRate || b.goals - a.goals)[0] || null;
+            const mostLosses = [...activePlayers].filter(p => p.losses > 0).sort((a, b) => b.losses - a.losses || b.games - a.games)[0] || null;
+
+            let qualifiedGks = stats.goalkeepers.filter(g => g.games >= minGk);
+            let gkNote = `Mín. ${minGk} ${minGk === 1 ? 'jogo' : 'jogos'}`;
+            if (!qualifiedGks.length && stats.goalkeepers.length > 0) {
+                qualifiedGks = stats.goalkeepers;
+                gkNote = 'Critério reduzido (poucos jogos no período)';
+            }
+            const bestGk = [...qualifiedGks].sort((a, b) => a.avgAgainst - b.avgAgainst || b.wins - a.wins || b.games - a.games)[0] || null;
+            const worstGk = [...qualifiedGks].sort((a, b) => b.goalsAgainst - a.goalsAgainst || b.avgAgainst - a.avgAgainst)[0] || null;
+            const bestTeam = [...stats.teams].sort((a, b) => b.wins - a.wins || b.winRate - a.winRate || b.gd - a.gd)[0] || null;
+
+            return { topScorer, mostWins, mostLosses, bestGk, worstGk, bestTeam, gkNote };
+        }
+
+        function renderAll() {
+            document.getElementById('nav-matches-count').textContent = db.matches.length;
+            document.getElementById('nav-players-count').textContent = db.players.length;
+            renderRankings();
+            renderHistory();
+            renderRosterTab();
+        }
+
+        function onGkMinGamesManualChange() {
+            gkMinGamesManual = true;
+        }
+
+        function renderRankings() {
+            const matches = getFilteredMatches();
+            const isMonthly = periodMode === 'MONTHLY';
+            const periodText = getPeriodLabel(true);
+            const dayText = filterDay === 'ALL' ? 'Terça & Sexta' : (filterDay === 'TERCA' ? 'Apenas Terças' : 'Apenas Sextas');
+
+            const titleEl = document.getElementById('awards-main-title');
+            const badgeEl = document.getElementById('awards-period-badge');
+            const copyBtnLabel = document.getElementById('copy-ranking-wa-label');
+
+            if (isMonthly) {
+                titleEl.innerHTML = `Avaliação Mensal: <span>${MONTH_NAMES[filterMonth]} ${filterYear}</span>`;
+                badgeEl.textContent = `Mensal • ${MONTH_SHORT[filterMonth]}/${filterYear}`;
+                badgeEl.className = 'badge badge-amber';
+                copyBtnLabel.textContent = `Copiar Ranking de ${MONTH_SHORT[filterMonth]}`;
+            } else {
+                titleEl.innerHTML = `Avaliação Anual: <span>${filterYear}</span>`;
+                badgeEl.textContent = 'Ano Completo';
+                badgeEl.className = 'badge badge-emerald';
+                copyBtnLabel.textContent = `Copiar Ranking Anual`;
+            }
+
+            document.getElementById('awards-subtitle').textContent = `${periodText} • ${dayText} • ${matches.length} ${matches.length === 1 ? 'jogo' : 'jogos'}`;
+
+            const gkMinInputEl = document.getElementById('gk-min-games');
+            if (gkMinInputEl && !gkMinGamesManual) gkMinInputEl.value = isMonthly ? '1' : '2';
+
+            const stats = computeStatsForMatches(matches);
+            const awards = getHighlightAwards(stats);
+            const scopeLabel = isMonthly ? `em ${MONTH_NAMES[filterMonth]}` : `no ano`;
+
+            const cardsData = [
+                {
+                    label: isMonthly ? 'Artilheiro do Mês' : 'Artilheiro do Ano',
+                    icon: '⚽', theme: 'award-amber',
+                    winner: awards.topScorer && awards.topScorer.goals > 0 ? awards.topScorer.name : 'Sem gols ainda',
+                    stat: awards.topScorer && awards.topScorer.goals > 0 ? `${awards.topScorer.goals} ${awards.topScorer.goals === 1 ? 'gol' : 'gols'}` : '0 gols',
+                    sub: awards.topScorer && awards.topScorer.goals > 0 ? `Média ${awards.topScorer.goalsAvg.toFixed(2)}/jogo (${awards.topScorer.games}J)` : `Nenhum gol registrado ${scopeLabel}`
+                },
+                {
+                    label: isMonthly ? 'Mais Vitorioso do Mês' : 'Mais Vitorioso do Ano',
+                    icon: '🏆', theme: 'award-emerald',
+                    winner: awards.mostWins && awards.mostWins.wins > 0 ? awards.mostWins.name : 'Sem vitórias',
+                    stat: awards.mostWins && awards.mostWins.wins > 0 ? `${awards.mostWins.wins}V` : '0V',
+                    sub: awards.mostWins && awards.mostWins.wins > 0 ? `${awards.mostWins.winRate}% aproveitamento (${awards.mostWins.games}J)` : `Nenhuma partida ${scopeLabel}`
+                },
+                {
+                    label: 'Goleiro Menos Vazado',
+                    icon: '🧤', theme: 'award-sky',
+                    winner: awards.bestGk ? awards.bestGk.name : 'Sem goleiro',
+                    stat: awards.bestGk ? `${awards.bestGk.avgAgainst.toFixed(2)}/j` : '--',
+                    sub: awards.bestGk ? `${awards.bestGk.goalsAgainst} gols sofridos em ${awards.bestGk.games}J • ${awards.gkNote}` : 'Registre partidas com goleiro'
+                },
+                {
+                    label: 'Goleiro Mais Vazado',
+                    icon: '🥅', theme: 'award-rose',
+                    winner: awards.worstGk ? awards.worstGk.name : 'Sem goleiro',
+                    stat: awards.worstGk ? `${awards.worstGk.goalsAgainst} GS` : '--',
+                    sub: awards.worstGk ? `Média ${awards.worstGk.avgAgainst.toFixed(2)} sofridos/jogo (${awards.worstGk.games}J)` : 'Registre partidas com goleiro'
+                },
+                {
+                    label: isMonthly ? 'Mais Derrotas no Mês' : 'Mais Derrotas no Ano',
+                    icon: '📉', theme: 'award-rose',
+                    winner: awards.mostLosses ? awards.mostLosses.name : 'Sem derrotas',
+                    stat: awards.mostLosses ? `${awards.mostLosses.losses}D` : '0D',
+                    sub: awards.mostLosses ? `${awards.mostLosses.losses} derrotas em ${awards.mostLosses.games} jogos` : `Nenhuma derrota ${scopeLabel}`
+                },
+                {
+                    label: 'Time Mais Vencedor',
+                    icon: '🛡️', theme: 'award-slate',
+                    winner: awards.bestTeam ? awards.bestTeam.name : 'Sem jogos',
+                    stat: awards.bestTeam ? `${awards.bestTeam.wins}V (${awards.bestTeam.winRate}%)` : '--',
+                    sub: awards.bestTeam ? `${awards.bestTeam.games}J • SG ${awards.bestTeam.gd >= 0 ? '+' : ''}${awards.bestTeam.gd}` : 'Cadastre jogos para ver'
+                }
+            ];
+
+            document.getElementById('awards-cards-grid').innerHTML = cardsData.map(c => `
+                <div class="award-card ${c.theme}">
+                    <div class="award-card-head">
+                        <span>${c.label}</span>
+                        <span style="font-size:15px;">${c.icon}</span>
+                    </div>
+                    <div class="award-card-main">
+                        <div class="award-winner">${escapeHTML(c.winner)}</div>
+                        <div class="award-stat">${escapeHTML(c.stat)}</div>
+                    </div>
+                    <div class="award-sub">${escapeHTML(c.sub)}</div>
+                </div>
+            `).join('');
+
+            renderMonthlyByMonthGrid();
+
+            const sortBy = document.getElementById('player-sort-select').value;
+            const rankedPlayers = stats.players
+                .filter(p => p.games > 0 || sortBy === 'goals')
+                .sort((a, b) => {
+                    if (b.games === 0 && a.games > 0) return -1;
+                    if (a.games === 0 && b.games > 0) return 1;
+                    if (sortBy === 'wins') return b.wins - a.wins || b.winRate - a.winRate || b.goals - a.goals;
+                    if (sortBy === 'winRate') return b.winRate - a.winRate || b.wins - a.wins || b.games - a.games;
+                    if (sortBy === 'losses') return b.losses - a.losses || b.games - a.games;
+                    if (sortBy === 'games') return b.games - a.games || b.wins - a.wins;
+                    return b.goals - a.goals || b.wins - a.wins || a.name.localeCompare(b.name);
+                });
+
+            const tbodyPlayers = document.getElementById('players-ranking-tbody');
+            if (!rankedPlayers.length) {
+                tbodyPlayers.innerHTML = `<tr><td colspan="9" class="t-center c-muted" style="padding:24px;">Nenhuma estatística neste filtro. Vá em <b>Novo Jogo</b> ou carregue <b>Dados de Exemplo</b> no menu Cópia de Segurança.</td></tr>`;
+            } else {
+                tbodyPlayers.innerHTML = rankedPlayers.map((p, idx) => {
+                    const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}º`;
+                    return `
+                        <tr class="clickable" onclick="openPlayerProfile('${p.id}')">
+                            <td class="mono fw-bold c-muted">${medal}</td>
+                            <td class="fw-bold" style="color:#fff;">
+                                ${escapeHTML(p.name)}
+                                ${p.role === 'GK' ? '<span class="badge badge-sky" style="margin-left:4px;">GK</span>' : ''}
+                            </td>
+                            <td class="t-center mono fw-bold">${p.games}</td>
+                            <td class="t-center mono fw-bold c-emerald">${p.wins}</td>
+                            <td class="t-center mono c-muted">${p.draws}</td>
+                            <td class="t-center mono fw-bold c-rose">${p.losses}</td>
+                            <td class="t-center mono fw-bold">${p.winRate}%</td>
+                            <td class="t-center mono fw-black c-amber" style="font-size:14px;">${p.goals}</td>
+                            <td class="t-right mono c-muted">${p.goalsAvg.toFixed(2)}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            const gkSort = document.getElementById('gk-sort-select').value;
+            const rankedGks = [...stats.goalkeepers].sort((a, b) => {
+                if (gkSort === 'goalsAgainstDesc') return b.goalsAgainst - a.goalsAgainst || b.avgAgainst - a.avgAgainst;
+                if (gkSort === 'avgDesc') return b.avgAgainst - a.avgAgainst || b.goalsAgainst - a.goalsAgainst;
+                if (gkSort === 'wins') return b.wins - a.wins || a.avgAgainst - a.avgAgainst;
+                return a.avgAgainst - b.avgAgainst || b.wins - a.wins || b.games - a.games;
+            });
+
+            const tbodyGk = document.getElementById('gk-ranking-tbody');
+            if (!rankedGks.length) {
+                tbodyGk.innerHTML = `<tr><td colspan="8" class="t-center c-muted" style="padding:20px;">Nenhum goleiro escalado nas partidas deste filtro.</td></tr>`;
+            } else {
+                tbodyGk.innerHTML = rankedGks.map((g, idx) => `
+                    <tr class="clickable" onclick="openPlayerProfile('${g.id}')">
+                        <td class="mono fw-bold c-muted">${idx + 1}º</td>
+                        <td class="fw-bold" style="color:#fff;">🧤 ${escapeHTML(g.name)}</td>
+                        <td class="t-center mono fw-bold">${g.games}</td>
+                        <td class="t-center mono fw-bold c-emerald">${g.wins}</td>
+                        <td class="t-center mono c-muted">${g.draws}</td>
+                        <td class="t-center mono fw-bold c-rose">${g.losses}</td>
+                        <td class="t-center mono fw-black c-rose" style="font-size:13px;">${g.goalsAgainst}</td>
+                        <td class="t-right mono fw-black c-sky" style="font-size:13px;">${g.avgAgainst.toFixed(2)}</td>
+                    </tr>
+                `).join('');
+            }
+
+            const rankedTeams = [...stats.teams].sort((a, b) => b.wins - a.wins || b.winRate - a.winRate || b.gd - a.gd);
+            const tbodyTeams = document.getElementById('teams-ranking-tbody');
+            if (!rankedTeams.length) {
+                tbodyTeams.innerHTML = `<tr><td colspan="9" class="t-center c-muted" style="padding:20px;">Nenhum time registrado neste filtro.</td></tr>`;
+            } else {
+                tbodyTeams.innerHTML = rankedTeams.map(t => `
+                    <tr>
+                        <td class="fw-black" style="color:#fff;">
+                            <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${escapeHTML(t.color)}; margin-right:6px;"></span>
+                            ${escapeHTML(t.name)}
+                        </td>
+                        <td class="t-center mono fw-bold">${t.games}</td>
+                        <td class="t-center mono fw-bold c-emerald">${t.wins}</td>
+                        <td class="t-center mono c-muted">${t.draws}</td>
+                        <td class="t-center mono fw-bold c-rose">${t.losses}</td>
+                        <td class="t-center mono">${t.gf}</td>
+                        <td class="t-center mono">${t.ga}</td>
+                        <td class="t-center mono fw-bold ${t.gd >= 0 ? 'c-emerald' : 'c-rose'}">${t.gd >= 0 ? '+' : ''}${t.gd}</td>
+                        <td class="t-right mono fw-black c-amber">${t.winRate}%</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function toggleMonthlyOverviewCollapse() {
+            mbmCollapsed = !mbmCollapsed;
+            const wrapper = document.getElementById('mbm-content-wrapper');
+            const btn = document.getElementById('mbm-toggle-btn');
+            wrapper.classList.toggle('hidden', mbmCollapsed);
+            btn.textContent = mbmCollapsed ? '▼ Expandir' : '▲ Recolher';
+        }
+
+        function renderMonthlyByMonthGrid() {
+            document.getElementById('mbm-year-label').textContent = filterYear;
+            const yearMatches = getFilteredMatches({ ignoreMonth: true });
+            const container = document.getElementById('mbm-content-wrapper');
+
+            const months = Object.keys(MONTH_NAMES);
+            container.innerHTML = months.map(mm => {
+                const mMatches = yearMatches.filter(m => m.date.slice(5, 7) === mm);
+                const isSelected = periodMode === 'MONTHLY' && filterMonth === mm;
+
+                if (!mMatches.length) {
+                    return `
+                        <button type="button" onclick="selectMonthForAnalysis('${mm}')" class="mbm-card empty ${isSelected ? 'selected' : ''}">
+                            <div class="mbm-head">
+                                <span class="mbm-month-name">${MONTH_NAMES[mm]}</span>
+                                <span class="badge" style="background:rgba(100,116,139,0.15); color:var(--text-muted);">0 jogos</span>
+                            </div>
+                            <div class="mbm-sub c-muted" style="font-size:11px;">Sem partidas registradas</div>
+                        </button>
+                    `;
+                }
+
+                const mStats = computeStatsForMatches(mMatches);
+                const mAwards = getHighlightAwards(mStats, 1);
+
+                const artTxt = mAwards.topScorer && mAwards.topScorer.goals > 0
+                    ? `${mAwards.topScorer.name} (${mAwards.topScorer.goals}G)`
+                    : 'Sem gols';
+                const winTxt = mAwards.mostWins && mAwards.mostWins.wins > 0
+                    ? `${mAwards.mostWins.name} (${mAwards.mostWins.wins}V)`
+                    : '--';
+                const gkTxt = mAwards.bestGk
+                    ? `${mAwards.bestGk.name} (${mAwards.bestGk.avgAgainst.toFixed(2)}/j)`
+                    : '--';
+
+                return `
+                    <button type="button" onclick="selectMonthForAnalysis('${mm}')" class="mbm-card ${isSelected ? 'selected' : ''}">
+                        <div class="mbm-head">
+                            <span class="mbm-month-name">${MONTH_NAMES[mm]}</span>
+                            <span class="badge badge-emerald">${mMatches.length} ${mMatches.length === 1 ? 'jogo' : 'jogos'}</span>
+                        </div>
+                        <div class="mbm-row">
+                            <span>⚽ <strong style="color:#fff;">${escapeHTML(artTxt)}</strong></span>
+                        </div>
+                        <div class="mbm-row">
+                            <span>🏆 <strong class="c-emerald">${escapeHTML(winTxt)}</strong></span>
+                        </div>
+                        <div class="mbm-row">
+                            <span>🧤 <strong class="c-sky">${escapeHTML(gkTxt)}</strong></span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function syncDraftToForm() {
+            document.getElementById('match-date-input').value = draftMatch.date;
+            document.getElementById('match-weekday-select').value = draftMatch.weekday;
+            document.getElementById('form-teamA-name').value = draftMatch.teamAName;
+            document.getElementById('form-teamA-color').value = draftMatch.teamAColor;
+            document.getElementById('form-teamB-name').value = draftMatch.teamBName;
+            document.getElementById('form-teamB-color').value = draftMatch.teamBColor;
+            document.getElementById('target-score-mode-toggle').checked = !!draftMatch.useTargetScore;
+
+            const banner = document.getElementById('editing-banner');
+            const saveLabel = document.getElementById('save-match-btn-label');
+            if (editingMatchId) {
+                banner.classList.remove('hidden');
+                saveLabel.textContent = 'Salvar Alterações da Partida';
+            } else {
+                banner.classList.add('hidden');
+                saveLabel.textContent = 'Salvar Jogo na Temporada';
+            }
+
+            renderMatchBuilderLists();
+            updateMatchBuilderUI();
+        }
+
+        function onMatchDateChange(val) {
+            draftMatch.date = val;
+            const detected = detectWeekdayFromDate(val);
+            if (detected === 'TERCA' || detected === 'SEXTA') {
+                draftMatch.weekday = detected;
+                document.getElementById('match-weekday-select').value = detected;
+            }
+        }
+
+        function toggleTargetScoreMode(enabled) {
+            draftMatch.useTargetScore = !!enabled;
+            if (enabled) {
+                draftMatch.targetScoreA = Math.max(Number(draftMatch.targetScoreA) || 0, getTeamDistributedGoals('A'));
+                draftMatch.targetScoreB = Math.max(Number(draftMatch.targetScoreB) || 0, getTeamDistributedGoals('B'));
+            }
+            updateMatchBuilderUI();
+        }
+
+        function changeTargetScore(side, delta) {
+            const currentDist = getTeamDistributedGoals(side);
+            if (side === 'A') {
+                const next = Math.max(0, (Number(draftMatch.targetScoreA) || 0) + delta);
+                if (delta < 0 && next < currentDist) {
+                    showToast(`Placar não pode ser menor que os ${currentDist} gols já lançados no Time A.`);
+                    return;
+                }
+                draftMatch.targetScoreA = next;
+            } else {
+                const next = Math.max(0, (Number(draftMatch.targetScoreB) || 0) + delta);
+                if (delta < 0 && next < currentDist) {
+                    showToast(`Placar não pode ser menor que os ${currentDist} gols já lançados no Time B.`);
+                    return;
+                }
+                draftMatch.targetScoreB = next;
+            }
+            updateMatchBuilderUI();
+        }
+
+        function applyQuickTeamPreset() {
+            const presets = [
+                ['Time Verde', '#10b981', 'Time Preto', '#38bdf8'],
+                ['Colete Azul', '#38bdf8', 'Colete Laranja', '#f97316'],
+                ['Time Branco', '#f8fafc', 'Time Vermelho', '#f43f5e']
+            ];
+            const curA = document.getElementById('form-teamA-name').value.trim();
+            const idx = presets.findIndex(p => p[0] === curA);
+            const next = presets[(idx + 1) % presets.length];
+
+            document.getElementById('form-teamA-name').value = next[0];
+            document.getElementById('form-teamA-color').value = next[1];
+            document.getElementById('form-teamB-name').value = next[2];
+            document.getElementById('form-teamB-color').value = next[3];
+            updateMatchBuilderUI();
+        }
+
+        function addOwnGoal(side) {
+            if (draftMatch.useTargetScore) {
+                const target = side === 'A' ? (Number(draftMatch.targetScoreA) || 0) : (Number(draftMatch.targetScoreB) || 0);
+                const curDist = getTeamDistributedGoals(side);
+                if (curDist >= target) {
+                    showToast(`Todos os ${target} gols deste placar já foram distribuídos.`);
+                    return;
+                }
+            }
+            if (side === 'A') draftMatch.ownGoalsA = (draftMatch.ownGoalsA || 0) + 1;
+            else draftMatch.ownGoalsB = (draftMatch.ownGoalsB || 0) + 1;
+            updateMatchBuilderUI();
+        }
+
+        function removeOwnGoal(side) {
+            if (side === 'A') draftMatch.ownGoalsA = Math.max(0, (draftMatch.ownGoalsA || 0) - 1);
+            else draftMatch.ownGoalsB = Math.max(0, (draftMatch.ownGoalsB || 0) - 1);
+            updateMatchBuilderUI();
+        }
+
+        function getUsedPlayerIdsInDraft(excludeSide = null, excludeRole = null) {
+            const used = new Set();
+            if (draftMatch.gkA && !(excludeSide === 'A' && excludeRole === 'GK')) used.add(draftMatch.gkA);
+            if (draftMatch.gkB && !(excludeSide === 'B' && excludeRole === 'GK')) used.add(draftMatch.gkB);
+            (draftMatch.lineA || []).forEach(id => {
+                if (!(excludeSide === 'A' && excludeRole === 'LINE')) used.add(id);
+            });
+            (draftMatch.lineB || []).forEach(id => {
+                if (!(excludeSide === 'B' && excludeRole === 'LINE')) used.add(id);
+            });
+            return used;
+        }
+
+        function getPlayerDraftAssignmentLabel(playerId) {
+            const nameA = (document.getElementById('form-teamA-name').value || 'Time A').trim();
+            const nameB = (document.getElementById('form-teamB-name').value || 'Time B').trim();
+            if (draftMatch.gkA === playerId) return `Gol • ${nameA}`;
+            if (draftMatch.gkB === playerId) return `Gol • ${nameB}`;
+            if ((draftMatch.lineA || []).includes(playerId)) return `Linha • ${nameA}`;
+            if ((draftMatch.lineB || []).includes(playerId)) return `Linha • ${nameB}`;
+            return '';
+        }
+
+        function selectGoalkeeper(side, playerId) {
+            if (playerId) {
+                const usedElsewhere = getUsedPlayerIdsInDraft(side, 'GK');
+                if (usedElsewhere.has(playerId)) {
+                    showToast('Este jogador já está escalado na partida.');
+                    renderMatchBuilderLists();
+                    return;
+                }
+            }
+            if (side === 'A') {
+                if (draftMatch.gkA) delete draftMatch.goalsA[draftMatch.gkA];
+                draftMatch.gkA = playerId;
+            } else {
+                if (draftMatch.gkB) delete draftMatch.goalsB[draftMatch.gkB];
+                draftMatch.gkB = playerId;
+            }
+            renderMatchBuilderLists();
+            updateMatchBuilderUI();
+        }
+
+        function addPlayerToLine(side, playerId) {
+            const usedAll = getUsedPlayerIdsInDraft();
+            if (usedAll.has(playerId)) {
+                showToast('Jogador já escalado nesta partida.');
+                return;
+            }
+            const arr = side === 'A' ? draftMatch.lineA : draftMatch.lineB;
+            if (!arr.includes(playerId)) arr.push(playerId);
+            renderMatchBuilderLists();
+            updateMatchBuilderUI();
+        }
+
+        function removePlayerFromLine(side, playerId) {
+            if (side === 'A') {
+                draftMatch.lineA = draftMatch.lineA.filter(id => id !== playerId);
+                delete draftMatch.goalsA[playerId];
+            } else {
+                draftMatch.lineB = draftMatch.lineB.filter(id => id !== playerId);
+                delete draftMatch.goalsB[playerId];
+            }
+            renderMatchBuilderLists();
+            updateMatchBuilderUI();
+        }
+
+        function changePlayerGoals(side, playerId, delta) {
+            if (!playerId) return;
+            const goalsMap = side === 'A' ? draftMatch.goalsA : draftMatch.goalsB;
+            const current = Number(goalsMap[playerId] || 0);
+            if (delta > 0 && draftMatch.useTargetScore) {
+                const target = side === 'A' ? (Number(draftMatch.targetScoreA) || 0) : (Number(draftMatch.targetScoreB) || 0);
+                const curDist = getTeamDistributedGoals(side);
+                if (curDist >= target) {
+                    showToast(`Limite do placar definido (${target} gols) atingido.`);
+                    return;
+                }
+            }
+            const next = Math.max(0, current + delta);
+            if (next === 0) delete goalsMap[playerId];
+            else goalsMap[playerId] = next;
+            renderMatchBuilderLists();
+            updateMatchBuilderUI();
+        }
+
+        function renderMatchBuilderLists() {
+            const usedAll = getUsedPlayerIdsInDraft();
+
+            ['A', 'B'].forEach(side => {
+                const currentGk = side === 'A' ? draftMatch.gkA : draftMatch.gkB;
+                const lineIds = side === 'A' ? draftMatch.lineA : draftMatch.lineB;
+                const goalsMap = side === 'A' ? draftMatch.goalsA : draftMatch.goalsB;
+
+                const gkSelect = document.getElementById(`gk-select-${side}`);
+                const gkCandidates = db.players.filter(p => p.role === 'GK' || p.role === 'BOTH' || p.id === currentGk);
+                gkSelect.innerHTML = `<option value="">-- Selecione o Goleiro --</option>` +
+                    gkCandidates.map(p => {
+                        const isTakenByOther = p.id !== currentGk && usedAll.has(p.id);
+                        const tag = isTakenByOther ? ` (${getPlayerDraftAssignmentLabel(p.id)})` : '';
+                        return `<option value="${p.id}" ${p.id === currentGk ? 'selected' : ''} ${isTakenByOther ? 'disabled' : ''}>${escapeHTML(p.name)}${escapeHTML(tag)}</option>`;
+                    }).join('');
+
+                const gkGoalsCtrl = document.getElementById(`gk-goals-control-${side}`);
+                if (currentGk) {
+                    gkGoalsCtrl.classList.remove('hidden');
+                    document.getElementById(`gk-goals-val-${side}`).textContent = Number(goalsMap[currentGk] || 0);
+                } else {
+                    gkGoalsCtrl.classList.add('hidden');
+                }
+
+                const lineupContainer = document.getElementById(`selected-lineup-${side}`);
+                if (!lineIds.length) {
+                    lineupContainer.innerHTML = `<div class="c-muted" style="font-size:11px; font-style:italic; padding:4px 2px;">Nenhum jogador de linha escalado ainda.</div>`;
+                } else {
+                    lineupContainer.innerHTML = lineIds.map(pid => {
+                        const p = db.players.find(pl => pl.id === pid);
+                        const name = p ? p.name : 'Jogador';
+                        const gCount = Number(goalsMap[pid] || 0);
+                        return `
+                            <div class="lineup-item">
+                                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                                    <button type="button" onclick="removePlayerFromLine('${side}', '${pid}')" style="color:var(--rose-light); font-weight:900; font-size:13px; padding:2px 4px;" title="Remover">✕</button>
+                                    <span class="fw-bold" style="font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(name)}</span>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                                    <button type="button" onclick="changePlayerGoals('${side}', '${pid}', -1)" class="btn-circle" style="width:28px; height:28px;">-</button>
+                                    <span class="mono fw-black ${gCount > 0 ? 'c-amber' : 'c-muted'}" style="width:20px; text-align:center; font-size:13px;">${gCount}</span>
+                                    <button type="button" onclick="changePlayerGoals('${side}', '${pid}', 1)" class="btn-circle btn-circle-emerald" style="width:28px; height:28px;">+</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                const searchVal = (document.getElementById(`search-pool-${side}`).value || '').trim().toLowerCase();
+                const poolContainer = document.getElementById(`available-pool-${side}`);
+                const filteredPool = db.players.filter(p => p.name.toLowerCase().includes(searchVal));
+
+                if (!filteredPool.length) {
+                    poolContainer.innerHTML = `<span class="c-muted" style="font-size:11px;">Nenhum jogador disponível. Clique em "+ Novo Jogador".</span>`;
+                } else {
+                    poolContainer.innerHTML = filteredPool.map(p => {
+                        if (usedAll.has(p.id)) {
+                            const assignLabel = getPlayerDraftAssignmentLabel(p.id);
+                            return `<span class="chip-player disabled-chip" title="Já escalado nesta partida">${escapeHTML(p.name)} <span class="chip-tag">${escapeHTML(assignLabel)}</span></span>`;
+                        }
+                        return `<button type="button" onclick="addPlayerToLine('${side}', '${p.id}')" class="chip-player">+ ${escapeHTML(p.name)}</button>`;
+                    }).join('');
+                }
+            });
+        }
+
+        function getMatchValidationState() {
+            const distA = getTeamDistributedGoals('A');
+            const distB = getTeamDistributedGoals('B');
+            const ownA = Number(draftMatch.ownGoalsA) || 0;
+            const ownB = Number(draftMatch.ownGoalsB) || 0;
+
+            const scoreA = draftMatch.useTargetScore ? (Number(draftMatch.targetScoreA) || 0) : distA;
+            const scoreB = draftMatch.useTargetScore ? (Number(draftMatch.targetScoreB) || 0) : distB;
+
+            const errors = [];
+            if (draftMatch.useTargetScore) {
+                if (distA !== scoreA) {
+                    const diffA = scoreA - distA;
+                    errors.push(
+                        diffA > 0
+                            ? `Time A: faltam distribuir ${diffA} ${diffA === 1 ? 'gol' : 'gols'} (lançados ${distA} de ${scoreA}).`
+                            : `Time A: há ${Math.abs(diffA)} ${Math.abs(diffA) === 1 ? 'gol' : 'gols'} a mais do que o placar ${scoreA}.`
+                    );
+                }
+                if (distB !== scoreB) {
+                    const diffB = scoreB - distB;
+                    errors.push(
+                        diffB > 0
+                            ? `Time B: faltam distribuir ${diffB} ${diffB === 1 ? 'gol' : 'gols'} (lançados ${distB} de ${scoreB}).`
+                            : `Time B: há ${Math.abs(diffB)} ${Math.abs(diffB) === 1 ? 'gol' : 'gols'} a mais do que o placar ${scoreB}.`
+                    );
+                }
+            }
+
+            const candidateMatch = {
+                teamA: {
+                    name: (document.getElementById('form-teamA-name').value || 'Time Verde').trim(),
+                    gkId: draftMatch.gkA || '',
+                    lineIds: draftMatch.lineA || [],
+                    goalsByPlayer: draftMatch.goalsA || {},
+                    ownGoals: ownA,
+                    score: scoreA
+                },
+                teamB: {
+                    name: (document.getElementById('form-teamB-name').value || 'Time Preto').trim(),
+                    gkId: draftMatch.gkB || '',
+                    lineIds: draftMatch.lineB || [],
+                    goalsByPlayer: draftMatch.goalsB || {},
+                    ownGoals: ownB,
+                    score: scoreB
+                }
+            };
+
+            getMatchDuplicateIssues(candidateMatch).forEach(err => errors.push(err));
+            return { scoreA, scoreB, distA, distB, ownA, ownB, errors };
+        }
+
+        function updateMatchBuilderUI() {
+            const nameA = (document.getElementById('form-teamA-name').value || 'Time Verde').trim();
+            const nameB = (document.getElementById('form-teamB-name').value || 'Time Preto').trim();
+            const colorA = document.getElementById('form-teamA-color').value;
+            const colorB = document.getElementById('form-teamB-color').value;
+
+            document.getElementById('header-builder-A').textContent = nameA;
+            document.getElementById('header-builder-B').textContent = nameB;
+            document.getElementById('dot-teamA').style.backgroundColor = colorA;
+            document.getElementById('dot-teamB').style.backgroundColor = colorB;
+            document.querySelectorAll('.teamA-short-label').forEach(el => el.textContent = nameA);
+            document.querySelectorAll('.teamB-short-label').forEach(el => el.textContent = nameB);
+
+            const countA = (draftMatch.gkA ? 1 : 0) + draftMatch.lineA.length;
+            const countB = (draftMatch.gkB ? 1 : 0) + draftMatch.lineB.length;
+            document.getElementById('count-builder-A').textContent = `${countA} escalados`;
+            document.getElementById('count-builder-B').textContent = `${countB} escalados`;
+
+            const { scoreA, scoreB, distA, distB, ownA, ownB, errors } = getMatchValidationState();
+
+            document.getElementById('form-teamA-score').textContent = scoreA;
+            document.getElementById('form-teamB-score').textContent = scoreB;
+
+            const isTarget = !!draftMatch.useTargetScore;
+            document.getElementById('target-score-control-A').classList.toggle('hidden', !isTarget);
+            document.getElementById('target-score-control-B').classList.toggle('hidden', !isTarget);
+            document.getElementById('target-score-val-A').textContent = Number(draftMatch.targetScoreA) || 0;
+            document.getElementById('target-score-val-B').textContent = Number(draftMatch.targetScoreB) || 0;
+
+            document.getElementById('score-mode-hint').innerHTML = isTarget
+                ? `🎯 <strong>Placar Definido Antes:</strong> Ajuste o placar desejado e distribua exatamente todos os gols entre os jogadores (ou gol contra) para liberar o salvamento.`
+                : `🔒 <strong>Modo Automático:</strong> O placar do time é calculado rigorosamente pela soma dos gols dos jogadores + gols contra.`;
+
+            const badgeA = document.getElementById('goal-dist-badge-A');
+            const badgeB = document.getElementById('goal-dist-badge-B');
+            badgeA.className = 'dist-pill';
+            badgeB.className = 'dist-pill';
+
+            if (isTarget) {
+                const diffA = scoreA - distA;
+                const diffB = scoreB - distB;
+                badgeA.textContent = diffA === 0 ? `✓ ${distA}/${scoreA} gols lançados` : (diffA > 0 ? `Faltam ${diffA} gol(s) (${distA}/${scoreA})` : `${Math.abs(diffA)} gol(s) a mais (${distA}/${scoreA})`);
+                badgeB.textContent = diffB === 0 ? `✓ ${distB}/${scoreB} gols lançados` : (diffB > 0 ? `Faltam ${diffB} gol(s) (${distB}/${scoreB})` : `${Math.abs(diffB)} gol(s) a mais (${distB}/${scoreB})`);
+                if (diffA > 0) badgeA.classList.add('warn');
+                else if (diffA < 0) badgeA.classList.add('err');
+                if (diffB > 0) badgeB.classList.add('warn');
+                else if (diffB < 0) badgeB.classList.add('err');
+            } else {
+                badgeA.textContent = `${distA} ${distA === 1 ? 'gol lançado' : 'gols lançados'}`;
+                badgeB.textContent = `${distB} ${distB === 1 ? 'gol lançado' : 'gols lançados'}`;
+            }
+
+            const ownBadgeA = document.getElementById('own-goals-A-badge');
+            const ownBadgeB = document.getElementById('own-goals-B-badge');
+            ownBadgeA.classList.toggle('hidden', ownA <= 0);
+            ownBadgeB.classList.toggle('hidden', ownB <= 0);
+            document.getElementById('own-goals-A-count').textContent = ownA;
+            document.getElementById('own-goals-B-count').textContent = ownB;
+
+            const atCapA = isTarget && distA >= scoreA;
+            const atCapB = isTarget && distB >= scoreB;
+            document.getElementById('btn-own-goal-A').disabled = atCapA;
+            document.getElementById('btn-own-goal-B').disabled = atCapB;
+            const gkAddA = document.getElementById('gk-add-goal-btn-A');
+            const gkAddB = document.getElementById('gk-add-goal-btn-B');
+            if (gkAddA) gkAddA.disabled = atCapA;
+            if (gkAddB) gkAddB.disabled = atCapB;
+
+            const warnBox = document.getElementById('goal-consistency-warning');
+            const warnList = document.getElementById('goal-consistency-errors');
+            const saveBtn = document.getElementById('save-match-submit-btn');
+
+            if (errors.length > 0) {
+                warnBox.classList.remove('hidden');
+                warnList.innerHTML = errors.map(e => `<li>${escapeHTML(e)}</li>`).join('');
+                saveBtn.disabled = true;
+            } else {
+                warnBox.classList.add('hidden');
+                warnList.innerHTML = '';
+                saveBtn.disabled = false;
+            }
+        }
+
+        async function saveMatchToSeason() {
+            const dateVal = document.getElementById('match-date-input').value;
+            if (!dateVal) {
+                showToast('Selecione a data do jogo.');
+                return;
+            }
+
+            const { scoreA, scoreB, ownA, ownB, errors } = getMatchValidationState();
+            if (errors.length > 0) {
+                updateMatchBuilderUI();
+                showToast('Corrija a distribuição de gols ou escalação duplicada antes de salvar.');
+                return;
+            }
+
+            const totalPlayers = (draftMatch.gkA ? 1 : 0) + draftMatch.lineA.length + (draftMatch.gkB ? 1 : 0) + draftMatch.lineB.length;
+            if (totalPlayers === 0) {
+                showToast('Escale pelo menos um jogador antes de salvar.');
+                return;
+            }
+
+            if (isCloudConfigured() && cloudConfig.pin) {
+                const okPin = await requestCloudWritePin();
+                if (!okPin) return;
+            }
+
+            const cleanGoalsA = {};
+            Object.entries(draftMatch.goalsA).forEach(([pid, g]) => {
+                if (Number(g) > 0) cleanGoalsA[pid] = Number(g);
+            });
+
+            const cleanGoalsB = {};
+            Object.entries(draftMatch.goalsB).forEach(([pid, g]) => {
+                if (Number(g) > 0) cleanGoalsB[pid] = Number(g);
+            });
+
+            const matchObj = {
+                id: editingMatchId || ('match_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+                date: dateVal,
+                weekday: document.getElementById('match-weekday-select').value,
+                updatedAt: Date.now(),
+                teamA: {
+                    name: (document.getElementById('form-teamA-name').value || 'Time Verde').trim(),
+                    color: document.getElementById('form-teamA-color').value,
+                    score: scoreA,
+                    gkId: draftMatch.gkA || '',
+                    lineIds: [...draftMatch.lineA],
+                    goalsByPlayer: cleanGoalsA,
+                    ownGoals: ownA
+                },
+                teamB: {
+                    name: (document.getElementById('form-teamB-name').value || 'Time Preto').trim(),
+                    color: document.getElementById('form-teamB-color').value,
+                    score: scoreB,
+                    gkId: draftMatch.gkB || '',
+                    lineIds: [...draftMatch.lineB],
+                    goalsByPlayer: cleanGoalsB,
+                    ownGoals: ownB
+                }
+            };
+
+            if (editingMatchId) {
+                const idx = db.matches.findIndex(m => m.id === editingMatchId);
+                if (idx >= 0) db.matches[idx] = matchObj;
+                else db.matches.push(matchObj);
+                showToast('Partida atualizada com sucesso!');
+            } else {
+                db.matches.push(matchObj);
+                showToast('Jogo salvo na temporada!');
+            }
+
+            saveDB();
+            initYearFilter();
+            editingMatchId = null;
+            draftMatch = createEmptyDraftMatch();
+            syncDraftToForm();
+            renderAll();
+            switchTab('rankings');
+        }
+
+        function editMatch(matchId) {
+            const m = db.matches.find(item => item.id === matchId);
+            if (!m) return;
+
+            editingMatchId = m.id;
+            draftMatch = {
+                date: m.date,
+                weekday: m.weekday || detectWeekdayFromDate(m.date),
+                teamAName: m.teamA.name,
+                teamAColor: m.teamA.color || '#10b981',
+                gkA: m.teamA.gkId || '',
+                lineA: [...(m.teamA.lineIds || [])],
+                goalsA: { ...(m.teamA.goalsByPlayer || {}) },
+                ownGoalsA: Number(m.teamA.ownGoals) || 0,
+                targetScoreA: Number(m.teamA.score) || 0,
+                teamBName: m.teamB.name,
+                teamBColor: m.teamB.color || '#38bdf8',
+                gkB: m.teamB.gkId || '',
+                lineB: [...(m.teamB.lineIds || [])],
+                goalsB: { ...(m.teamB.goalsByPlayer || {}) },
+                ownGoalsB: Number(m.teamB.ownGoals) || 0,
+                targetScoreB: Number(m.teamB.score) || 0,
+                useTargetScore: false
+            };
+
+            syncDraftToForm();
+            switchTab('new-match');
+        }
+
+        function cancelEditMatch() {
+            editingMatchId = null;
+            draftMatch = createEmptyDraftMatch();
+            syncDraftToForm();
+            showToast('Edição cancelada.');
+        }
+
+        async function deleteMatch(matchId) {
+            if (!confirm('Excluir esta partida do histórico? As estatísticas serão recalculadas.')) return;
+            if (isCloudConfigured() && cloudConfig.pin) {
+                const okPin = await requestCloudWritePin();
+                if (!okPin) return;
+            }
+            db.matches = db.matches.filter(m => m.id !== matchId);
+            if (editingMatchId === matchId) {
+                editingMatchId = null;
+                draftMatch = createEmptyDraftMatch();
+                syncDraftToForm();
+            }
+            saveDB();
+            renderAll();
+            showToast('Partida excluída.');
+        }
+
+        function renderHistory() {
+            const teamFilterSelect = document.getElementById('history-team-filter');
+            const prevTeamVal = teamFilterSelect.value || 'ALL';
+            const teamNames = new Set();
+            db.matches.forEach(m => {
+                if (m.teamA && m.teamA.name) teamNames.add(m.teamA.name);
+                if (m.teamB && m.teamB.name) teamNames.add(m.teamB.name);
+            });
+            teamFilterSelect.innerHTML = `<option value="ALL">Todos os Times</option>` +
+                Array.from(teamNames).sort().map(tn => `<option value="${escapeHTML(tn)}">${escapeHTML(tn)}</option>`).join('');
+            teamFilterSelect.value = Array.from(teamFilterSelect.options).some(o => o.value === prevTeamVal) ? prevTeamVal : 'ALL';
+
+            const periodLabel = getPeriodLabel(true);
+            const dayLabel = filterDay === 'ALL' ? 'Todos os dias' : (filterDay === 'TERCA' ? 'Terças' : 'Sextas');
+            document.getElementById('history-period-pill-text').textContent = `${periodLabel} • ${dayLabel}`;
+
+            let list = getFilteredMatches().sort((a, b) => b.date.localeCompare(a.date));
+            if (teamFilterSelect.value !== 'ALL') {
+                list = list.filter(m => m.teamA.name === teamFilterSelect.value || m.teamB.name === teamFilterSelect.value);
+            }
+
+            document.getElementById('history-total-label').textContent = `${list.length} ${list.length === 1 ? 'partida' : 'partidas'}`;
+
+            const container = document.getElementById('history-list');
+            if (!list.length) {
+                container.innerHTML = `<div class="card card-padded t-center c-muted">Nenhuma partida encontrada neste filtro.</div>`;
+                return;
+            }
+
+            const getPlayerName = (id) => {
+                const p = db.players.find(pl => pl.id === id);
+                return p ? p.name : 'Jogador';
+            };
+
+            const formatScorers = (sideObj) => {
+                const items = [];
+                const gMap = sideObj.goalsByPlayer || {};
+                Object.entries(gMap).forEach(([pid, g]) => {
+                    if (Number(g) > 0) items.push(`${getPlayerName(pid)}${Number(g) > 1 ? ` (${g})` : ''}`);
+                });
+                if (Number(sideObj.ownGoals) > 0) items.push(`Gol contra (${sideObj.ownGoals})`);
+                return items.length ? items.join(', ') : 'Sem gols';
+            };
+
+            container.innerHTML = list.map(m => {
+                const weekdayBadge = m.weekday === 'TERCA'
+                    ? '<span class="badge badge-emerald">Terça</span>'
+                    : m.weekday === 'SEXTA'
+                        ? '<span class="badge badge-sky">Sexta</span>'
+                        : '<span class="badge badge-amber">Extra</span>';
+
+                const gkAName = m.teamA.gkId ? `🧤 ${getPlayerName(m.teamA.gkId)}` : '🧤 Sem goleiro';
+                const gkBName = m.teamB.gkId ? `🧤 ${getPlayerName(m.teamB.gkId)}` : '🧤 Sem goleiro';
+                const isConsistent = isMatchRecordConsistent(m);
+                const dupIssues = getMatchDuplicateIssues(m);
+                const sumA = Object.values(m.teamA.goalsByPlayer || {}).reduce((a, b) => a + (Number(b) || 0), 0) + (Number(m.teamA.ownGoals) || 0);
+                const sumB = Object.values(m.teamB.goalsByPlayer || {}).reduce((a, b) => a + (Number(b) || 0), 0) + (Number(m.teamB.ownGoals) || 0);
+
+                return `
+                    <div class="match-card ${!isConsistent ? 'inconsistent' : ''}">
+                        <div class="match-meta">
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <span class="mono fw-bold" style="color:#e2e8f0; font-size:12px;">${formatDateBR(m.date)}</span>
+                                ${weekdayBadge}
+                                ${!isConsistent ? '<span class="badge badge-rose">⚠️ Inconsistente</span>' : ''}
+                            </div>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <button type="button" onclick="copySingleMatchWhatsApp('${m.id}')" class="c-emerald fw-bold">📲 WhatsApp</button>
+                                <button type="button" onclick="editMatch('${m.id}')" class="c-amber fw-bold">✏️ Editar</button>
+                                <button type="button" onclick="deleteMatch('${m.id}')" class="c-rose fw-bold">🗑️ Excluir</button>
+                            </div>
+                        </div>
+
+                        ${!isConsistent ? `
+                            <div style="background:var(--rose-dim); border:1px solid var(--rose-border); border-radius:10px; padding:8px 10px; font-size:11px; color:var(--rose-light);">
+                                ${dupIssues.length ? `<div><strong>Escalação:</strong> ${escapeHTML(dupIssues.join(' '))}</div>` : ''}
+                                ${(sumA !== Number(m.teamA.score) || sumB !== Number(m.teamB.score))
+                                    ? `<div><strong>Gols:</strong> Placar ${Number(m.teamA.score)}x${Number(m.teamB.score)} vs lançados ${sumA}x${sumB}.</div>`
+                                    : ''}
+                                Clique em <b>Editar</b> para corrigir esta súmula.
+                            </div>
+                        ` : ''}
+
+                        <div class="match-score-line">
+                            <div class="match-team-side" style="color:${escapeHTML(m.teamA.color || '#10b981')};">
+                                <span>${escapeHTML(m.teamA.name)}</span>
+                            </div>
+                            <div class="match-score-num">
+                                ${m.teamA.score} <span class="c-muted" style="font-size:14px;">x</span> ${m.teamB.score}
+                            </div>
+                            <div class="match-team-side right" style="color:${escapeHTML(m.teamB.color || '#38bdf8')};">
+                                <span>${escapeHTML(m.teamB.name)}</span>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2" style="gap:8px; font-size:11px;">
+                            <div style="background:rgba(6,10,20,0.55); border-radius:12px; padding:8px 10px;">
+                                <div class="c-sky fw-bold" style="margin-bottom:2px;">${escapeHTML(gkAName)}</div>
+                                <div class="c-muted"><strong style="color:#cbd5e1;">Gols:</strong> ${escapeHTML(formatScorers(m.teamA))}</div>
+                                <div class="c-muted" style="margin-top:2px;"><strong style="color:#cbd5e1;">Linha (${(m.teamA.lineIds || []).length}):</strong> ${escapeHTML((m.teamA.lineIds || []).map(getPlayerName).join(', ') || '-')}</div>
+                            </div>
+                            <div style="background:rgba(6,10,20,0.55); border-radius:12px; padding:8px 10px;">
+                                <div class="c-sky fw-bold" style="margin-bottom:2px;">${escapeHTML(gkBName)}</div>
+                                <div class="c-muted"><strong style="color:#cbd5e1;">Gols:</strong> ${escapeHTML(formatScorers(m.teamB))}</div>
+                                <div class="c-muted" style="margin-top:2px;"><strong style="color:#cbd5e1;">Linha (${(m.teamB.lineIds || []).length}):</strong> ${escapeHTML((m.teamB.lineIds || []).map(getPlayerName).join(', ') || '-')}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function handleAddRosterPlayer(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('roster-new-name');
+            const roleInput = document.getElementById('roster-new-role');
+            const name = nameInput.value.trim();
+            if (!name) return;
+
+            const exists = db.players.some(p => p.name.toLowerCase() === name.toLowerCase());
+            if (exists) {
+                showToast('Já existe um jogador com esse nome.');
+                return;
+            }
+
+            if (isCloudConfigured() && cloudConfig.pin) {
+                const okPin = await requestCloudWritePin();
+                if (!okPin) return;
+            }
+
+            db.players.push({
+                id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                name,
+                role: roleInput.value,
+                updatedAt: Date.now()
+            });
+            saveDB();
+            nameInput.value = '';
+            renderAll();
+            showToast(`${name} adicionado ao elenco!`);
+        }
+
+        function setRosterRoleFilter(role) {
+            rosterRoleFilter = role;
+            ['ALL', 'LINE', 'GK'].forEach(r => {
+                document.getElementById(`rfilter-${r}`).classList.toggle('active', r === role);
+            });
+            renderRosterTab();
+        }
+
+        function renderRosterTab() {
+            const search = (document.getElementById('roster-search').value || '').trim().toLowerCase();
+            const list = db.players
+                .filter(p => {
+                    if (search && !p.name.toLowerCase().includes(search)) return false;
+                    if (rosterRoleFilter === 'LINE') return p.role === 'LINE' || p.role === 'BOTH';
+                    if (rosterRoleFilter === 'GK') return p.role === 'GK' || p.role === 'BOTH';
+                    return true;
+                })
+                .sort((a, b) => a.name.localeCompare(b.name));
+
+            const grid = document.getElementById('roster-grid');
+            if (!list.length) {
+                grid.innerHTML = `<div class="c-muted" style="font-size:12px; padding:12px;">Nenhum jogador cadastrado ainda.</div>`;
+                return;
+            }
+
+            const roleLabel = (r) => r === 'GK' ? 'Goleiro' : r === 'BOTH' ? 'Linha / Gol' : 'Linha';
+
+            grid.innerHTML = list.map(p => `
+                <div class="roster-item">
+                    <div style="min-width:0;">
+                        <button type="button" onclick="openPlayerProfile('${p.id}')" class="fw-bold" style="font-size:13px; color:#fff; text-align:left; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                            ${escapeHTML(p.name)}
+                        </button>
+                        <span class="badge ${p.role === 'GK' ? 'badge-sky' : p.role === 'BOTH' ? 'badge-amber' : 'badge-emerald'}" style="margin-top:3px;">
+                            ${roleLabel(p.role)}
+                        </span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                        <button type="button" onclick="togglePlayerRole('${p.id}')" class="btn-pill" style="padding:6px 8px; font-size:11px;" title="Alternar função">🔄 Função</button>
+                        <button type="button" onclick="renamePlayer('${p.id}')" class="btn-pill" style="padding:6px 8px; font-size:11px;" title="Renomear">✏️</button>
+                        <button type="button" onclick="deletePlayer('${p.id}')" class="btn-pill" style="padding:6px 8px; font-size:11px; color:var(--rose-light); border-color:var(--rose-border);" title="Remover">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function togglePlayerRole(playerId) {
+            const p = db.players.find(pl => pl.id === playerId);
+            if (!p) return;
+            if (isCloudConfigured() && cloudConfig.pin) {
+                const okPin = await requestCloudWritePin();
+                if (!okPin) return;
+            }
+            const order = ['LINE', 'GK', 'BOTH'];
+            p.role = order[(order.indexOf(p.role || 'LINE') + 1) % order.length];
+            p.updatedAt = Date.now();
+            saveDB();
+            renderAll();
+        }
+
+        async function renamePlayer(playerId) {
+            const p = db.players.find(pl => pl.id === playerId);
+            if (!p) return;
+            const nextName = prompt('Novo nome do jogador:', p.name);
+            if (!nextName || !nextName.trim()) return;
+            if (isCloudConfigured() && cloudConfig.pin) {
+                const okPin = await requestCloudWritePin();
+                if (!okPin) return;
+            }
+            p.name = nextName.trim();
+            p.updatedAt = Date.now();
+            saveDB();
+            renderAll();
+            showToast('Nome atualizado!');
+        }
+
+        async function deletePlayer(playerId) {
+            const p = db.players.find(pl => pl.id === playerId);
+            if (!p) return;
+            if (!confirm(`Remover ${p.name} do elenco? O histórico de partidas anteriores será preservado.`)) return;
+            if (isCloudConfigured() && cloudConfig.pin) {
+                const okPin = await requestCloudWritePin();
+                if (!okPin) return;
+            }
+            db.players = db.players.filter(pl => pl.id !== playerId);
+            draftMatch.lineA = draftMatch.lineA.filter(id => id !== playerId);
+            draftMatch.lineB = draftMatch.lineB.filter(id => id !== playerId);
+            if (draftMatch.gkA === playerId) draftMatch.gkA = '';
+            if (draftMatch.gkB === playerId) draftMatch.gkB = '';
+            saveDB();
+            renderAll();
+            showToast(`${p.name} removido do elenco.`);
+        }
+
+        function openBulkRosterModal() {
+            document.getElementById('bulk-roster-text').value = '';
+            document.getElementById('bulk-roster-modal').classList.remove('hidden');
+        }
+
+        async function processBulkRoster() {
+            const raw = document.getElementById('bulk-roster-text').value || '';
+            const role = document.getElementById('bulk-roster-role').value;
+            const tokens = raw.split(/[\n,]+/).map(s => s.replace(/^\s*[-•*\d]+[.)-]?\s*/, '').trim()).filter(Boolean);
+
+            if (!tokens.length) {
+                showToast('Cole pelo menos um nome.');
+                return;
+            }
+
+            if (isCloudConfigured() && cloudConfig.pin) {
+                const okPin = await requestCloudWritePin();
+                if (!okPin) return;
+            }
+
+            let added = 0;
+            const nowTs = Date.now();
+            tokens.forEach((name, i) => {
+                if (!db.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+                    db.players.push({
+                        id: 'p_' + nowTs + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
+                        name, role, updatedAt: nowTs
+                    });
+                    added += 1;
+                }
+            });
+
+            saveDB();
+            closeModal('bulk-roster-modal');
+            renderAll();
+            showToast(`${added} ${added === 1 ? 'jogador importado' : 'jogadores importados'}!`);
+        }
+
+        function quickCreatePlayerForMatch(team, role) {
+            quickPlayerContext = { team, role };
+            document.getElementById('quick-player-title').textContent = role === 'GK' ? 'Novo Goleiro na Súmula' : 'Novo Jogador na Súmula';
+            document.getElementById('quick-player-name-input').value = '';
+            document.getElementById('quick-player-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('quick-player-name-input').focus(), 50);
+        }
+
+        async function submitQuickPlayerForMatch(e) {
+            e.preventDefault();
+            const name = document.getElementById('quick-player-name-input').value.trim();
+            if (!name) return;
+
+            if (isCloudConfigured() && cloudConfig.pin) {
+                const okPin = await requestCloudWritePin();
+                if (!okPin) return;
+            }
+
+            let player = db.players.find(p => p.name.toLowerCase() === name.toLowerCase());
+            if (!player) {
+                player = {
+                    id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                    name, role: quickPlayerContext.role, updatedAt: Date.now()
+                };
+                db.players.push(player);
+            }
+
+            if (quickPlayerContext.role === 'GK') {
+                if (quickPlayerContext.team === 'A') {
+                    if (draftMatch.gkA) delete draftMatch.goalsA[draftMatch.gkA];
+                    draftMatch.gkA = player.id;
+                } else {
+                    if (draftMatch.gkB) delete draftMatch.goalsB[draftMatch.gkB];
+                    draftMatch.gkB = player.id;
+                }
+            } else {
+                const arr = quickPlayerContext.team === 'A' ? draftMatch.lineA : draftMatch.lineB;
+                if (!arr.includes(player.id)) arr.push(player.id);
+            }
+
+            saveDB();
+            closeModal('quick-player-modal');
+            document.getElementById('nav-players-count').textContent = db.players.length;
+            renderMatchBuilderLists();
+            updateMatchBuilderUI();
+            showToast(`${player.name} escalado!`);
+        }
+
+        function openPlayerProfile(playerId) {
+            const p = db.players.find(pl => pl.id === playerId);
+            const matches = getFilteredMatches();
+            const stats = computeStatsForMatches(matches);
+            const pStat = stats.players.find(s => s.id === playerId) || {
+                id: playerId, name: p ? p.name : 'Jogador', role: p ? p.role : 'LINE',
+                games: 0, wins: 0, draws: 0, losses: 0, goals: 0, winRate: 0, goalsAvg: 0
+            };
+            const gkStat = stats.goalkeepers.find(g => g.id === playerId);
+
+            document.getElementById('profile-name').textContent = pStat.name;
+            document.getElementById('profile-role-badge').textContent = pStat.role === 'GK' ? 'Goleiro' : pStat.role === 'BOTH' ? 'Linha / Gol' : 'Linha';
+            document.getElementById('profile-period-badge').textContent = getPeriodLabel(true);
+
+            let gkHtml = '';
+            if (gkStat && gkStat.games > 0) {
+                gkHtml = `
+                    <div class="gk-box" style="border-color:var(--sky-border);">
+                        <div class="fw-bold c-sky" style="font-size:12px; margin-bottom:6px;">🧤 Desempenho como Goleiro</div>
+                        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; text-align:center; font-size:12px;">
+                            <div><span class="c-muted">Jogos:</span> <strong class="mono">${gkStat.games}</strong></div>
+                            <div><span class="c-muted">Gols Sofr.:</span> <strong class="mono c-rose">${gkStat.goalsAgainst}</strong></div>
+                            <div><span class="c-muted">Média:</span> <strong class="mono c-sky">${gkStat.avgAgainst.toFixed(2)}</strong></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('profile-stats-body').innerHTML = `
+                <div class="profile-kpis">
+                    <div class="kpi-box"><div class="kpi-lbl">Jogos</div><div class="kpi-val">${pStat.games}</div></div>
+                    <div class="kpi-box"><div class="kpi-lbl">Vitórias</div><div class="kpi-val c-emerald">${pStat.wins}</div></div>
+                    <div class="kpi-box"><div class="kpi-lbl">Derrotas</div><div class="kpi-val c-rose">${pStat.losses}</div></div>
+                    <div class="kpi-box"><div class="kpi-lbl">Gols</div><div class="kpi-val c-amber">${pStat.goals}</div></div>
+                </div>
+                <div class="gk-box" style="display:flex; justify-content:space-between; font-size:12px;">
+                    <span class="c-muted">Aproveitamento: <strong style="color:#fff;" class="mono">${pStat.winRate}%</strong> (${pStat.wins}V / ${pStat.draws}E / ${pStat.losses}D)</span>
+                    <span class="c-muted">Média Gols: <strong class="c-amber mono">${pStat.goalsAvg.toFixed(2)}/j</strong></span>
+                </div>
+                ${gkHtml}
+            `;
+
+            document.getElementById('player-profile-modal').classList.remove('hidden');
+        }
+
+        function copySeasonRankingWhatsApp() {
+            const matches = getFilteredMatches();
+            const stats = computeStatsForMatches(matches);
+            const awards = getHighlightAwards(stats);
+            const periodTitle = getPeriodLabel(true).toUpperCase();
+            const dayLabel = filterDay === 'ALL' ? 'TERÇA & SEXTA' : (filterDay === 'TERCA' ? 'TERÇAS' : 'SEXTAS');
+
+            const topScorers = [...stats.players].filter(p => p.goals > 0).sort((a, b) => b.goals - a.goals || b.wins - a.wins).slice(0, 5);
+            const topWinners = [...stats.players].filter(p => p.wins > 0).sort((a, b) => b.wins - a.wins || b.winRate - a.winRate).slice(0, 5);
+            const topLosers = [...stats.players].filter(p => p.losses > 0).sort((a, b) => b.losses - a.losses || b.games - a.games).slice(0, 3);
+            const topGks = [...stats.goalkeepers].sort((a, b) => a.avgAgainst - b.avgAgainst || b.wins - a.wins).slice(0, 3);
+
+            let txt = `⚽ *AMIGOS DO FUTEBOL — ${periodTitle} (${dayLabel})*\n`;
+            txt += `📊 Jogos analisados: *${matches.length}*\n\n`;
+
+            txt += `🏅 *DESTAQUES DO PERÍODO*\n`;
+            if (awards.topScorer && awards.topScorer.goals > 0) txt += `• Artilheiro: *${awards.topScorer.name}* (${awards.topScorer.goals} gols)\n`;
+            if (awards.mostWins && awards.mostWins.wins > 0) txt += `• Mais Vitórias: *${awards.mostWins.name}* (${awards.mostWins.wins}V)\n`;
+            if (awards.bestGk) txt += `• Goleiro Menos Vazado: *${awards.bestGk.name}* (${awards.bestGk.avgAgainst.toFixed(2)}/jogo)\n`;
+            if (awards.worstGk) txt += `• Goleiro Mais Vazado: *${awards.worstGk.name}* (${awards.worstGk.goalsAgainst} GS)\n`;
+            if (awards.mostLosses) txt += `• Mais Derrotas: *${awards.mostLosses.name}* (${awards.mostLosses.losses}D)\n`;
+
+            if (topScorers.length) {
+                txt += `\n⚽ *ARTILHARIA*\n`;
+                topScorers.forEach((p, i) => { txt += `${i + 1}. ${p.name} — *${p.goals}* gols (${p.games}J)\n`; });
+            }
+
+            if (topWinners.length) {
+                txt += `\n🏆 *MAIS VITÓRIAS*\n`;
+                topWinners.forEach((p, i) => { txt += `${i + 1}. ${p.name} — *${p.wins}V* (${p.winRate}%)\n`; });
+            }
+
+            if (topLosers.length) {
+                txt += `\n📉 *MAIS DERROTAS*\n`;
+                topLosers.forEach((p, i) => { txt += `${i + 1}. ${p.name} — *${p.losses}D* (${p.games}J)\n`; });
+            }
+
+            if (topGks.length) {
+                txt += `\n🧤 *GOLEIROS (MÉDIA GOLS SOFRIDOS)*\n`;
+                topGks.forEach((g, i) => { txt += `${i + 1}. ${g.name} — *${g.avgAgainst.toFixed(2)}*/jogo (${g.goalsAgainst} GS em ${g.games}J)\n`; });
+            }
+
+            copyToClipboard(txt.trim(), 'Ranking copiado para o WhatsApp!');
+        }
+
+        function copyMonthlyOverviewWhatsApp() {
+            const yearMatches = getFilteredMatches({ ignoreMonth: true });
+            const dayLabel = filterDay === 'ALL' ? 'TERÇA & SEXTA' : (filterDay === 'TERCA' ? 'TERÇAS' : 'SEXTAS');
+            let txt = `📅 *RESUMO MÊS A MÊS — AMIGOS DO FUTEBOL ${filterYear} (${dayLabel})*\n\n`;
+            let hasAny = false;
+
+            Object.keys(MONTH_NAMES).forEach(mm => {
+                const mMatches = yearMatches.filter(m => m.date.slice(5, 7) === mm);
+                if (!mMatches.length) return;
+                hasAny = true;
+                const st = computeStatsForMatches(mMatches);
+                const aw = getHighlightAwards(st, 1);
+                txt += `▪️ *${MONTH_NAMES[mm]}* (${mMatches.length}J): `;
+                const parts = [];
+                if (aw.topScorer && aw.topScorer.goals > 0) parts.push(`Artilheiro ${aw.topScorer.name} (${aw.topScorer.goals}G)`);
+                if (aw.mostWins && aw.mostWins.wins > 0) parts.push(`Mais Vitórias ${aw.mostWins.name} (${aw.mostWins.wins}V)`);
+                if (aw.bestGk) parts.push(`Menos Vazado ${aw.bestGk.name} (${aw.bestGk.avgAgainst.toFixed(2)}/j)`);
+                txt += (parts.length ? parts.join(' • ') : 'Sem destaques') + `\n`;
+            });
+
+            if (!hasAny) {
+                showToast(`Nenhuma partida registrada em ${filterYear} para este filtro.`);
+                return;
+            }
+
+            copyToClipboard(txt.trim(), 'Resumo mês a mês copiado para o WhatsApp!');
+        }
+
+        function copySingleMatchWhatsApp(matchId) {
+            const m = db.matches.find(item => item.id === matchId);
+            if (!m) return;
+            const getPlayerName = (id) => {
+                const p = db.players.find(pl => pl.id === id);
+                return p ? p.name : 'Jogador';
+            };
+            const dayName = m.weekday === 'TERCA' ? 'Terça' : m.weekday === 'SEXTA' ? 'Sexta' : 'Jogo';
+            let txt = `⚽ *AMIGOS DO FUTEBOL — ${formatDateBR(m.date)} (${dayName})*\n`;
+            txt += `*${m.teamA.name} ${m.teamA.score} x ${m.teamB.score} ${m.teamB.name}*\n\n`;
+
+            const formatSideText = (side) => {
+                let s = `🔹 *${side.name}* (${side.score})\n`;
+                if (side.gkId) s += `🧤 Gol: ${getPlayerName(side.gkId)}\n`;
+                const scorers = [];
+                Object.entries(side.goalsByPlayer || {}).forEach(([pid, g]) => {
+                    if (Number(g) > 0) scorers.push(`${getPlayerName(pid)} (${g})`);
+                });
+                if (Number(side.ownGoals) > 0) scorers.push(`Gol contra (${side.ownGoals})`);
+                if (scorers.length) s += `⚽ Gols: ${scorers.join(', ')}\n`;
+                if ((side.lineIds || []).length) s += `👥 Linha: ${side.lineIds.map(getPlayerName).join(', ')}\n`;
+                return s;
+            };
+
+            txt += formatSideText(m.teamA) + `\n` + formatSideText(m.teamB);
+            copyToClipboard(txt.trim(), 'Súmula da partida copiada!');
+        }
+
+        function copyToClipboard(text, successMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('Não foi possível copiar automaticamente.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function exportStandaloneHTML() {
+            try {
+                const cloneDoc = document.documentElement.cloneNode(true);
+                const seedScript = cloneDoc.querySelector('#embedded-seed-data');
+                if (seedScript) seedScript.textContent = JSON.stringify(db);
+                const cloudScript = cloneDoc.querySelector('#embedded-cloud-config');
+                if (cloudScript) cloudScript.textContent = JSON.stringify(cloudConfig);
+                const htmlContent = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `amigos-do-futebol-${APP_VERSION}-${filterYear}.html`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Ficheiro HTML completo exportado!');
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao exportar ficheiro HTML.');
+            }
+        }
+
+        function exportBackupJSON() {
+            const payload = {
+                app: 'Amigos do Futebol',
+                version: APP_VERSION,
+                buildDate: APP_BUILD_DATE,
+                exportedAt: new Date().toISOString(),
+                players: db.players,
+                matches: db.matches
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup-amigos-do-futebol-${filterYear}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Cópia de segurança JSON exportada!');
+        }
+
+        function importBackupJSON(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || !Array.isArray(parsed.players) || !Array.isArray(parsed.matches)) {
+                        showToast('Ficheiro JSON inválido.');
+                        return;
+                    }
+                    if (!confirm(`Importar ${parsed.players.length} jogadores e ${parsed.matches.length} partidas? Isso substituirá os dados atuais.`)) return;
+                    if (isCloudConfigured() && cloudConfig.pin) {
+                        const okPin = await requestCloudWritePin();
+                        if (!okPin) return;
+                    }
+                    db.players = parsed.players;
+                    db.matches = parsed.matches;
+                    saveDB();
+                    initYearFilter();
+                    renderAll();
+                    closeModal('data-modal');
+                    showToast('Cópia de segurança restaurada com sucesso!');
+                } catch (err) {
+                    showToast('Erro ao ler ficheiro JSON.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        async function loadSampleSeasonData() {
+            if (db.matches.length > 0 && !confirm('Substituir os dados atuais por partidas e elenco de exemplo?')) return;
+            if (isCloudConfigured() && cloudConfig.pin) {
+                const okPin = await requestCloudWritePin();
+                if (!okPin) return;
+            }
+            const y = filterYear || '2026';
+            const nowTs = Date.now();
+            db.players = [
+                { id: 'p_1', name: 'Lucas', role: 'LINE', updatedAt: nowTs },
+                { id: 'p_2', name: 'Rafael', role: 'LINE', updatedAt: nowTs },
+                { id: 'p_3', name: 'Bruno', role: 'LINE', updatedAt: nowTs },
+                { id: 'p_4', name: 'Thiago', role: 'LINE', updatedAt: nowTs },
+                { id: 'p_5', name: 'André', role: 'LINE', updatedAt: nowTs },
+                { id: 'p_6', name: 'Diego', role: 'LINE', updatedAt: nowTs },
+                { id: 'p_7', name: 'Marcos', role: 'LINE', updatedAt: nowTs },
+                { id: 'p_8', name: 'Felipe', role: 'LINE', updatedAt: nowTs },
+                { id: 'p_9', name: 'Goleiro Dida', role: 'GK', updatedAt: nowTs },
+                { id: 'p_10', name: 'Goleiro Fábio', role: 'GK', updatedAt: nowTs }
+            ];
+
+            db.matches = [
+                {
+                    id: 'm_sample_1', date: `${y}-03-03`, weekday: 'TERCA', updatedAt: nowTs,
+                    teamA: { name: 'Time Verde', color: '#10b981', score: 4, gkId: 'p_9', lineIds: ['p_1', 'p_2', 'p_3', 'p_4'], goalsByPlayer: { p_1: 2, p_2: 1, p_3: 1 }, ownGoals: 0 },
+                    teamB: { name: 'Time Preto', color: '#38bdf8', score: 2, gkId: 'p_10', lineIds: ['p_5', 'p_6', 'p_7', 'p_8'], goalsByPlayer: { p_5: 2 }, ownGoals: 0 }
+                },
+                {
+                    id: 'm_sample_2', date: `${y}-03-06`, weekday: 'SEXTA', updatedAt: nowTs,
+                    teamA: { name: 'Time Verde', color: '#10b981', score: 3, gkId: 'p_10', lineIds: ['p_1', 'p_5', 'p_6', 'p_7'], goalsByPlayer: { p_1: 1, p_5: 2 }, ownGoals: 0 },
+                    teamB: { name: 'Time Preto', color: '#38bdf8', score: 3, gkId: 'p_9', lineIds: ['p_2', 'p_3', 'p_4', 'p_8'], goalsByPlayer: { p_2: 2, p_8: 1 }, ownGoals: 0 }
+                },
+                {
+                    id: 'm_sample_3', date: `${y}-04-07`, weekday: 'TERCA', updatedAt: nowTs,
+                    teamA: { name: 'Time Verde', color: '#10b981', score: 2, gkId: 'p_9', lineIds: ['p_1', 'p_3', 'p_5', 'p_8'], goalsByPlayer: { p_1: 1, p_3: 1 }, ownGoals: 0 },
+                    teamB: { name: 'Time Preto', color: '#38bdf8', score: 5, gkId: 'p_10', lineIds: ['p_2', 'p_4', 'p_6', 'p_7'], goalsByPlayer: { p_2: 2, p_4: 2, p_6: 1 }, ownGoals: 0 }
+                },
+                {
+                    id: 'm_sample_4', date: `${y}-04-10`, weekday: 'SEXTA', updatedAt: nowTs,
+                    teamA: { name: 'Time Verde', color: '#10b981', score: 4, gkId: 'p_9', lineIds: ['p_1', 'p_2', 'p_6', 'p_7'], goalsByPlayer: { p_1: 3, p_6: 1 }, ownGoals: 0 },
+                    teamB: { name: 'Time Preto', color: '#38bdf8', score: 1, gkId: 'p_10', lineIds: ['p_3', 'p_4', 'p_5', 'p_8'], goalsByPlayer: { p_5: 1 }, ownGoals: 0 }
+                }
+            ];
+
+            saveDB();
+            initYearFilter();
+            renderAll();
+            closeModal('data-modal');
+            showToast('Dados de exemplo carregados!');
+        }
+
+        async function confirmClearAllData() {
+            if (!confirm('Tem certeza que deseja apagar TODOS os jogadores e partidas?')) return;
+            if (isCloudConfigured() && cloudConfig.pin) {
+                const okPin = await requestCloudWritePin();
+                if (!okPin) return;
+            }
+            db.players = [];
+            db.matches = [];
+            editingMatchId = null;
+            draftMatch = createEmptyDraftMatch();
+            saveDB();
+            syncDraftToForm();
+            renderAll();
+            closeModal('data-modal');
+            showToast('Todos os dados foram apagados.');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        function formatDateBR(dateStr) {
+            if (!dateStr || dateStr.length < 10) return dateStr || '';
+            const [y, m, d] = dateStr.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+    </script>
+</body>
+</html>
