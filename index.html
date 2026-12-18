@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Jogo Dos Amigos_18/12/26 — Terça & Sexta</title>
+    <title>Amigos do Futebol — Terça &amp; Sexta</title>
 
     <style>
         /* ==========================================================================
@@ -1080,4 +1080,1158 @@
             }
         }
 
-        .roster-item
+        .roster-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+
+        /* ================= MODAIS & TOAST ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.82);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 22px;
+            width: 100%;
+            max-width: 440px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            z-index: 60;
+            background: #1e293b;
+            border: 1px solid var(--emerald-border);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .profile-kpis {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            text-align: center;
+        }
+
+        .kpi-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 8px 4px;
+        }
+
+        .kpi-lbl {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .kpi-val {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= CABEÇALHO & FILTROS ================= -->
+    <header class="app-header">
+        <div class="container header-inner">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-logo">⚽</div>
+                    <div>
+                        <h1 class="brand-title">Amigos do <span>Futebol</span></h1>
+                        <p class="brand-sub">
+                            Terça &amp; Sexta • Gestão Anual e Mensal • <span id="app-version-label">v1.0</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button type="button" id="cloud-status-btn" onclick="openCloudModal()" class="btn-pill btn-pill-local" title="Configurar sincronização online compartilhada">
+                        <span class="status-dot"></span>
+                        <span id="cloud-status-label">Local</span>
+                    </button>
+                    <button type="button" onclick="exportStandaloneHTML()" class="btn-pill btn-pill-emerald" title="Baixar arquivo HTML completo para abrir offline">
+                        ⬇ Exportar HTML
+                    </button>
+                    <button type="button" onclick="openDataModal()" class="btn-pill" title="Backup JSON, Restaurar e Exemplos">
+                        💾 Backup
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Filtros Globais -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <!-- Seletor Anual vs Mensal -->
+                    <div class="segmented">
+                        <button type="button" onclick="setPeriodMode('ANNUAL')" id="period-mode-ANNUAL" class="seg-btn active">Anual</button>
+                        <button type="button" onclick="setPeriodMode('MONTHLY')" id="period-mode-MONTHLY" class="seg-btn">Mensal</button>
+                    </div>
+
+                    <!-- Seletor de Ano -->
+                    <div class="select-box">
+                        <span>📅</span>
+                        <select id="global-year-filter" onchange="updateGlobalFilters()"></select>
+                    </div>
+
+                    <!-- Seletor de Mês + Stepper (visível quando Mensal estiver ativo) -->
+                    <div id="global-month-wrapper" class="month-stepper hidden">
+                        <button type="button" onclick="stepMonth(-1)" title="Mês Anterior" class="step-btn">◀</button>
+                        <div class="select-box" style="border:none; padding: 2px 4px;">
+                            <select id="global-month-filter" onchange="updateGlobalFilters()">
+                                <option value="01">Janeiro</option>
+                                <option value="02">Fevereiro</option>
+                                <option value="03">Março</option>
+                                <option value="04">Abril</option>
+                                <option value="05">Maio</option>
+                                <option value="06">Junho</option>
+                                <option value="07">Julho</option>
+                                <option value="08">Agosto</option>
+                                <option value="09">Setembro</option>
+                                <option value="10">Outubro</option>
+                                <option value="11">Novembro</option>
+                                <option value="12">Dezembro</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="stepMonth(1)" title="Próximo Mês" class="step-btn">▶</button>
+                    </div>
+                </div>
+
+                <!-- Filtro Dia da Semana -->
+                <div class="segmented">
+                    <button type="button" onclick="setDayFilter('ALL')" id="day-filter-ALL" class="seg-btn active">Todos</button>
+                    <button type="button" onclick="setDayFilter('TERCA')" id="day-filter-TERCA" class="seg-btn">Terça</button>
+                    <button type="button" onclick="setDayFilter('SEXTA')" id="day-filter-SEXTA" class="seg-btn">Sexta</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= NAVEGAÇÃO PRINCIPAL (4 ABAS) ================= -->
+    <nav class="container main-nav">
+        <div class="nav-grid">
+            <button type="button" onclick="switchTab('rankings')" id="nav-rankings" class="nav-tab active">
+                <span>🏆</span>
+                <span>Rankings</span>
+            </button>
+            <button type="button" onclick="switchTab('new-match')" id="nav-new-match" class="nav-tab">
+                <span>➕</span>
+                <span>Novo Jogo</span>
+            </button>
+            <button type="button" onclick="switchTab('history')" id="nav-history" class="nav-tab">
+                <span>📋</span>
+                <span>Jogos (<span id="nav-matches-count">0</span>)</span>
+            </button>
+            <button type="button" onclick="switchTab('roster')" id="nav-roster" class="nav-tab">
+                <span>👥</span>
+                <span>Elenco (<span id="nav-players-count">0</span>)</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main class="container main-content">
+
+        <!-- =====================================================================
+             ABA 1: RANKINGS & ESTATÍSTICAS DA TEMPORADA
+        ====================================================================== -->
+        <section id="tab-rankings" class="section-stack">
+            
+            <!-- Cabeçalho da Premiação + Botões WhatsApp -->
+            <div class="awards-top">
+                <div>
+                    <div class="awards-title-row">
+                        <h2 class="awards-heading" id="awards-main-title">Avaliação Anual: <span>2026</span></h2>
+                        <span id="awards-period-badge" class="badge badge-emerald">Ano Completo</span>
+                    </div>
+                    <p id="awards-subtitle" class="card-sub">Baseado em 0 jogos filtrados</p>
+                </div>
+
+                <div class="awards-actions">
+                    <button type="button" id="back-to-annual-btn" onclick="setPeriodMode('ANNUAL')" class="btn-pill hidden">
+                        📅 Ver Ano Completo
+                    </button>
+                    <button type="button" id="copy-monthly-summary-btn" onclick="copyMonthlyOverviewWhatsApp()" class="btn-amber-soft">
+                        📲 Resumo Mês a Mês
+                    </button>
+                    <button type="button" onclick="copySeasonRankingWhatsApp()" class="btn-wa">
+                        📲 <span id="copy-ranking-wa-label">Copiar Ranking Anual</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- GRID DE 6 CARDS DE PREMIAÇÃO -->
+            <div class="awards-grid" id="awards-cards-grid"></div>
+
+            <!-- SEÇÃO: CAMPEÕES MÊS A MÊS -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">📅 Campeões Mês a Mês (<span id="mbm-year-label">2026</span>)</h3>
+                        <p class="card-sub">Toque em qualquer mês para abrir a avaliação mensal detalhada</p>
+                    </div>
+                    <button type="button" onclick="toggleMonthlyOverviewCollapse()" id="mbm-toggle-btn" class="btn-pill">
+                        ▲ Recolher
+                    </button>
+                </div>
+                <div id="mbm-content-wrapper" class="mbm-grid"></div>
+            </div>
+
+            <!-- TABELA 1: JOGADORES (ARTILHARIA, VITÓRIAS & DERROTAS) -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">⚽ Ranking Geral de Jogadores</h3>
+                        <p class="card-sub">Toque em um jogador para ver seu desempenho completo</p>
+                    </div>
+                    <div class="select-box">
+                        <select id="player-sort-select" onchange="renderRankings()">
+                            <option value="goals">Ordenar: Artilharia (Gols)</option>
+                            <option value="wins">Ordenar: Mais Vitórias</option>
+                            <option value="winRate">Ordenar: Aproveitamento %</option>
+                            <option value="losses">Ordenar: Mais Derrotas</option>
+                            <option value="games">Ordenar: Mais Jogos</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Jogador</th>
+                                <th class="t-center">J</th>
+                                <th class="t-center c-emerald">V</th>
+                                <th class="t-center">E</th>
+                                <th class="t-center c-rose">D</th>
+                                <th class="t-center">Aprov.</th>
+                                <th class="t-center c-amber">Gols</th>
+                                <th class="t-right">Média</th>
+                            </tr>
+                        </thead>
+                        <tbody id="players-ranking-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TABELA 2: GOLEIROS (MENOS VAZADO / MAIS VAZADO) -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">🧤 Ranking de Goleiros</h3>
+                        <p class="card-sub">Contabiliza apenas partidas atuando no gol</p>
+                    </div>
+                    <div class="filter-group">
+                        <div class="select-box">
+                            <span style="font-size:11px; color:var(--text-muted);">Mín. Jogos:</span>
+                            <input type="number" id="gk-min-games" value="2" min="1" max="50" oninput="onGkMinGamesManualChange()" onchange="renderRankings()" style="width:38px; background:transparent; border:none; text-align:center; font-weight:800; color:var(--emerald-hover); outline:none;">
+                        </div>
+                        <div class="select-box">
+                            <select id="gk-sort-select" onchange="renderRankings()">
+                                <option value="avgAsc">Menos Vazado (Média)</option>
+                                <option value="goalsAgainstDesc">Mais Vazado (Total)</option>
+                                <option value="avgDesc">Mais Vazado (Média)</option>
+                                <option value="wins">Mais Vitórias no Gol</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Goleiro</th>
+                                <th class="t-center">Jogos</th>
+                                <th class="t-center c-emerald">V</th>
+                                <th class="t-center">E</th>
+                                <th class="t-center c-rose">D</th>
+                                <th class="t-center c-rose">Gols Sofr.</th>
+                                <th class="t-right c-sky">Média/Jogo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gk-ranking-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TABELA 3: TIMES MAIS VENCEDORES -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">🛡️ Desempenho dos Times</h3>
+                        <p class="card-sub">Comparativo entre os times/coletes da temporada</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th class="t-center">J</th>
+                                <th class="t-center c-emerald">V</th>
+                                <th class="t-center">E</th>
+                                <th class="t-center c-rose">D</th>
+                                <th class="t-center">GP</th>
+                                <th class="t-center">GC</th>
+                                <th class="t-center">SG</th>
+                                <th class="t-right c-amber">Aprov.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teams-ranking-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =====================================================================
+             ABA 2: REGISTRAR NOVO JOGO (SÚMULA DA RODADA)
+        ====================================================================== -->
+        <section id="tab-new-match" class="section-stack hidden">
+            
+            <!-- Banner de Edição -->
+            <div id="editing-banner" class="card card-padded hidden" style="border-color: var(--amber-border); background: var(--amber-dim); flex-direction: row; align-items: center; justify-content: space-between;">
+                <span style="font-size:12px; font-weight:800; color:var(--amber-light);">✏️ Editando partida salva anteriormente</span>
+                <button type="button" onclick="cancelEditMatch()" class="btn-pill">Cancelar Edição</button>
+            </div>
+
+            <!-- 1. Data e Dia da Semana -->
+            <div class="card card-padded">
+                <h2 class="card-title" style="color:var(--emerald-hover); margin-bottom:10px;">1. Data da Pelada</h2>
+                <div class="form-grid-2">
+                    <div>
+                        <label class="field-label">Data do Jogo</label>
+                        <input type="date" id="match-date-input" onchange="onMatchDateChange(this.value)" class="input-ctrl">
+                    </div>
+                    <div>
+                        <label class="field-label">Dia da Semana (Rodada)</label>
+                        <select id="match-weekday-select" class="input-ctrl" style="color:var(--emerald-hover);">
+                            <option value="TERCA">Terça-feira</option>
+                            <option value="SEXTA">Sexta-feira</option>
+                            <option value="OUTRO">Outro dia (Extra)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Confronto & Placar -->
+            <div class="card card-padded">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                    <h2 class="card-title" style="color:var(--emerald-hover);">2. Confronto &amp; Placar</h2>
+                    <div class="filter-group">
+                        <label style="display:inline-flex; align-items:center; gap:6px; background:var(--bg-input); border:1px solid var(--border-light); padding:6px 10px; border-radius:10px; font-size:11px; font-weight:800; cursor:pointer;">
+                            <input type="checkbox" id="target-score-mode-toggle" onchange="toggleTargetScoreMode(this.checked)">
+                            <span>Definir placar antes</span>
+                        </label>
+                        <button type="button" onclick="applyQuickTeamPreset()" class="btn-pill">🔀 Nomes</button>
+                    </div>
+                </div>
+
+                <p id="score-mode-hint" style="font-size:11px; color:var(--text-muted); background:var(--bg-input); border:1px solid var(--border-color); border-radius:10px; padding:8px 10px; margin-bottom:10px;">
+                    🔒 <strong>Modo Automático:</strong> O placar do time é calculado rigorosamente pela soma dos gols dos jogadores + gols contra.
+                </p>
+
+                <div class="scoreboard-grid">
+                    <!-- TIME A -->
+                    <div class="team-score-box">
+                        <div class="team-name-row">
+                            <input type="color" id="form-teamA-color" value="#10b981" class="color-picker">
+                            <input type="text" id="form-teamA-name" value="Time Verde" oninput="updateMatchBuilderUI()" class="input-ctrl" style="padding:6px 8px; font-size:12px;">
+                        </div>
+
+                        <div id="form-teamA-score" class="big-score">0</div>
+
+                        <div id="target-score-control-A" class="target-controls hidden">
+                            <button type="button" onclick="changeTargetScore('A', -1)" class="btn-circle">-</button>
+                            <span id="target-score-val-A" class="big-score" style="font-size:36px; width:44px;">0</span>
+                            <button type="button" onclick="changeTargetScore('A', 1)" class="btn-circle btn-circle-emerald">+</button>
+                        </div>
+
+                        <div id="goal-dist-badge-A" class="dist-pill">0 gols lançados</div>
+
+                        <button type="button" id="btn-own-goal-A" onclick="addOwnGoal('A')" class="btn-own-goal">
+                            + Gol Contra p/ <span class="teamA-short-label">Time A</span>
+                        </button>
+                        <div id="own-goals-A-badge" class="hidden" style="text-align:center; font-size:11px; color:var(--rose-light); font-weight:700;">
+                            Gols contra: <span id="own-goals-A-count">0</span>
+                            <button type="button" onclick="removeOwnGoal('A')" style="text-decoration:underline; color:var(--text-muted); margin-left:4px;">(-1)</button>
+                        </div>
+                    </div>
+
+                    <div class="vs-divider">X</div>
+
+                    <!-- TIME B -->
+                    <div class="team-score-box">
+                        <div class="team-name-row">
+                            <input type="color" id="form-teamB-color" value="#38bdf8" class="color-picker">
+                            <input type="text" id="form-teamB-name" value="Time Preto" oninput="updateMatchBuilderUI()" class="input-ctrl" style="padding:6px 8px; font-size:12px;">
+                        </div>
+
+                        <div id="form-teamB-score" class="big-score">0</div>
+
+                        <div id="target-score-control-B" class="target-controls hidden">
+                            <button type="button" onclick="changeTargetScore('B', -1)" class="btn-circle">-</button>
+                            <span id="target-score-val-B" class="big-score" style="font-size:36px; width:44px;">0</span>
+                            <button type="button" onclick="changeTargetScore('B', 1)" class="btn-circle btn-circle-emerald">+</button>
+                        </div>
+
+                        <div id="goal-dist-badge-B" class="dist-pill">0 gols lançados</div>
+
+                        <button type="button" id="btn-own-goal-B" onclick="addOwnGoal('B')" class="btn-own-goal">
+                            + Gol Contra p/ <span class="teamB-short-label">Time B</span>
+                        </button>
+                        <div id="own-goals-B-badge" class="hidden" style="text-align:center; font-size:11px; color:var(--rose-light); font-weight:700;">
+                            Gols contra: <span id="own-goals-B-count">0</span>
+                            <button type="button" onclick="removeOwnGoal('B')" style="text-decoration:underline; color:var(--text-muted); margin-left:4px;">(-1)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Escalação e Gols -->
+            <div class="form-grid-2">
+                <!-- COLUNA TIME A -->
+                <div class="card card-padded" style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+                        <h3 class="card-title" style="color:var(--emerald-hover);">
+                            <span id="dot-teamA" style="width:10px; height:10px; border-radius:50%; background:var(--emerald); display:inline-block;"></span>
+                            <span id="header-builder-A">Time Verde</span>
+                        </h3>
+                        <span id="count-builder-A" class="badge badge-emerald">0 escalados</span>
+                    </div>
+
+                    <div class="gk-box">
+                        <label class="field-label" style="color:var(--sky);">🧤 Goleiro do Time</label>
+                        <div style="display:flex; gap:6px;">
+                            <select id="gk-select-A" onchange="selectGoalkeeper('A', this.value)" class="input-ctrl" style="padding:8px 10px; font-size:12px;">
+                                <option value="">-- Selecione o Goleiro --</option>
+                            </select>
+                            <button type="button" onclick="quickCreatePlayerForMatch('A', 'GK')" title="Novo Goleiro" class="btn-pill" style="border-color:var(--sky-border); color:var(--sky);">+👤</button>
+                        </div>
+                        <div id="gk-goals-control-A" class="hidden" style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border-color); display:flex; align-items:center; justify-content:space-between; font-size:12px;">
+                            <span class="c-muted">Gols do goleiro:</span>
+                            <div style="display:flex; align-items:center; gap:6px;">
+                                <button type="button" onclick="changePlayerGoals('A', draftMatch.gkA, -1)" class="btn-circle" style="width:28px; height:28px;">-</button>
+                                <span id="gk-goals-val-A" class="mono fw-black c-emerald" style="width:18px; text-align:center;">0</span>
+                                <button type="button" id="gk-add-goal-btn-A" onclick="changePlayerGoals('A', draftMatch.gkA, 1)" class="btn-circle btn-circle-emerald" style="width:28px; height:28px;">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                            <span class="field-label" style="margin:0;">Jogadores de Linha &amp; Gols</span>
+                            <button type="button" onclick="quickCreatePlayerForMatch('A', 'LINE')" style="font-size:11px; font-weight:800; color:var(--emerald-hover);">+ Novo Jogador</button>
+                        </div>
+
+                        <div id="selected-lineup-A" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+                        <div class="pool-box">
+                            <input type="text" id="search-pool-A" oninput="renderMatchBuilderLists()" placeholder="Filtrar elenco para escalar..." class="input-ctrl" style="padding:7px 10px; font-size:12px;">
+                            <div id="available-pool-A" class="pool-chips"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUNA TIME B -->
+                <div class="card card-padded" style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+                        <h3 class="card-title" style="color:var(--sky);">
+                            <span id="dot-teamB" style="width:10px; height:10px; border-radius:50%; background:var(--sky); display:inline-block;"></span>
+                            <span id="header-builder-B">Time Preto</span>
+                        </h3>
+                        <span id="count-builder-B" class="badge badge-sky">0 escalados</span>
+                    </div>
+
+                    <div class="gk-box">
+                        <label class="field-label" style="color:var(--sky);">🧤 Goleiro do Time</label>
+                        <div style="display:flex; gap:6px;">
+                            <select id="gk-select-B" onchange="selectGoalkeeper('B', this.value)" class="input-ctrl" style="padding:8px 10px; font-size:12px;">
+                                <option value="">-- Selecione o Goleiro --</option>
+                            </select>
+                            <button type="button" onclick="quickCreatePlayerForMatch('B', 'GK')" title="Novo Goleiro" class="btn-pill" style="border-color:var(--sky-border); color:var(--sky);">+👤</button>
+                        </div>
+                        <div id="gk-goals-control-B" class="hidden" style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border-color); display:flex; align-items:center; justify-content:space-between; font-size:12px;">
+                            <span class="c-muted">Gols do goleiro:</span>
+                            <div style="display:flex; align-items:center; gap:6px;">
+                                <button type="button" onclick="changePlayerGoals('B', draftMatch.gkB, -1)" class="btn-circle" style="width:28px; height:28px;">-</button>
+                                <span id="gk-goals-val-B" class="mono fw-black c-emerald" style="width:18px; text-align:center;">0</span>
+                                <button type="button" id="gk-add-goal-btn-B" onclick="changePlayerGoals('B', draftMatch.gkB, 1)" class="btn-circle btn-circle-emerald" style="width:28px; height:28px;">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                            <span class="field-label" style="margin:0;">Jogadores de Linha &amp; Gols</span>
+                            <button type="button" onclick="quickCreatePlayerForMatch('B', 'LINE')" style="font-size:11px; font-weight:800; color:var(--emerald-hover);">+ Novo Jogador</button>
+                        </div>
+
+                        <div id="selected-lineup-B" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+                        <div class="pool-box">
+                            <input type="text" id="search-pool-B" oninput="renderMatchBuilderLists()" placeholder="Filtrar elenco para escalar..." class="input-ctrl" style="padding:7px 10px; font-size:12px;">
+                            <div id="available-pool-B" class="pool-chips"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner de Bloqueio de Consistência de Gols -->
+            <div id="goal-consistency-warning" class="warning-banner hidden">
+                <div style="font-weight:900; margin-bottom:4px;">⚠️ Placar e Gols Inconsistentes — Salvamento Bloqueado</div>
+                <ul id="goal-consistency-errors" style="padding-left:18px;"></ul>
+            </div>
+
+            <!-- Botão Salvar Jogo -->
+            <button type="button" id="save-match-submit-btn" onclick="saveMatchToSeason()" class="btn-primary-lg">
+                💾 <span id="save-match-btn-label">Salvar Jogo na Temporada</span>
+            </button>
+        </section>
+
+        <!-- =====================================================================
+             ABA 3: HISTÓRICO DE JOGOS
+        ====================================================================== -->
+        <section id="tab-history" class="section-stack hidden">
+            <div class="card card-padded" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <div class="filter-group">
+                    <span id="history-period-pill-text" class="badge badge-emerald" style="font-size:11px; padding:6px 10px;">Ano Completo 2026</span>
+                    <div class="select-box">
+                        <select id="history-team-filter" onchange="renderHistory()">
+                            <option value="ALL">Todos os Times</option>
+                        </select>
+                    </div>
+                </div>
+                <span id="history-total-label" class="card-sub fw-bold">0 partidas</span>
+            </div>
+
+            <div id="history-list" class="section-stack" style="gap:12px;"></div>
+        </section>
+
+        <!-- =====================================================================
+             ABA 4: ELENCO (JOGADORES & GOLEIROS)
+        ====================================================================== -->
+        <section id="tab-roster" class="section-stack hidden">
+            <div class="card card-padded">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                    <h2 class="card-title" style="color:var(--emerald-hover);">Cadastrar Jogador / Goleiro</h2>
+                    <button type="button" onclick="openBulkRosterModal()" style="font-size:12px; font-weight:800; color:var(--emerald-hover);">📋 Colar Lista WhatsApp</button>
+                </div>
+
+                <form onsubmit="handleAddRosterPlayer(event)" style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <input type="text" id="roster-new-name" placeholder="Nome do jogador..." required class="input-ctrl" style="flex:1; min-width:180px;">
+                    <select id="roster-new-role" class="input-ctrl" style="width:auto;">
+                        <option value="LINE">Linha</option>
+                        <option value="GK">Goleiro</option>
+                        <option value="BOTH">Linha e Goleiro</option>
+                    </select>
+                    <button type="submit" class="btn-primary-lg" style="width:auto; padding:10px 18px; font-size:13px;">Adicionar</button>
+                </form>
+            </div>
+
+            <div class="card card-padded">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+                    <input type="text" id="roster-search" oninput="renderRosterTab()" placeholder="Buscar jogador no elenco..." class="input-ctrl" style="flex:1; min-width:160px; padding:8px 10px; font-size:12px;">
+                    <div class="segmented">
+                        <button type="button" onclick="setRosterRoleFilter('ALL')" id="rfilter-ALL" class="seg-btn active">Todos</button>
+                        <button type="button" onclick="setRosterRoleFilter('LINE')" id="rfilter-LINE" class="seg-btn">Linha</button>
+                        <button type="button" onclick="setRosterRoleFilter('GK')" id="rfilter-GK" class="seg-btn">Goleiros</button>
+                    </div>
+                </div>
+
+                <div id="roster-grid" class="roster-grid"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODAL: BACKUP, EXPORTAR HTML & EXEMPLOS ================= -->
+    <div id="data-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="card-title">💾 Gerenciar Dados &amp; Exportação</h3>
+                <button type="button" onclick="closeModal('data-modal')" class="btn-circle" style="width:30px; height:30px;">✕</button>
+            </div>
+
+            <p class="card-sub" style="line-height:1.5;">
+                Seus dados ficam salvos automaticamente no navegador. Você pode baixar o aplicativo completo em HTML (já incluindo seus dados atuais) ou salvar um arquivo de backup JSON.
+            </p>
+
+            <button type="button" onclick="exportStandaloneHTML()" class="btn-primary-lg" style="padding:12px; font-size:13px;">
+                ⬇ Exportar App HTML Completo (Offline)
+            </button>
+
+            <button type="button" onclick="exportBackupJSON()" class="btn-pill" style="width:100%; padding:11px; justify-content:center;">
+                📤 Exportar Backup de Dados (JSON)
+            </button>
+
+            <label class="btn-pill" style="width:100%; padding:11px; justify-content:center; cursor:pointer;">
+                📥 Importar Backup (JSON)
+                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+            </label>
+
+            <hr style="border:none; border-top:1px solid var(--border-color);">
+
+            <button type="button" onclick="loadSampleSeasonData()" class="btn-amber-soft" style="width:100%; padding:11px; justify-content:center;">
+                ✨ Carregar Dados de Exemplo (Testar App)
+            </button>
+
+            <button type="button" onclick="confirmClearAllData()" class="btn-own-goal" style="padding:10px; font-size:12px;">
+                🗑️ Apagar Todos os Dados
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: SINCRONIZAÇÃO ONLINE (FIREBASE REALTIME DB) ================= -->
+    <div id="cloud-modal" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width:480px;">
+            <div class="modal-header">
+                <div>
+                    <h3 class="card-title">☁️ Sincronização Online Compartilhada</h3>
+                    <p id="cloud-modal-subtitle" class="card-sub">Firebase Realtime Database • Modo Local ativo</p>
+                </div>
+                <button type="button" onclick="closeModal('cloud-modal')" class="btn-circle" style="width:30px; height:30px;">✕</button>
+            </div>
+
+            <div class="gk-box" style="display:flex; flex-direction:column; gap:10px;">
+                <div>
+                    <label class="field-label">URL do Firebase Realtime Database</label>
+                    <input type="url" id="cloud-db-url-input" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" class="input-ctrl" style="padding:8px 10px; font-size:12px;">
+                </div>
+
+                <div class="form-grid-2" style="gap:8px;">
+                    <div>
+                        <label class="field-label">Sala / Temporada</label>
+                        <input type="text" id="cloud-room-input" placeholder="terca-sexta-2026" class="input-ctrl" style="padding:8px 10px; font-size:12px;">
+                    </div>
+                    <div>
+                        <label class="field-label">Auth / API Key (Opcional)</label>
+                        <input type="password" id="cloud-auth-input" placeholder="Opcional (ex: auth=...)" class="input-ctrl" style="padding:8px 10px; font-size:12px;">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label">PIN de Lançamento (Opcional — protege escrita/edição/exclusão)</label>
+                    <input type="text" id="cloud-pin-input" inputmode="numeric" maxlength="12" placeholder="Deixe vazio para liberar lançamentos a todos" class="input-ctrl" style="padding:8px 10px; font-size:12px;">
+                </div>
+
+                <label style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#e2e8f0; cursor:pointer;">
+                    <input type="checkbox" id="cloud-auto-sync-input" checked>
+                    <span>Sincronizar automaticamente ao salvar/alterar jogos e elenco</span>
+                </label>
+
+                <button type="button" onclick="saveCloudConfigFromModal()" class="btn-primary-lg" style="padding:11px; font-size:13px;">
+                    💾 Salvar Configuração da Sala
+                </button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr; gap:8px;">
+                <button type="button" onclick="syncCloudNow()" class="btn-pill btn-pill-emerald" style="width:100%; padding:11px; justify-content:center;">
+                    🔄 Sincronizar Agora (Mesclar / Atualizar)
+                </button>
+
+                <div class="form-grid-2" style="gap:8px;">
+                    <button type="button" onclick="pushLocalToCloud()" class="btn-pill" style="width:100%; padding:10px; justify-content:center;">
+                        ⬆ Enviar Dados Locais p/ Nuvem
+                    </button>
+                    <button type="button" onclick="pullCloudToLocal()" class="btn-pill" style="width:100%; padding:10px; justify-content:center;">
+                        ⬇ Baixar da Nuvem p/ Este Aparelho
+                    </button>
+                </div>
+            </div>
+
+            <p class="card-sub" style="line-height:1.45;">
+                Visualização aberta para todos. Se um PIN for definido, quem for salvar/editar/excluir jogos ou alterar o elenco precisará informar o PIN; sem internet ou sem URL configurada, o app continua salvando normalmente neste dispositivo.
+            </p>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: SOLICITAR PIN DE LANÇAMENTO ================= -->
+    <div id="cloud-pin-modal" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width:360px;">
+            <div class="modal-header">
+                <h3 class="card-title">🔐 PIN de Lançamento</h3>
+                <button type="button" onclick="cancelCloudPinPrompt()" class="btn-circle" style="width:30px; height:30px;">✕</button>
+            </div>
+            <p class="card-sub">Digite o PIN da sala para confirmar alterações compartilhadas na nuvem.</p>
+            <input type="password" id="cloud-pin-prompt-input" inputmode="numeric" placeholder="Digite o PIN..." class="input-ctrl" onkeydown="if(event.key==='Enter'){ event.preventDefault(); confirmCloudPinPrompt(); }">
+            <div style="display:flex; gap:8px;">
+                <button type="button" onclick="cancelCloudPinPrompt()" class="btn-pill" style="flex:1; justify-content:center; padding:10px;">Cancelar</button>
+                <button type="button" onclick="confirmCloudPinPrompt()" class="btn-primary-lg" style="flex:1; padding:10px; font-size:13px;">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: IMPORTAR LISTA DE JOGADORES ================= -->
+    <div id="bulk-roster-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="card-title">📋 Importar Lista de Jogadores</h3>
+                <button type="button" onclick="closeModal('bulk-roster-modal')" class="btn-circle" style="width:30px; height:30px;">✕</button>
+            </div>
+            <p class="card-sub">Cole a lista do WhatsApp (um nome por linha ou separados por vírgula). Números como "1 - João" são limpos automaticamente.</p>
+            <textarea id="bulk-roster-text" rows="6" placeholder="1 - Carlos&#10;2 - Rafael&#10;3 - Bruno" class="input-ctrl" style="font-weight:500;"></textarea>
+            <div style="display:flex; gap:8px;">
+                <select id="bulk-roster-role" class="input-ctrl" style="width:auto;">
+                    <option value="LINE">Linha</option>
+                    <option value="GK">Goleiro</option>
+                    <option value="BOTH">Linha/Gol</option>
+                </select>
+                <button type="button" onclick="processBulkRoster()" class="btn-primary-lg" style="padding:10px; font-size:13px;">Importar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: NOVO JOGADOR RÁPIDO NA SÚMULA ================= -->
+    <div id="quick-player-modal" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width:360px;">
+            <div class="modal-header">
+                <h3 id="quick-player-title" class="card-title">Novo Jogador na Súmula</h3>
+                <button type="button" onclick="closeModal('quick-player-modal')" class="btn-circle" style="width:30px; height:30px;">✕</button>
+            </div>
+            <form onsubmit="submitQuickPlayerForMatch(event)" style="display:flex; flex-direction:column; gap:10px;">
+                <input type="text" id="quick-player-name-input" placeholder="Nome do jogador..." required class="input-ctrl">
+                <button type="submit" class="btn-primary-lg" style="padding:12px; font-size:13px;">Salvar e Escalar Agora</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: PERFIL INDIVIDUAL DO JOGADOR ================= -->
+    <div id="player-profile-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header" style="border-bottom:1px solid var(--border-color); padding-bottom:10px;">
+                <div>
+                    <div style="display:flex; gap:6px; margin-bottom:4px;">
+                        <span id="profile-role-badge" class="badge badge-emerald">Linha</span>
+                        <span id="profile-period-badge" class="badge badge-amber">Anual 2026</span>
+                    </div>
+                    <h3 id="profile-name" class="awards-heading" style="font-size:18px;">Jogador</h3>
+                </div>
+                <button type="button" onclick="closeModal('player-profile-modal')" class="btn-circle" style="width:32px; height:32px;">✕</button>
+            </div>
+            <div id="profile-stats-body" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST DE NOTIFICAÇÃO ================= -->
+    <div id="toast" class="toast">
+        <span id="toast-message">Ação realizada!</span>
+    </div>
+
+    <!-- ================= JAVASCRIPT EMBUTIDO ================= -->
+    <script id="embedded-seed-data" type="application/json">null</script>
+    <script id="embedded-cloud-config" type="application/json">
+{
+  "dbUrl": "https://placarjogosamigos-default-rtdb.firebaseio.com",
+  "room": "terca-sexta-2026",
+  "authKey": "",
+  "pin": "",
+  "autoSync": true,
+  "lastSyncAt": null
+}
+    </script>
+    <script>
+        const APP_VERSION = "v1.0"; // Altere aqui (ex: "v1.1", "v1.2") a cada atualização
+        const STORAGE_KEY = 'temporada_pelada_terca_sexta_v1';
+        const CLOUD_CONFIG_KEY = 'temporada_pelada_cloud_cfg_v1';
+
+        let db = {
+            players: [],
+            matches: [],
+            updatedAt: 0
+        };
+
+        let cloudConfig = {
+            dbUrl: '',
+            room: 'terca-sexta-2026',
+            authKey: '',
+            pin: '',
+            autoSync: true,
+            lastSyncAt: null
+        };
+
+        let cloudStatus = 'LOCAL'; // 'LOCAL' | 'SYNCED' | 'SYNCING' | 'ERROR'
+        let cloudStatusDetail = 'Modo Local ativo';
+        let pendingPinResolver = null;
+        let isApplyingRemoteState = false;
+        let lastCloudWriteAt = 0;
+        let cloudPollTimer = null;
+
+        const MONTH_NAMES = {
+            '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
+            '05': 'Maio', '06': 'Junho', '07': 'Julho', '08': 'Agosto',
+            '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
+        };
+        const MONTH_SHORT = {
+            '01': 'Jan', '02': 'Fev', '03': 'Mar', '04': 'Abr',
+            '05': 'Mai', '06': 'Jun', '07': 'Jul', '08': 'Ago',
+            '09': 'Set', '10': 'Out', '11': 'Nov', '12': 'Dez'
+        };
+
+        let periodMode = 'ANNUAL'; // 'ANNUAL' | 'MONTHLY'
+        let filterYear = new Date().getFullYear().toString();
+        let filterMonth = String(new Date().getMonth() + 1).padStart(2, '0');
+        let filterDay = 'ALL'; // 'ALL' | 'TERCA' | 'SEXTA'
+        let rosterRoleFilter = 'ALL';
+        let gkMinGamesManual = false;
+        let mbmCollapsed = false;
+
+        let editingMatchId = null;
+        let draftMatch = createEmptyDraftMatch();
+        let quickPlayerContext = { team: 'A', role: 'LINE' };
+
+        function renderAppVersion() {
+            const el = document.getElementById('app-version-label');
+            if (el) {
+                el.textContent = APP_VERSION;
+            }
+        }
+
+        function detectWeekdayFromDate(dateStr) {
+            if (!dateStr) return 'TERCA';
+            const parts = dateStr.split('-').map(Number);
+            if (parts.length !== 3) return 'TERCA';
+            const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+            const day = dt.getDay(); // 2 = Terça, 5 = Sexta
+            if (day === 2) return 'TERCA';
+            if (day === 5) return 'SEXTA';
+            return 'OUTRO';
+        }
+
+        function createEmptyDraftMatch() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const dateStr = `${yyyy}-${mm}-${dd}`;
+            return {
+                date: dateStr,
+                weekday: detectWeekdayFromDate(dateStr),
+                teamAName: 'Time Verde',
+                teamAColor: '#10b981',
+                gkA: '',
+                lineA: [],
+                goalsA: {},
+                ownGoalsA: 0,
+                targetScoreA: 0,
+                teamBName: 'Time Preto',
+                teamBColor: '#38bdf8',
+                gkB: '',
+                lineB: [],
+                goalsB: {},
+                ownGoalsB: 0,
+                targetScoreB: 0,
+                useTargetScore: false
+            };
+        }
+
+        function getTeamDistributedGoals(side) {
+            const goalsMap = side === 'A' ? draftMatch.goalsA : draftMatch.goalsB;
+            const ownGoals = side === 'A' ? (draftMatch.ownGoalsA || 0) : (draftMatch.ownGoalsB || 0);
+            const playerGoalsSum = Object.values(goalsMap).reduce((acc, v) => acc + (Number(v) || 0), 0);
+            return playerGoalsSum + ownGoals;
+        }
+
+        function getMatchDuplicateIssues(matchObj) {
+            if (!matchObj || !matchObj.teamA || !matchObj.teamB) return [];
+            const issues = [];
+            const getPName = (id) => {
+                const p = db.players.find(pl => pl.id === id);
+                return p ? p.name : 'Jogador';
+            };
+
+            const rolesA = new Map();
+            if (matchObj.teamA.gkId) rolesA.set(matchObj.teamA.gkId, 'Goleiro');
+            (matchObj.teamA.lineIds || []).forEach(id => {
+                if (rolesA.has(id)) {
+                    issues.push(`${getPName(id)} aparece duplicado em ${matchObj.teamA.name} (Goleiro e Linha).`);
+                } else {
+                    rolesA.set(id, 'Linha');
+                }
+            });
+
+            const rolesB = new Map();
+            if (matchObj.teamB.gkId) rolesB.set(matchObj.teamB.gkId, 'Goleiro');
+            (matchObj.teamB.lineIds || []).forEach(id => {
+                if (rolesB.has(id)) {
+                    issues.push(`${getPName(id)} aparece duplicado em ${matchObj.teamB.name} (Goleiro e Linha).`);
+                } else {
+                    rolesB.set(id, 'Linha');
+                }
+            });
+
+            rolesA.forEach((roleA, id) => {
+                if (rolesB.has(id)) {
+                    const roleB = rolesB.get(id);
+                    issues.push(`${getPName(id)} está escalado nos dois times (${matchObj.teamA.name} [${roleA}] e ${matchObj.teamB.name} [${roleB}]).`);
+                }
+            });
+
+            return issues;
+        }
+
+        function isMatchRecordConsistent(matchObj) {
+            if (!matchObj || !matchObj.teamA || !matchObj.teamB) return false;
+            const sumA = Object.values(matchObj.teamA.goalsByPlayer || {}).reduce((a, b) => a + (Number(b) || 0), 0) + (Number(matchObj.teamA.ownGoals) || 0);
+            const sumB = Object.values(matchObj.teamB.goalsByPlayer || {}).reduce((a, b) => a + (Number(b) || 0), 0) + (Number(matchObj.teamB.ownGoals) || 0);
+            const goalsOk = sumA === Number(matchObj.teamA.score) && sumB === Number(matchObj.teamB.score);
+            const noDuplicates = getMatchDuplicateIssues(matchObj).length === 0;
+            return goalsOk && noDuplicates;
+        }
+
+        /* ================= INICIALIZAÇÃO SEGURA ================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                renderAppVersion();
+                loadCloudConfig();
+                loadDB();
+                initYearFilter();
+                const monthEl = document.getElementById('global-month-filter');
+                if (monthEl) monthEl.value = filterMonth;
+                syncPeriodControlsUI();
+                syncDraftToForm();
+                updateCloudStatusUI();
+                renderAll();
+                startCloudPolling();
+                if (isCloudConfigured() && navigator.onLine !== false) {
+                    syncCloudNow({ silent: true, skipPin: true });
+                }
+            } catch (err) {
+                console.error('Erro na inicialização:', err);
+                db = { players: [], matches: [], updatedAt: Date.now() };
+                try {
+                    renderAppVersion();
+                    initYearFilter();
+                    syncDraftToForm();
+                    updateCloudStatusUI();
+                    renderAll();
+                } catch (e2) {
+                    console.error(e2);
+                }
+            }
+        });
+
+        function loadDB() {
+            let loaded = false;
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.players) && Array.isArray(parsed.matches)) {
+                        db.players = parsed.players;
+                        db.matches = parsed.matches;
+                        db.updatedAt = Number(parsed.updatedAt) || 0;
+                        loaded = true;
+                    }
+                }
+            } catch (e) {
+                console.warn('localStorage indisponível ou corrompido, verificando dados embutidos.');
+            }
+
+            if (!loaded) {
+                try {
+                    const seedEl = document.getElementById('embedded-seed-data');
+                    if (seedEl && seedEl.textContent && seedEl.textContent.trim() !== 'null') {
+                        const seedParsed = JSON.parse(seedEl.textContent);
+                        if (seedParsed && Array.isArray(seedParsed.players) && Array.isArray(seedParsed.matches)) {
+                            db.players = seedParsed.players;
+                            db.matches = seedParsed.matches;
+                            db.updatedAt = Number(seedParsed.updatedAt) || Date.now();
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Erro ao ler seed embutido:', e);
+                }
+            }
+        }
+
+        function saveDB(options = {}) {
+            if (!isApplyingRemoteState) {
+                db.updatedAt = Date.now();
+            }
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            } catch (e) {
+                console.warn('Não foi possível salvar no localStorage:', e);
+            }
+
+            if (!isApplyingRemoteState && !options.skipCloud && isCloudConfigured() && cloudConfig.autoSync) {
+                scheduleCloudAutoPush();
+            }
+        }
+
+        /* ================= SINCRONIZAÇÃO ONLINE (FIREBASE REALTIME DB) ================= */
+        function sanitizeRoomName(roomStr) {
+            const cleaned = (roomStr || 'terca-sexta-2026')
+                .trim()
+                .toLowerCase()
+                .replace(/[^a-z0-9_-]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+            return cleaned || 'terca-sexta-2026';
+        }
+
+        function normalizeFirebaseBaseUrl(urlStr) {
+            return (urlStr || '').trim().replace(/\/+$/, '');
+        }
+
+        function isCloudConfigured() {
+            const url = normalizeFirebaseBaseUrl(cloudConfig.dbUrl);
+            return /^https:\/\/[a-z0-9.-]+(\/.*)?$/i.test(url);
+        }
+
+        function loadCloudConfig() {
+            let loaded = false;
+            try {
+                const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        cloudConfig = {
+                            dbUrl: parsed.dbUrl || '',
+                            room: sanitizeRoomName(parsed.room || 'terca-sexta-2026'),
+                            authKey: parsed.authKey || '',
+                            pin: parsed.pin || '',
+                            autoSync: parsed.autoSync !== false,
+                            lastSyncAt: parsed.lastSyncAt || null
+                        };
+                        loaded = true;
+                    }
+                }
+            } catch (e) {
+                console.warn('Erro ao ler configuração da nuvem no localStorage:', e);
+            }
+
+            if (!loaded) {
+                try {
+                    const cfgEl = document.getElementById('embedded-cloud-config');
+                    if (cfgEl && cfgEl.textContent && cfgEl.textContent.trim() !== 'null') {
+                        const parsed = JSON.parse(cfgEl.textContent);
+                        if (parsed && typeof parsed === 'object') {
+                            cloudConfig = {
+                                dbUrl: parsed.dbUrl || '',
+                                room: sanitizeRoomName(parsed.room || 'terca-sexta-2026'),
+                                authKey: parsed.authKey || '',
+                                pin: parsed.pin || '',
+                                autoSync: parsed.autoSync !== false,
+                                lastSyncAt: parsed.lastSyncAt || null
+                            };
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Erro ao ler configuração embutida da nuvem:', e);
+                }
+            }
+
+            if (!isCloudConfigured()) {
+                cloudStatus = 'LOCAL';
+                cloudStatusDetail = 'Modo Local ativo';
+            }
+        }
+
+        function saveCloudConfigStorage() {
+            cloudConfig.room = sanitizeRoomName(cloudConfig.room);
+            cloudConfig.dbUrl = normalizeFirebaseBaseUrl(cloudConfig.dbUrl);
+            try {
+                localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloudConfig));
+            } catch (e) {
+                console.warn('Não foi possível salvar configuração da nuvem:', e);
+            }
+        }
+
+        function updateCloudStatusUI() {
+            const btn = document.getElementById('cloud-status-btn');
+            const label = document.getElementById('cloud-status-label');
+            const sub = document.getElementById('cloud-modal-subtitle');
+            if (!btn || !label) return;
+
+            btn.classList.remove('btn-pill-local', 'btn-pill-synced', 'btn-pill-syncing', 'btn-pill-error');
+
+            if (!isCloudConfigured()) {
+                cloudStatus = 'LOCAL';
+                btn.classList.add('btn-pill-local');
+                label.textContent = 'Local';
+                if (sub) sub.textContent = 'Firebase Realtime Database • Modo Local ativo';
+                return;
+            }
+
+            if (cloudStatus === 'SYNCING') {
+                btn.classList.add('btn-pill-syncing');
+                label.textContent = 'Sincronizando...';
+                if (sub) sub.textContent = `Sala "${cloudConfig.room}" • Sincronizando com a nuvem...`;
+            } else if (cloudStatus === 'ERROR') {
+                btn.classList.add('btn-pill-error');
+                label.textContent = 'Erro Nuvem';
+                if (sub) sub.textContent = `Sala "${cloudConfig.room}" • ${cloudStatusDetail}`;
+            } else {
+                cloudStatus = 'SYNCED';
+                btn.classList.add('btn-pill-synced');
+                label.textContent = 'Sincronizado';
+                const timeTxt = cloudConfig.lastSyncAt
+                    ? new Date(cloudConfig.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+                    : 'agora';
+                if (sub) sub.textContent = `Sala "${cloudConfig.room}" • Sincronizado às ${timeTxt}`;
+            }
+        }
+
+        function openCloudModal() {
+            document.getElementById('cloud-db-url-input').value = cloudConfig.dbUrl || '';
+            document.getElementById('cloud-room-input').value = cloudConfig.room || 'terca-sexta-2026';
+            document.getElementById('cloud-auth-input').value = cloudConfig.authKey || '';
+            document.getElementById('cloud-pin-input').value = cloudConfig.pin || '';
+            document.getElementById('cloud-auto-sync-input').checked = cloudConfig.autoSync !== false;
+            updateCloudStatusUI();
+            document.getElementById('cloud-modal').classList.remove('hidden');
+        }
+
+        function saveCloudConfigFromModal() {
+            const rawUrl = normalizeFirebaseBaseUrl(document.getElementById('cloud-db-url-input').value);
+            const rawRoom = sanitizeRoomName(document.getElementBy
